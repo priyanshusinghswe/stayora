@@ -25,7 +25,7 @@
                 </svg>
             </span>
             <h3>Encrypted credentials</h3>
-            <p>Passwords are never stored in plain text. Every account is protected with bcrypt hashing, OTP verification, and optional Google sign-in.</p>
+            <p>Passwords are never stored in plain text. Every account is protected with strong encryption, email OTP verification, and optional Google sign-in.</p>
         </div>
         <div class="stayora-pillar-card">
             <span class="stayora-tile-icon" aria-hidden="true">
@@ -45,7 +45,7 @@
                 </svg>
             </span>
             <h3>Strictly necessary cookies</h3>
-            <p>We use HTTP-only SameSite session cookies and CSRF tokens to keep your account safe, with no third-party ad tracking pixels.</p>
+            <p>We use secure, HTTP-only session cookies to keep your account safe, with no third-party ad tracking pixels.</p>
         </div>
     </section>
 
@@ -71,7 +71,7 @@
 
         <article class="info-card-white stayora-legal-doc">
             <div class="legal-callout">
-                <strong>Plain-English summary:</strong> Stayora (<strong>bookstayora.in</strong>) collects only the information required to run your account, confirm room bookings, verify host listings, and protect the platform from abuse. We do not run third-party ad trackers, and we never sell your personal information.
+                <strong>Summary:</strong> Stayora (<strong>bookstayora.in</strong>) collects only the information required to run your account, confirm room bookings, verify host listings, and protect the platform from abuse. We do not run third-party ad trackers, and we never sell your personal information.
             </div>
 
             <section id="privacy-collect" class="legal-section">
@@ -82,11 +82,11 @@
                 <h3>Account and authentication details</h3>
                 <ul>
                     <li><strong>Profile information:</strong> Your full name, email address, optional phone number, and profile avatar.</li>
-                    <li><strong>Credentials:</strong> Password hashes generated with bcrypt (never plain-text passwords), email OTP verification codes, single-use password reset tokens, and Google OAuth account identifiers if you choose &ldquo;Continue with Google&rdquo;.</li>
+                    <li><strong>Credentials:</strong> Encrypted password hashes (never plain-text passwords), email OTP verification codes, single-use password reset tokens, and Google account identifiers if you choose &ldquo;Continue with Google&rdquo;.</li>
                 </ul>
                 <h3>Booking, wishlist, and review activity</h3>
                 <ul>
-                    <li><strong>Reservation records:</strong> Selected property and room type, check-in and check-out dates, guest count, room count, booking total, locked cancellation policy snapshot, booking status, and timestamps.</li>
+                    <li><strong>Reservation records:</strong> Selected property and room type, check-in and check-out dates, guest count, room count, booking total, applicable cancellation policy, booking status, and timestamps.</li>
                     <li><strong>Saved stays &amp; reviews:</strong> Properties you save to your wishlist and star ratings or written reviews you publish after completing a stay.</li>
                 </ul>
                 <h3>Host listing information</h3>
@@ -105,7 +105,7 @@
                 <p>We process your personal information only for clear, lawful purposes necessary to operate Stayora:</p>
                 <ul>
                     <li><strong>Account &amp; identity security:</strong> Registering your account, sending email OTP codes, processing 10-minute password reset links, and revoking older sessions after a password change.</li>
-                    <li><strong>Booking fulfillment:</strong> Locking real-time room inventory, generating booking references, notifying you and the property host of confirmations or cancellations, and sharing exact property directions after confirmation.</li>
+                    <li><strong>Booking fulfillment:</strong> Checking live room availability, generating booking references, notifying you and the property host of confirmations or cancellations, and sharing exact property directions after confirmation.</li>
                     <li><strong>Host moderation &amp; trust:</strong> Reviewing new properties and room uploads for accuracy before publication, and enforcing our Terms of Use.</li>
                     <li><strong>Customer support &amp; grievance handling:</strong> Responding to inquiries sent to <code>support@bookstayora.in</code> or our support phone line.</li>
                     <li><strong>Platform performance &amp; abuse prevention:</strong> Detecting spam, automated scraping, fake bookings, malicious file uploads, and unauthorized cross-site requests.</li>
@@ -144,7 +144,7 @@
                             </tr>
                             <tr>
                                 <td><strong>CSRF protection token</strong></td>
-                                <td>Server-verified session token</td>
+                                <td>Verified session token</td>
                                 <td>Protects forms and state-changing actions (login, booking, cancellation, listing edits) against cross-site request forgery.</td>
                             </tr>
                             <tr>
@@ -153,7 +153,7 @@
                                 <td>Stores your recently browsed properties locally on your device so you can revisit them on the Stays page. You can clear this anytime via &ldquo;Clear&rdquo;.</td>
                             </tr>
                             <tr>
-                                <td><strong>First-visit intro flag</strong></td>
+                                <td><strong>First visit intro flag</strong></td>
                                 <td>Browser <code>sessionStorage</code></td>
                                 <td>Remembers that the opening welcome animation already played in your current browser tab.</td>
                             </tr>
@@ -230,10 +230,10 @@
                 <h2>6. Security practices</h2>
                 <p>Stayora implements technical and organizational safeguards designed to protect your data:</p>
                 <ul>
-                    <li><strong>Password protection:</strong> One-way bcrypt password hashing with automatic session invalidation upon password reset.</li>
-                    <li><strong>Request hardening:</strong> Origin-header checks, CSRF token validation, strict Content Security Policy (Helmet), and atomic rate limiting on authentication and booking routes.</li>
-                    <li><strong>Upload verification:</strong> Uploaded property and room images are validated for file type and magic-byte signatures before being accepted and stored.</li>
-                    <li><strong>Transactional integrity:</strong> Database-level row locking prevents race conditions and double-bookings on shared room inventory.</li>
+                    <li><strong>Password protection:</strong> Strong one-way password encryption with automatic sign-out of older sessions upon password reset.</li>
+                    <li><strong>Account &amp; request security:</strong> Automated protection against unauthorized requests, suspicious login attempts, and abusive booking traffic.</li>
+                    <li><strong>Upload verification:</strong> Uploaded property and room photographs are validated before being accepted and stored.</li>
+                    <li><strong>Booking accuracy:</strong> Real-time availability checks help prevent double-bookings on shared room categories.</li>
                 </ul>
                 <p>
                     While we take strong precautions, no internet transmission or storage system is completely immune from risk. Please use a strong, unique password and report any suspicious account activity immediately.

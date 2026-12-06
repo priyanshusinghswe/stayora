@@ -80,16 +80,15 @@ body:has(.admin-page) {
     text-decoration: none;
     color: inherit;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.015);
+    contain: layout style;
     transition:
-        transform 0.28s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.28s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
         border-color 0.2s ease;
 }
 
 a.admin-kpi-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(0, 113, 227, 0.22);
-    box-shadow: 0 16px 34px rgba(0, 113, 227, 0.075), 0 2px 6px rgba(0, 0, 0, 0.03);
+    transform: translate3d(0, -2px, 0);
+    border-color: rgba(0, 113, 227, 0.24);
 }
 
 .admin-kpi-label {
@@ -148,7 +147,7 @@ a.admin-kpi-card:hover {
     padding: 9px 17px;
     border-radius: 9999px;
     white-space: nowrap;
-    transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .admin-tab:hover {
@@ -181,16 +180,15 @@ a.admin-kpi-card:hover {
 }
 
 .admin-listing-card {
+    contain: layout style;
     transition:
-        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.24s ease;
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease;
 }
 
 .admin-listing-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(0, 113, 227, 0.18);
-    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 113, 227, 0.04);
+    transform: translate3d(0, -3px, 0);
+    border-color: rgba(0, 113, 227, 0.22);
 }
 
 .admin-card-host {
@@ -263,12 +261,11 @@ a.admin-kpi-card:hover {
     cursor: pointer;
     white-space: nowrap;
     box-shadow: 0 4px 14px rgba(5, 150, 105, 0.24);
-    transition: background-color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
+    transition: background-color 0.18s ease, transform 0.14s ease;
 }
 
 .admin-approve-btn:hover {
     background-color: #047857;
-    box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
 }
 
 .admin-approve-btn:active {
@@ -400,7 +397,7 @@ a.admin-kpi-card:hover {
     resize: vertical;
     min-height: 100px;
     box-sizing: border-box;
-    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .admin-reject-field textarea:focus {

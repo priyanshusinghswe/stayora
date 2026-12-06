@@ -11,18 +11,25 @@
     const sections = Array.from(root.querySelectorAll("[data-cat-section]"));
     const revealEls = Array.from(root.querySelectorAll("[data-cat-reveal]"));
 
+    let activeSectionId = null;
+
     const setActivePill = (sectionId) => {
-        if (!sectionId) return;
+        if (!sectionId || sectionId === activeSectionId) return;
+        activeSectionId = sectionId;
         dockLinks.forEach((link) => {
             const isMatch = link.getAttribute("data-cat-link") === sectionId;
             link.classList.toggle("is-active", isMatch);
             if (isMatch) {
                 link.setAttribute("aria-current", "true");
+                // Scroll ONLY the horizontal dock container so vertical page scroll never stutters
                 if (dock && dock.scrollWidth > dock.clientWidth) {
-                    link.scrollIntoView({
+                    const targetLeft = Math.max(
+                        0,
+                        link.offsetLeft - (dock.clientWidth - link.offsetWidth) / 2
+                    );
+                    dock.scrollTo({
+                        left: targetLeft,
                         behavior: prefersReducedMotion ? "auto" : "smooth",
-                        inline: "center",
-                        block: "nearest",
                     });
                 }
             } else {

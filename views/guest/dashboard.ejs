@@ -66,7 +66,7 @@
             <% for (let booking of bookings) { %>
                 <article class="guest-booking-card">
                     <div class="guest-booking-media">
-                        <img src="<%= booking.property_image %>" alt="<%= booking.property_title %>" class="guest-booking-img" loading="lazy" decoding="async">
+                        <img src="<%= optImg(booking.property_image, 640) %>" alt="<%= booking.property_title %>" class="guest-booking-img" loading="lazy" decoding="async">
                         <% if (booking.cancellation.isOngoing) { %>
                             <span class="guest-status-badge guest-status-ongoing">Ongoing</span>
                         <% } else { %>

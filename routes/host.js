@@ -153,6 +153,17 @@ hostRouter.get("/geocode", async (req, res) => {
             return res.json(JSON.parse(cached));
         }
 
+        // Rate limit uncached live Nominatim lookups (max 25 per 15 min per host)
+        try {
+            const geoLimitKey = `host:geocode:${req.user.ID}`;
+            const geoCount = await atomicIncrWithExpiry(geoLimitKey, 900);
+            if (geoCount > 25) {
+                return res.status(429).json({ found: false, error: "Too many location lookups. Please wait a few minutes." });
+            }
+        } catch (limitErr) {
+            // Continue if Redis is temporarily unavailable
+        }
+
         // Step 2: Cache miss -> fetch lat & lng from OpenStreetMap Nominatim
         const url = `https://nominatim.openstreetmap.org/search?postalcode=${pincode}&countrycodes=in&format=json&limit=1`;
         const response = await fetch(url, {

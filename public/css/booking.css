@@ -43,19 +43,17 @@ body:has(.booking-page) {
     border-radius: 9999px;
     text-decoration: none;
     transition:
-        background-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.26s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-        box-shadow 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
+        background-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.22s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .booking-back-link:hover {
     background-color: var(--stayora-primary);
     border-color: var(--stayora-primary);
     color: #ffffff;
-    transform: translateX(-2px);
-    box-shadow: 0 6px 16px -3px rgba(0, 113, 227, 0.32);
+    transform: translate3d(-2px, 0, 0);
 }
 
 .booking-back-link:active {
@@ -181,9 +179,8 @@ body:has(.booking-page) {
     padding: 12px 16px;
     box-sizing: border-box;
     transition:
-        background-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.26s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
+        background-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .booking-field select {
@@ -275,17 +272,11 @@ body:has(.booking-page) {
         0 4px 14px rgba(15, 23, 42, 0.035),
         0 22px 52px -14px rgba(0, 113, 227, 0.1),
         inset 0 1px 0 rgba(255, 255, 255, 0.96);
-    transition:
-        border-color 0.32s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.38s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
+    transition: border-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .booking-grid:focus-within .booking-summary-card {
     border-color: rgba(0, 113, 227, 0.28);
-    box-shadow:
-        0 6px 18px rgba(15, 23, 42, 0.045),
-        0 26px 60px -14px rgba(0, 113, 227, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .summary-room-header {
@@ -437,18 +428,14 @@ body:has(.booking-page) {
         inset 0 1px 0 rgba(255, 255, 255, 0.34);
     cursor: pointer;
     transition:
-        background-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.26s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-        box-shadow 0.26s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        background-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.22s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1)),
         opacity 0.2s ease;
 }
 
 .booking-submit-btn:hover {
     background-color: #1482f0;
-    box-shadow:
-        0 12px 30px -4px rgba(0, 113, 227, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.44);
-    transform: translateY(-1.5px);
+    transform: translate3d(0, -1px, 0);
 }
 
 .booking-submit-btn:active {

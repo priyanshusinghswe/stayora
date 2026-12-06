@@ -176,12 +176,19 @@
         </div>
 
         <aside class="show-sidebar-col">
-            <div class="booking-summary-card">
+            <div
+                class="booking-summary-card"
+                id="stayPlanner"
+                data-property-id="<%= property.ID %>"
+                data-property-available="<%= property.AVAILABILITY_STATUS === 'available' ? '1' : '0' %>"
+                data-is-logged-in="<%= currentUser ? '1' : '0' %>"
+                data-is-admin="<%= currentUser && currentUser.ROLE === 'admin' ? '1' : '0' %>"
+            >
                 <div class="summary-price-row">
                     <div>
-                        <span class="summary-from">Starting from</span>
+                        <span class="summary-from" id="plannerPriceLabel"><%= rooms.length > 0 ? rooms[0].ROOM_TYPE : 'Starting from' %></span>
                         <div class="summary-price">
-                            &#8377;<%= Number(property.price_per_night).toLocaleString("en-IN") %>
+                            <span id="plannerNightlyPrice">&#8377;<%= Number(rooms.length > 0 ? rooms[0].PRICE_PER_NIGHT : property.price_per_night).toLocaleString("en-IN") %></span>
                             <span class="summary-night">/ night</span>
                         </div>
                     </div>
@@ -196,39 +203,172 @@
                     </div>
                 </div>
 
-                <div class="summary-status-row">
-                    <% if (property.AVAILABILITY_STATUS === 'available') { %>
-                        <span class="status-badge status-available">
-                            <span class="status-dot"></span> Available to book
-                        </span>
-                    <% } else if (property.AVAILABILITY_STATUS === 'reserved') { %>
-                        <span class="status-badge status-reserved">
-                            <span class="status-dot"></span> Currently reserved
-                        </span>
+                <% if (rooms.length > 0) { %>
+                    <div class="planner-box">
+                        <!-- 1. Room Type -->
+                        <div class="planner-row planner-row-full">
+                            <label for="plannerRoomSelect" class="planner-label">Room type</label>
+                            <div class="planner-select-wrap">
+                                <select id="plannerRoomSelect" class="planner-select">
+                                    <% for (let room of rooms) { %>
+                                        <option
+                                            value="<%= room.ID %>"
+                                            data-price="<%= room.PRICE_PER_NIGHT %>"
+                                            data-capacity="<%= room.CAPACITY %>"
+                                            data-total="<%= room.TOTAL_ROOMS %>"
+                                        >
+                                            <%= room.ROOM_TYPE %> (&#8377;<%= Number(room.PRICE_PER_NIGHT).toLocaleString("en-IN") %>/night)
+                                        </option>
+                                    <% } %>
+                                </select>
+                                <svg class="planner-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- 2. Check-in / Check-out Trigger + Smooth Calendar Popover -->
+                        <div class="planner-dates-wrap">
+                            <button
+                                type="button"
+                                class="planner-dates-trigger"
+                                id="plannerDatesTrigger"
+                                aria-expanded="false"
+                                aria-controls="plannerCalendarPopover"
+                            >
+                                <span class="planner-date-cell" id="plannerCheckInCell">
+                                    <span class="planner-label">Check-in</span>
+                                    <span class="planner-date-val is-placeholder" id="plannerCheckInText">Add date</span>
+                                </span>
+                                <span class="planner-date-divider" aria-hidden="true"></span>
+                                <span class="planner-date-cell" id="plannerCheckOutCell">
+                                    <span class="planner-label">Check-out</span>
+                                    <span class="planner-date-val is-placeholder" id="plannerCheckOutText">Add date</span>
+                                </span>
+                            </button>
+
+                            <div class="planner-cal-popover" id="plannerCalendarPopover" aria-hidden="true">
+                                <div class="planner-cal-top">
+                                    <span class="planner-cal-kicker" id="plannerCalRoom">Check room availability</span>
+                                    <span class="planner-cal-hint" id="plannerCalHint">Select check-in date</span>
+                                </div>
+
+                                <div class="planner-cal-header">
+                                    <button type="button" class="planner-cal-nav" id="plannerPrevMonth" aria-label="Previous month">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <polyline points="15 18 9 12 15 6"></polyline>
+                                        </svg>
+                                    </button>
+                                    <span class="planner-cal-month" id="plannerCalMonth"></span>
+                                    <button type="button" class="planner-cal-nav" id="plannerNextMonth" aria-label="Next month">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <polyline points="9 18 15 12 9 6"></polyline>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <div class="planner-cal-weekdays" aria-hidden="true">
+                                    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                                </div>
+
+                                <div class="planner-cal-grid" id="plannerCalGrid" role="grid"></div>
+
+                                <div class="planner-cal-footer">
+                                    <div class="planner-cal-legend">
+                                        <span><i class="legend-dot legend-available"></i>Available</span>
+                                        <span><i class="legend-dot legend-soldout"></i>Unavailable</span>
+                                    </div>
+                                    <div class="planner-cal-actions">
+                                        <button type="button" class="planner-cal-clear" id="plannerClearDates">Clear</button>
+                                        <button type="button" class="planner-cal-done" id="plannerCloseCal">Close</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Rooms & Guests -->
+                        <div class="planner-row-split">
+                            <div class="planner-row">
+                                <label for="plannerRoomsSelect" class="planner-label">Rooms</label>
+                                <div class="planner-select-wrap">
+                                    <select id="plannerRoomsSelect" class="planner-select">
+                                        <% for (let r = 1; r <= rooms[0].TOTAL_ROOMS; r++) { %>
+                                            <option value="<%= r %>"><%= r %> <%= r === 1 ? 'Room' : 'Rooms' %></option>
+                                        <% } %>
+                                    </select>
+                                    <svg class="planner-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="planner-row">
+                                <label for="plannerGuestsSelect" class="planner-label">Guests</label>
+                                <div class="planner-select-wrap">
+                                    <select id="plannerGuestsSelect" class="planner-select">
+                                        <% for (let g = 1; g <= rooms[0].CAPACITY; g++) { %>
+                                            <option value="<%= g %>"><%= g %> <%= g === 1 ? 'Guest' : 'Guests' %></option>
+                                        <% } %>
+                                    </select>
+                                    <svg class="planner-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Availability Bar (shown only when dates are picked or property is unavailable) -->
+                    <div
+                        class="planner-avail-bar <%= property.AVAILABILITY_STATUS === 'available' ? '' : 'is-state-unavailable' %>"
+                        id="plannerStatus"
+                        aria-live="polite"
+                        <%= property.AVAILABILITY_STATUS === 'available' ? 'hidden' : '' %>
+                    >
+                        <% if (property.AVAILABILITY_STATUS !== 'available') { %>
+                            <div class="planner-avail-left">
+                                <span class="planner-avail-dot is-soldout" aria-hidden="true"></span>
+                                <span class="planner-avail-text">Currently unavailable</span>
+                            </div>
+                        <% } %>
+                    </div>
+
+                    <!-- Live Price Breakdown (revealed once both dates are picked) -->
+                    <div class="planner-breakdown" id="plannerBreakdown" hidden>
+                        <div class="planner-breakdown-row">
+                            <span id="plannerCalcLabel"></span>
+                            <span id="plannerCalcAmount"></span>
+                        </div>
+                        <div class="planner-breakdown-total">
+                            <span>Total (INR)</span>
+                            <strong id="plannerTotalAmount"></strong>
+                        </div>
+                    </div>
+
+                    <% if (currentUser && currentUser.ROLE === 'admin') { %>
+                        <span class="summary-cta-btn planner-cta-disabled" id="plannerBookBtn">Admin view only</span>
+                    <% } else if (property.AVAILABILITY_STATUS === 'available') { %>
+                        <a href="/bookings/new/<%= rooms[0].ID %>" class="summary-cta-btn" id="plannerBookBtn" data-mode="check">
+                            Check availability
+                        </a>
                     <% } else { %>
-                        <span class="status-badge status-unavailable">
-                            <span class="status-dot"></span> Currently unavailable
-                        </span>
+                        <span class="summary-cta-btn planner-cta-disabled" id="plannerBookBtn">Currently unavailable</span>
                     <% } %>
-                </div>
 
-                <div class="summary-facts">
-                    <div class="summary-fact-item">
-                        <span class="fact-label">City</span>
-                        <span class="fact-val"><%= property.city %>, <%= property.state %></span>
+                    <p class="summary-note" id="plannerNote">
+                        <% if (!currentUser) { %>
+                            Check dates and total price freely. Log in when you are ready to book.
+                        <% } else { %>
+                            Select dates to preview total price before booking.
+                        <% } %>
+                    </p>
+                <% } else { %>
+                    <div class="summary-status-row">
+                        <span class="status-badge status-unavailable">
+                            <span class="status-dot"></span> No rooms listed yet
+                        </span>
                     </div>
-                    <div class="summary-fact-item">
-                        <span class="fact-label">Max Guests</span>
-                        <span class="fact-val">Up to <%= property.max_guests %> guests</span>
-                    </div>
-                    <div class="summary-fact-item">
-                        <span class="fact-label">Room Options</span>
-                        <span class="fact-val"><%= rooms.length %> categories</span>
-                    </div>
-                </div>
-
-                <a href="#rooms-section" class="summary-cta-btn">Choose a room</a>
-                <p class="summary-note">Select a room below to view pricing and book</p>
+                    <a href="#rooms-section" class="summary-cta-btn">View rooms</a>
+                <% } %>
             </div>
         </aside>
 
@@ -236,42 +376,58 @@
 
     <section class="show-section rooms-section" id="rooms-section">
         <div class="section-header-row">
-            <h2 class="section-heading">Choose your room</h2>
-            <span class="section-count"><%= rooms.length %> room types available</span>
+            <h2 class="section-heading">Room options</h2>
+            <span class="section-count"><%= rooms.length %> <%= rooms.length === 1 ? 'room type' : 'room types' %></span>
         </div>
 
         <% if (rooms.length === 0) { %>
             <p class="empty-muted">No rooms have been added for this property yet.</p>
         <% } else { %>
             <div class="rooms-list">
-                <% for (let room of rooms) { %>
-                    <article class="room-card">
+                <% rooms.forEach((room, roomIdx) => { %>
+                    <article class="room-card <%= roomIdx === 0 ? 'is-selected-room' : '' %>" data-room-card="<%= room.ID %>">
 
                         <div class="room-media">
                             <% if (room.images.length > 0) { %>
-                                <img src="<%= room.images[0].IMAGE_URL %>" alt="<%= room.ROOM_TYPE %>" class="room-main-img" loading="lazy" decoding="async">
+                                <div class="room-main-frame">
+                                    <img src="<%= optImg(room.images[0].IMAGE_URL, 960) %>" alt="<%= room.ROOM_TYPE %>" class="room-main-img" width="960" height="720" loading="lazy" decoding="async">
+                                </div>
 
                                 <% if (room.images.length > 1) { %>
                                     <div class="room-thumbs">
                                         <% for (let k = 1; k < room.images.length; k++) { %>
-                                            <img src="<%= room.images[k].IMAGE_URL %>" alt="<%= room.ROOM_TYPE %> extra photo" class="room-thumb-img" loading="lazy" decoding="async">
+                                            <div class="room-thumb-frame">
+                                                <img src="<%= optImg(room.images[k].IMAGE_URL, 480) %>" alt="<%= room.ROOM_TYPE %> interior view" class="room-thumb-img" width="960" height="720" loading="lazy" decoding="async">
+                                            </div>
                                         <% } %>
                                     </div>
                                 <% } %>
                             <% } else { %>
-                                <img src="<%= property.image %>" alt="<%= room.ROOM_TYPE %>" class="room-main-img" loading="lazy" decoding="async">
+                                <div class="room-main-frame">
+                                    <img src="<%= optImg(property.image, 960) %>" alt="<%= room.ROOM_TYPE %>" class="room-main-img" width="960" height="720" loading="lazy" decoding="async">
+                                </div>
                             <% } %>
                         </div>
 
                         <div class="room-content">
                             <div class="room-top">
                                 <div>
-                                    <h3 class="room-title"><%= room.ROOM_TYPE %></h3>
+                                    <div class="room-title-row">
+                                        <h3 class="room-title"><%= room.ROOM_TYPE %></h3>
+                                        <% if (!(currentUser && currentUser.ROLE === 'admin') && property.AVAILABILITY_STATUS === 'available' && room.TOTAL_ROOMS > 0) { %>
+                                            <span
+                                                class="room-selected-pill"
+                                                data-selected-pill="<%= room.ID %>"
+                                                <%= roomIdx === 0 ? '' : 'hidden' %>
+                                            >Selected</span>
+                                        <% } %>
+                                    </div>
                                     <p class="room-meta">
                                         Up to <strong><%= room.CAPACITY %> guests</strong>
                                         &middot;
-                                        <strong><%= room.TOTAL_ROOMS %></strong> rooms available
+                                        <strong><%= room.TOTAL_ROOMS %></strong> total rooms
                                     </p>
+                                    <p class="room-live-status" data-room-live-status="<%= room.ID %>" hidden></p>
                                 </div>
 
                                 <div class="room-price-box">
@@ -294,7 +450,14 @@
                                 <% if (currentUser && currentUser.ROLE === 'admin') { %>
                                     <span class="room-book-btn room-book-disabled">Admin view only</span>
                                 <% } else if (property.AVAILABILITY_STATUS === 'available' && room.TOTAL_ROOMS > 0) { %>
-                                    <a href="/bookings/new/<%= room.ID %>" class="room-book-btn">Book this room</a>
+                                    <button
+                                        type="button"
+                                        class="room-select-btn"
+                                        data-select-room="<%= room.ID %>"
+                                        <%= roomIdx === 0 ? 'hidden' : '' %>
+                                    >
+                                        Select room
+                                    </button>
                                 <% } else { %>
                                     <span class="room-book-btn room-book-disabled">Not available</span>
                                 <% } %>
@@ -302,7 +465,7 @@
                         </div>
 
                     </article>
-                <% } %>
+                <% }); %>
             </div>
         <% } %>
     </section>
@@ -467,12 +630,13 @@
         <span class="mobile-sticky-from">Starting from</span>
         <strong>&#8377;<%= Number(property.price_per_night).toLocaleString("en-IN") %> <span>/ night</span></strong>
     </div>
-    <a href="#rooms-section" class="mobile-sticky-cta">Choose a room</a>
+    <a href="#stayPlanner" class="mobile-sticky-cta">Check dates</a>
 </div>
 
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="/css/stayora-map.css<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>">
 <script src="/vendor/leaflet/leaflet.js" defer></script>
 <script src="/js/showMap.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>
+<script src="/js/showAvailability.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>
 <script src="/js/showGallery.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>
 <script src="/js/recentStays.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>

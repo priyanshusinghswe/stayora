@@ -281,22 +281,6 @@ body:has(.ab-home) .site-header.is-scrolled::before {
     transform: scale(0.98);
 }
 
-.ab-dock-sub {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 6px 10px;
-    margin: 0;
-    font-size: 12.5px;
-    line-height: 18px;
-    color: var(--ab-text-muted);
-}
-
-.ab-dot {
-    opacity: 0.45;
-}
-
 /* Search Popovers (GPU opacity + transform only) */
 .ab-search-popover {
     position: absolute;

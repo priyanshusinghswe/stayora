@@ -34,7 +34,7 @@
             <% for (let item of listings) { %>
                 <article class="listing-card host-listing-card">
                     <div class="listing-img-box">
-                        <img src="<%= item.image %>" alt="<%= item.title %>" class="listing-img" loading="lazy" decoding="async">
+                        <img src="<%= optImg(item.image, 640) %>" alt="<%= item.title %>" class="listing-img" loading="lazy" decoding="async">
                         <span class="listing-type"><%= item.PROPERTY_TYPE %></span>
                         <span class="host-status-badge host-status-<%= item.verification_status %>">
                             <%= item.verification_status %>

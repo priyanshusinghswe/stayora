@@ -45,13 +45,13 @@
 
     <div class="host-media-section">
         <div class="host-cover-wrap">
-            <img src="<%= property.image %>" alt="<%= property.title %>" class="host-cover-img" decoding="async">
+            <img src="<%= optImg(property.image, 1200) %>" alt="<%= property.title %>" class="host-cover-img" fetchpriority="high" decoding="async">
         </div>
 
         <% if (propertyImages && propertyImages.length > 0) { %>
             <div class="host-gallery-strip">
                 <% for (let img of propertyImages) { %>
-                    <img src="<%= img.IMAGE_URL %>" alt="<%= property.title %> gallery photo" class="host-gallery-thumb" loading="lazy" decoding="async">
+                    <img src="<%= optImg(img.IMAGE_URL, 480) %>" alt="<%= property.title %> gallery photo" class="host-gallery-thumb" loading="lazy" decoding="async">
                 <% } %>
             </div>
         <% } %>
@@ -138,9 +138,9 @@
                     <article class="host-room-card">
                         <div class="host-room-media">
                             <% if (room.images && room.images.length > 0) { %>
-                                <img src="<%= room.images[0].IMAGE_URL %>" alt="<%= room.ROOM_TYPE %>" class="host-room-img" loading="lazy" decoding="async">
+                                <img src="<%= optImg(room.images[0].IMAGE_URL, 640) %>" alt="<%= room.ROOM_TYPE %>" class="host-room-img" loading="lazy" decoding="async">
                             <% } else { %>
-                                <img src="<%= property.image %>" alt="<%= room.ROOM_TYPE %>" class="host-room-img" loading="lazy" decoding="async">
+                                <img src="<%= optImg(property.image, 640) %>" alt="<%= room.ROOM_TYPE %>" class="host-room-img" loading="lazy" decoding="async">
                             <% } %>
                         </div>
 

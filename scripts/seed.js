@@ -3,7 +3,12 @@ import { faker } from "@faker-js/faker";
 import { v4 as uuidv4 } from "uuid";
 import bcrypt from "bcrypt";
 import db from "../config/db.js";
-import { ALL_INDIA_PHOTOS, HOME_EDITORIAL_PHOTOS, getCityStayPool } from "../utils/indianPhotos.js";
+import {
+    ALL_INDIA_PHOTOS,
+    HOME_EDITORIAL_PHOTOS,
+    getCityStayPool,
+    pickRoomPhotosForProperty,
+} from "../utils/indianPhotos.js";
 
 const TOTAL_PROPERTIES = 2000;
 const TOTAL_HOSTS = 40;
@@ -288,7 +293,10 @@ async function seed() {
             let totalRoomsSum = 0;
             let maxGuestsForProp = 1;
 
-            for (const tmpl of chosenTemplates) {
+            const roomPhotoSets = pickRoomPhotosForProperty(chosenTemplates, type, propId);
+
+            for (let tIdx = 0; tIdx < chosenTemplates.length; tIdx++) {
+                const tmpl = chosenTemplates[tIdx];
                 const roomId = uuidv4();
                 const roomUnits = type === "villa" ? randInt(1, 3) : randInt(2, 10);
                 const roomPrice = Math.round((basePrice * tmpl.mult) / 50) * 50;
@@ -305,8 +313,8 @@ async function seed() {
                     roomPrice,
                 ]);
 
-                // 2 distinct Indian photos per room
-                const rImgs = pickUnique(STAY_IMAGE_POOL, 2);
+                // 2 unique, category-matched Indian room interior photos per room
+                const rImgs = roomPhotoSets[tIdx] || [];
                 for (const url of rImgs) {
                     roomImageRows.push([uuidv4(), roomId, url]);
                 }

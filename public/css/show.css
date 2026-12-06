@@ -722,10 +722,9 @@ body:has(.show-page) {
     border: 1px solid rgba(31, 27, 22, 0.1);
     border-radius: 14px;
     padding: 16px;
-    contain: layout style;
+    contain: layout style paint;
     transition:
-        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
         background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -737,15 +736,23 @@ body:has(.show-page) {
     min-width: 0;
 }
 
-.room-main-img {
+.room-main-frame {
     width: 100%;
     height: 215px;
-    object-fit: cover;
     border-radius: 10px;
+    overflow: hidden;
+    background-color: #f4f4f2;
+}
+
+.room-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     display: block;
     background-color: #f4f4f2;
     cursor: zoom-in;
-    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translate3d(0, 0, 0) scale(1);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .room-thumbs {
@@ -754,15 +761,23 @@ body:has(.show-page) {
     gap: 8px;
 }
 
+.room-thumb-frame {
+    width: 100%;
+    height: 68px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f4f4f2;
+}
+
 .room-thumb-img {
     width: 100%;
-    height: 64px;
+    height: 100%;
     object-fit: cover;
-    border-radius: 8px;
     display: block;
     background-color: #f4f4f2;
     cursor: zoom-in;
-    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translate3d(0, 0, 0) scale(1);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .room-content {
@@ -929,11 +944,11 @@ body:has(.show-page) {
     border: 1px solid rgba(31, 27, 22, 0.09);
     border-radius: 12px;
     padding: 20px;
+    contain: layout style paint;
     transition:
-        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .review-user-row {
@@ -1387,10 +1402,9 @@ body.lightbox-open {
     display: flex;
     flex-direction: column;
     box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
-    contain: layout style;
+    contain: layout style paint;
     transition:
-        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1565,24 +1579,22 @@ body.lightbox-open {
 
     .room-card:hover {
         background-color: #ffffff;
-        transform: translate3d(0, -3px, 0);
-        border-color: rgba(27, 77, 126, 0.22);
-        box-shadow: 0 14px 32px -14px rgba(31, 27, 22, 0.12);
+        transform: translate3d(0, -2px, 0);
+        border-color: rgba(27, 77, 126, 0.24);
     }
 
-    .room-main-img:hover {
-        transform: translate3d(0, 0, 0) scale(1.025);
+    .room-main-frame:hover .room-main-img {
+        transform: translate3d(0, 0, 0) scale(1.035);
     }
 
-    .room-thumb-img:hover {
-        transform: scale(1.03);
+    .room-thumb-frame:hover .room-thumb-img {
+        transform: translate3d(0, 0, 0) scale(1.05);
     }
 
     .review-card:hover {
         background-color: #ffffff;
-        border-color: rgba(31, 27, 22, 0.16);
+        border-color: rgba(31, 27, 22, 0.18);
         transform: translate3d(0, -2px, 0);
-        box-shadow: 0 12px 28px -12px rgba(31, 27, 22, 0.08);
     }
 
     .stayora-lb-close:hover {
@@ -1606,9 +1618,8 @@ body.lightbox-open {
     }
 
     .similar-stay-card:hover {
-        transform: translate3d(0, -4px, 0);
-        border-color: rgba(27, 77, 126, 0.24);
-        box-shadow: 0 14px 32px -12px rgba(31, 27, 22, 0.12);
+        transform: translate3d(0, -3px, 0);
+        border-color: rgba(27, 77, 126, 0.26);
     }
 
     .similar-stay-card:hover .similar-stay-img {
@@ -1758,4 +1769,678 @@ body.lightbox-open {
     .stayora-lb-img {
         transition-duration: 0.01ms !important;
     }
+}
+
+
+/* ==========================================================================
+   AIRBNB-GRADE STAY AVAILABILITY CALENDAR & PRICE PLANNER (GPU-Smooth)
+   ========================================================================== */
+
+.planner-box {
+    border: 1px solid rgba(31, 27, 22, 0.22);
+    border-radius: 14px;
+    background-color: #ffffff;
+    margin-bottom: 14px;
+    transition: border-color 0.16s ease;
+}
+
+.planner-box:hover {
+    border-color: rgba(31, 27, 22, 0.34);
+}
+
+.planner-row {
+    padding: 10px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    transition: background-color 0.15s ease;
+}
+
+.planner-row:focus-within {
+    background-color: #faf9f6;
+}
+
+.planner-row-full {
+    border-bottom: 1px solid rgba(31, 27, 22, 0.14);
+    border-radius: 13px 13px 0 0;
+}
+
+.planner-row-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid rgba(31, 27, 22, 0.14);
+}
+
+.planner-row-split .planner-row:first-child {
+    border-right: 1px solid rgba(31, 27, 22, 0.14);
+    border-radius: 0 0 0 13px;
+}
+
+.planner-row-split .planner-row:last-child {
+    border-radius: 0 0 13px 0;
+}
+
+.planner-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #5e554a;
+}
+
+.planner-select-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.planner-select {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #1f1b16;
+    outline: none;
+    cursor: pointer;
+    padding: 2px 22px 0 0;
+    text-overflow: ellipsis;
+}
+
+.planner-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.planner-chevron {
+    position: absolute;
+    right: 0;
+    width: 15px;
+    height: 15px;
+    color: #5e554a;
+    pointer-events: none;
+}
+
+.planner-dates-wrap {
+    position: relative;
+}
+
+.planner-dates-trigger {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    border: none;
+    background: transparent;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.planner-date-cell {
+    padding: 10px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: background-color 0.15s ease;
+}
+
+.planner-date-cell:hover {
+    background-color: #faf9f6;
+}
+
+.planner-date-cell.is-active {
+    background-color: #faf9f6;
+    box-shadow: inset 0 0 0 1.5px #1f1b16;
+    border-radius: 8px;
+}
+
+.planner-date-divider {
+    background-color: rgba(31, 27, 22, 0.14);
+}
+
+.planner-date-val {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #1f1b16;
+    font-variant-numeric: tabular-nums;
+}
+
+.planner-date-val.is-placeholder {
+    color: #8a8175;
+    font-weight: 400;
+}
+
+/* Smooth GPU-Composited Calendar Popover (opacity + translate3d only, zero layout jank) */
+.planner-cal-popover {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 100%;
+    min-width: 296px;
+    z-index: 60;
+    background-color: #ffffff;
+    border: 1px solid rgba(31, 27, 22, 0.12);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow:
+        0 20px 44px -10px rgba(20, 17, 15, 0.18),
+        0 4px 12px rgba(20, 17, 15, 0.06);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, -6px, 0) scale(0.985);
+    transform-origin: top center;
+    contain: layout style;
+    transition:
+        opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.18s linear;
+}
+
+@media (min-width: 768px) {
+    .planner-cal-popover {
+        width: 340px;
+    }
+}
+
+.planner-cal-popover.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    will-change: transform, opacity;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.planner-cal-top {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(31, 27, 22, 0.08);
+}
+
+.planner-cal-kicker {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #7b7266;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.planner-cal-hint {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1f1b16;
+    font-variant-numeric: tabular-nums;
+}
+
+.planner-cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.planner-cal-month {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #1f1b16;
+}
+
+.planner-cal-nav {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid rgba(31, 27, 22, 0.12);
+    background-color: #ffffff;
+    color: #1f1b16;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.14s ease, transform 0.14s ease;
+}
+
+.planner-cal-nav svg {
+    width: 15px;
+    height: 15px;
+}
+
+.planner-cal-nav:hover:not(:disabled) {
+    background-color: #f4f3ef;
+}
+
+.planner-cal-nav:active:not(:disabled) {
+    transform: scale(0.92);
+}
+
+.planner-cal-nav:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.planner-cal-weekdays,
+.planner-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 4px;
+    text-align: center;
+}
+
+.planner-cal-weekdays {
+    margin-bottom: 6px;
+}
+
+.planner-cal-weekdays span {
+    font-size: 11px;
+    font-weight: 600;
+    color: #8a8175;
+    padding: 2px 0;
+}
+
+/* Continuous Airbnb Range Strip Cell */
+.planner-cal-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+}
+
+.planner-cal-cell.is-in-range,
+.planner-cal-cell.is-hover-range {
+    background-color: #f2f0eb;
+}
+
+.planner-cal-cell.is-start.has-range::before,
+.planner-cal-cell.is-end.has-range::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background-color: #f2f0eb;
+    z-index: 0;
+}
+
+.planner-cal-cell.is-start.has-range::before {
+    right: 0;
+}
+
+.planner-cal-cell.is-end.has-range::before {
+    left: 0;
+}
+
+.planner-cal-cell.is-hover-end {
+    background: linear-gradient(90deg, #f2f0eb 50%, transparent 50%);
+}
+
+.planner-cal-day {
+    position: relative;
+    z-index: 1;
+    width: 38px;
+    height: 38px;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: #1f1b16;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.12s ease;
+}
+
+.planner-cal-day.is-available:hover {
+    border-color: #1f1b16;
+    background-color: #ffffff;
+}
+
+.planner-cal-day.is-available:active {
+    transform: scale(0.92);
+}
+
+.planner-cal-day.is-today::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: #1b4d7e;
+}
+
+.planner-cal-day.is-selected {
+    background-color: #1f1b16 !important;
+    border-color: #1f1b16 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.planner-cal-day.is-selected.is-today::after {
+    background-color: #ffffff;
+}
+
+.planner-cal-cell.is-hover-end .planner-cal-day {
+    border-color: #1f1b16;
+    background-color: #ffffff;
+}
+
+.planner-cal-day.is-past {
+    color: #ccc6bd;
+    cursor: not-allowed;
+}
+
+.planner-cal-day.is-soldout {
+    color: #b5aea4;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.planner-cal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(31, 27, 22, 0.09);
+    font-size: 11.5px;
+    color: #5e554a;
+}
+
+.planner-cal-legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.planner-cal-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-available {
+    background-color: #1f1b16;
+}
+
+.legend-soldout {
+    background-color: #c5beb4;
+}
+
+.planner-cal-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.planner-cal-clear {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5e554a;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 4px 2px;
+}
+
+.planner-cal-clear:hover {
+    color: #1f1b16;
+}
+
+.planner-cal-done {
+    border: none;
+    border-radius: 8px;
+    background-color: #1f1b16;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.planner-cal-done:hover {
+    opacity: 0.9;
+}
+
+.planner-cal-done:active {
+    transform: scale(0.96);
+}
+
+.planner-avail-bar[hidden] {
+    display: none;
+}
+
+.planner-avail-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    background-color: #faf9f6;
+    border: 1px solid rgba(31, 27, 22, 0.1);
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.planner-avail-bar.is-state-available {
+    background-color: rgba(21, 128, 61, 0.06);
+    border-color: rgba(21, 128, 61, 0.2);
+}
+
+.planner-avail-bar.is-state-warning {
+    background-color: rgba(154, 103, 0, 0.06);
+    border-color: rgba(154, 103, 0, 0.2);
+}
+
+.planner-avail-bar.is-state-unavailable {
+    background-color: rgba(185, 28, 28, 0.06);
+    border-color: rgba(185, 28, 28, 0.2);
+}
+
+.planner-avail-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.planner-avail-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.planner-avail-dot.is-idle {
+    background-color: #1b4d7e;
+}
+
+.planner-avail-dot.is-available {
+    background-color: #15803d;
+}
+
+.planner-avail-dot.is-warning {
+    background-color: #9a6700;
+}
+
+.planner-avail-dot.is-soldout {
+    background-color: #b91c1c;
+}
+
+.planner-avail-text {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #1f1b16;
+}
+
+.planner-avail-bar.is-state-available .planner-avail-text {
+    color: #14532d;
+}
+
+.planner-avail-bar.is-state-unavailable .planner-avail-text {
+    color: #991b1b;
+}
+
+.planner-avail-meta {
+    font-size: 12px;
+    font-weight: 500;
+    color: #5e554a;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+.planner-avail-action {
+    border: none;
+    background: transparent;
+    padding: 2px 0;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1b4d7e;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.planner-avail-action:hover {
+    color: #1f1b16;
+}
+
+.planner-breakdown {
+    border-top: 1px solid rgba(31, 27, 22, 0.09);
+    padding-top: 14px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.planner-breakdown-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+    color: #4a433a;
+    font-variant-numeric: tabular-nums;
+}
+
+.planner-breakdown-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid rgba(31, 27, 22, 0.09);
+    font-size: 15.5px;
+    color: #1f1b16;
+    font-variant-numeric: tabular-nums;
+}
+
+.planner-cta-disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.room-live-status {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.room-live-status.is-available {
+    color: #15803d;
+}
+
+.room-live-status.is-soldout {
+    color: #b91c1c;
+}
+
+
+/* Room card selection sync (Selected pill beside title, Select room on inactive cards) */
+.room-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.room-selected-pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #1b4d7e;
+    background-color: rgba(27, 77, 126, 0.09);
+    border: 1px solid rgba(27, 77, 126, 0.22);
+    padding: 2px 9px;
+    border-radius: 999px;
+    line-height: 1.5;
+}
+
+.room-selected-pill[hidden],
+.room-select-btn[hidden] {
+    display: none;
+}
+
+.room-card.is-selected-room {
+    border-color: rgba(27, 77, 126, 0.45);
+    background-color: #ffffff;
+    box-shadow: 0 6px 20px -10px rgba(27, 77, 126, 0.18);
+}
+
+.room-select-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(31, 27, 22, 0.22);
+    background-color: #ffffff;
+    color: #1f1b16;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+.room-select-btn:hover {
+    border-color: #1f1b16;
+    background-color: #faf9f6;
+}
+
+.room-select-btn:active {
+    transform: scale(0.97);
 }

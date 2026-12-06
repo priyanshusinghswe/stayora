@@ -116,9 +116,7 @@ textarea:focus-visible {
     border: 1px solid var(--stayora-hairline, #e0e0e0);
     pointer-events: none;
     z-index: 0;
-    transition:
-        transform 0.32s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        width 0.32s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
+    transition: transform 0.28s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .has-sliding-thumb > a {
@@ -552,10 +550,8 @@ body:has(.hero) .site-header {
     opacity: 0;
     transform-origin: center center;
     transition:
-        transform 0.26s var(--ease-stayora-out),
-        width 0.24s var(--ease-stayora-out),
-        height 0.24s var(--ease-stayora-out),
-        opacity 0.18s ease;
+        transform 0.22s var(--ease-stayora-out),
+        opacity 0.16s ease;
 }
 
 .nav-popover-liquid-pill.is-stretching {
@@ -606,11 +602,10 @@ body:has(.hero) .site-header {
     justify-content: center;
     flex-shrink: 0;
     transition:
-        background-color 0.24s var(--ease-stayora-out),
-        border-color 0.24s var(--ease-stayora-out),
-        color 0.24s var(--ease-stayora-out),
-        transform 0.32s var(--ease-stayora-spring),
-        box-shadow 0.24s var(--ease-stayora-out);
+        background-color 0.2s var(--ease-stayora-out),
+        border-color 0.2s var(--ease-stayora-out),
+        color 0.2s var(--ease-stayora-out),
+        transform 0.24s var(--ease-stayora-spring);
 }
 
 .nav-popover-pin svg {
@@ -750,10 +745,8 @@ body:has(.hero) .site-header {
     pointer-events: none;
     z-index: 0;
     transition:
-        transform 0.26s var(--ease-stayora-out),
-        width 0.24s var(--ease-stayora-out),
-        height 0.24s var(--ease-stayora-out),
-        opacity 0.18s ease;
+        transform 0.22s var(--ease-stayora-out),
+        opacity 0.16s ease;
 }
 
 .nav-liquid-pill.is-dragging {
@@ -844,7 +837,6 @@ body:has(.hero) .site-header {
         background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
         border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
         color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
         transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -999,9 +991,8 @@ body:has(.hero) .site-header {
     transform: translate3d(0, -10px, 0) scale(0.97);
     transform-origin: top center;
     transition:
-        opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .flash-toast.is-visible {
@@ -1252,13 +1243,10 @@ body:has(.hero) .site-header {
     opacity: 0;
     transform-origin: center center;
     transition:
-        transform 0.26s var(--ease-stayora-out),
-        width 0.24s var(--ease-stayora-out),
-        height 0.24s var(--ease-stayora-out),
-        background 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease,
-        opacity 0.18s ease;
+        transform 0.22s var(--ease-stayora-out),
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        opacity 0.16s ease;
 }
 
 .nav-profile-liquid-pill.is-stretching {

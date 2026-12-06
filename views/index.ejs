@@ -72,7 +72,7 @@
         {
             eyebrow: "Jaipur · Udaipur · Mumbai",
             title: "Heritage and boutique stays",
-            copy: "Design led sandstone havelis and city suites reviewed before publishing",
+            copy: "Restored sandstone havelis and boutique city suites",
             href: "/listings?type=hotel",
             image: "/images/india/jaipur-sandstone-hotel.jpg",
             alt: "Restored Jaipur sandstone heritage boutique hotel courtyard with carved arches and morning sunlight",
@@ -228,14 +228,6 @@
                     <span>Search</span>
                 </button>
             </form>
-
-            <p class="ab-dock-sub">
-                <span>100% admin verified stays</span>
-                <span class="ab-dot" aria-hidden="true">&middot;</span>
-                <span>₹0 checkout platform fee</span>
-                <span class="ab-dot" aria-hidden="true">&middot;</span>
-                <span>Real time room lock across India</span>
-            </p>
         </div>
     </section>
 
@@ -655,15 +647,15 @@
                 <div class="ab-standard-stats">
                     <div class="ab-stat-box">
                         <span class="ab-stat-val ab-tabular"><%= _stats.totalStays > 0 ? `${_stats.totalStays}+` : '100%' %></span>
-                        <span class="ab-stat-lbl"><%= _stats.totalStays > 0 ? 'Admin verified stays' : 'Admin reviewed listings' %></span>
+                        <span class="ab-stat-lbl"><%= _stats.totalStays > 0 ? 'Verified stays' : 'Handpicked stays' %></span>
                     </div>
                     <div class="ab-stat-box">
-                        <span class="ab-stat-val ab-tabular">₹0</span>
-                        <span class="ab-stat-lbl">Hidden checkout fee</span>
+                        <span class="ab-stat-val ab-tabular"><%= _stats.totalCities > 0 ? `${_stats.totalCities}+` : 'Pan India' %></span>
+                        <span class="ab-stat-lbl">Indian destinations</span>
                     </div>
                     <div class="ab-stat-box">
                         <span class="ab-stat-val">Instant</span>
-                        <span class="ab-stat-lbl">Real time room lock</span>
+                        <span class="ab-stat-lbl">Booking confirmation</span>
                     </div>
                 </div>
             </div>

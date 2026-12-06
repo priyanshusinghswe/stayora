@@ -88,17 +88,13 @@ body:has(.guest-page) {
         0 8px 20px -4px rgba(0, 113, 227, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.32);
     transition:
-        background-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.26s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-        box-shadow 0.26s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
+        background-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.22s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .guest-explore-btn:hover,
 .guest-primary-btn:hover {
     background-color: #1482f0;
-    box-shadow:
-        0 12px 26px -4px rgba(0, 113, 227, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.42);
     transform: translateY(-1.5px);
 }
 
@@ -130,18 +126,15 @@ body:has(.guest-page) {
     box-shadow:
         0 2px 8px rgba(0, 0, 0, 0.02),
         0 12px 28px -12px rgba(15, 23, 42, 0.06);
+    contain: layout style;
     transition:
-        transform 0.3s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.3s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
+        transform 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .guest-kpi-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(0, 113, 227, 0.18);
-    box-shadow:
-        0 4px 12px rgba(15, 23, 42, 0.035),
-        0 20px 42px -12px rgba(0, 113, 227, 0.11);
+    transform: translate3d(0, -2px, 0);
+    border-color: rgba(0, 113, 227, 0.22);
 }
 
 .guest-kpi-card:active {
@@ -212,10 +205,9 @@ body:has(.guest-page) {
     border-radius: 9999px;
     white-space: nowrap;
     transition:
-        background-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.26s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.22s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
+        background-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.2s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .guest-tab:hover {
@@ -297,19 +289,15 @@ body:has(.guest-page) {
     box-shadow:
         0 2px 8px rgba(0, 0, 0, 0.02),
         0 14px 34px -14px rgba(15, 23, 42, 0.07);
-    contain: layout style;
+    contain: layout style paint;
     transition:
-        transform 0.32s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.32s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
+        transform 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .guest-booking-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(0, 113, 227, 0.16);
-    box-shadow:
-        0 6px 16px -4px rgba(15, 23, 42, 0.045),
-        0 26px 54px -14px rgba(15, 23, 42, 0.12);
+    transform: translate3d(0, -3px, 0);
+    border-color: rgba(0, 113, 227, 0.2);
 }
 
 .guest-booking-media {
@@ -882,8 +870,7 @@ body:has(.guest-page) {
     gap: 8px;
     transition:
         background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.2s ease;
 }
 
@@ -1250,15 +1237,11 @@ body:has(.guest-page) {
     transition:
         opacity 0.4s ease 0.4s,
         background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.4s,
-        box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        transform 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
 }
 
 .guest-confirmed-btn-done:hover {
     background-color: #1482f0;
-    box-shadow:
-        0 12px 24px -4px rgba(0, 113, 227, 0.44),
-        inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
 .guest-confirmed-btn-done:active {
@@ -1287,17 +1270,13 @@ body:has(.guest-page) {
         0 6px 16px -3px rgba(0, 113, 227, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     transition:
-        background-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-        box-shadow 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
+        background-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.22s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .guest-btn-review:hover {
     background-color: #1482f0;
-    transform: translateY(-1px);
-    box-shadow:
-        0 10px 22px -3px rgba(0, 113, 227, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transform: translate3d(0, -1px, 0);
 }
 
 .guest-btn-review:active {
@@ -1406,9 +1385,8 @@ body:has(.guest-page) {
     resize: vertical;
     min-height: 108px;
     transition:
-        border-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.26s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        background-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
+        border-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        background-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .review-comment-textarea:focus {
@@ -1442,14 +1420,12 @@ body:has(.guest-page) {
         0 6px 18px -3px rgba(0, 113, 227, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     transition:
-        background-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-        box-shadow 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
+        background-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.22s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .guest-review-submit-btn:hover {
     background-color: #1482f0;
-    box-shadow: 0 10px 22px -3px rgba(0, 113, 227, 0.42);
 }
 
 .guest-review-submit-btn:active {

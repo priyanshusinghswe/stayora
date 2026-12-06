@@ -1,10 +1,16 @@
 import express from "express";
+import crypto from "crypto";
 import db from "../config/db.js";
 import redis from "../config/redis.js";
 import { isLoggedIn, isValidUuid } from "../middlewares/auth.js";
 import { getListingsCacheVersion } from "../utils/redisHelpers.js";
 import { sendHostWelcomeEmail } from "../utils/mailer.js";
-import { ALL_INDIA_PHOTOS, getCityStayPool } from "../utils/indianPhotos.js";
+import {
+    ALL_INDIA_PHOTOS,
+    ALL_ROOM_INTERIOR_PHOTOS,
+    getCityStayPool,
+    getPrimaryRoomPhoto,
+} from "../utils/indianPhotos.js";
 
 const lists = express.Router();
 
@@ -20,6 +26,34 @@ function getCleanQueryText(value, maxLength) {
         return "";
     }
     return value.trim().slice(0, maxLength);
+}
+
+// Server-side approximate coordinate offset (~280m-460m) for public listing views & map JSON.
+// Keeps exact host coordinates private until a guest has a confirmed booking.
+const COORD_PRIVACY_SECRET = process.env.SESSION_SECRET || "stayora-approx-coords";
+
+function getApproximateCoords(propertyId, rawLat, rawLng) {
+    if (rawLat === null || rawLat === undefined || rawLng === null || rawLng === undefined) {
+        return { latitude: null, longitude: null };
+    }
+    const lat = Number(rawLat);
+    const lng = Number(rawLng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || (lat === 0 && lng === 0)) {
+        return { latitude: null, longitude: null };
+    }
+
+    const digest = crypto
+        .createHmac("sha256", COORD_PRIVACY_SECRET)
+        .update(String(propertyId))
+        .digest();
+
+    const angle = (digest.readUInt16BE(0) / 65535) * 2 * Math.PI;
+    const dist = 0.0025 + (digest.readUInt16BE(2) / 65535) * 0.0017;
+
+    return {
+        latitude: Number((lat + Math.sin(angle) * dist).toFixed(4)),
+        longitude: Number((lng + Math.cos(angle) * dist).toFixed(4)),
+    };
 }
 
 // 1. GET /listings -> Show approved stays with optional city, type, price, sort, and pagination
@@ -73,17 +107,19 @@ lists.get("/", async (req, res, next) => {
 
         if (cachedValue) {
             const parsedObj = JSON.parse(cachedValue);
-            return res.render("listings/listings", {
-                title: city ? `Stays in ${city}` : "All Stays",
-                listings: parsedObj.listings,
-                totalPages: parsedObj.totalPages,
-                currentPage: parsedObj.currentPage,
-                searchQuery: city,
-                type: type,
-                price: price,
-                sort: sort,
-                savedPropertyIds,
-            });
+            if (parsedObj.coordsSafe) {
+                return res.render("listings/listings", {
+                    title: city ? `Stays in ${city}` : "All Stays",
+                    listings: parsedObj.listings,
+                    totalPages: parsedObj.totalPages,
+                    currentPage: parsedObj.currentPage,
+                    searchQuery: city,
+                    type: type,
+                    price: price,
+                    sort: sort,
+                    savedPropertyIds,
+                });
+            }
         }
 
         // Step 4: Build SQL WHERE conditions safely using ? placeholders
@@ -161,16 +197,18 @@ lists.get("/", async (req, res, next) => {
         const usedOnPage = new Set();
         let fallbackCursor = (page - 1) * 12;
         const listings = rawListings.map((item) => {
-            const img = item.image || "";
+            const approx = getApproximateCoords(item.ID, item.latitude, item.longitude);
+            const safeItem = { ...item, latitude: approx.latitude, longitude: approx.longitude };
+            const img = safeItem.image || "";
             if (img.includes("cloudinary.com")) {
                 usedOnPage.add(img);
-                return item;
+                return safeItem;
             }
             if (img && !usedOnPage.has(img)) {
                 usedOnPage.add(img);
-                return item;
+                return safeItem;
             }
-            const cityPool = getCityStayPool(item.city);
+            const cityPool = getCityStayPool(safeItem.city);
             let replacement = cityPool.find((p) => !usedOnPage.has(p));
             if (!replacement) {
                 for (let step = 0; step < ALL_INDIA_PHOTOS.length; step++) {
@@ -184,7 +222,7 @@ lists.get("/", async (req, res, next) => {
             }
             const finalImg = replacement || img || "/images/india/in-goa_agonda.jpg";
             usedOnPage.add(finalImg);
-            return { ...item, image: finalImg };
+            return { ...safeItem, image: finalImg };
         });
 
         // Step 7: Save non-empty results in Redis in background (never blocks HTML render)
@@ -193,7 +231,7 @@ lists.get("/", async (req, res, next) => {
             redis
                 .set(
                     finalCacheKey,
-                    JSON.stringify({ listings: listings, totalPages: totalPages, currentPage: page }),
+                    JSON.stringify({ listings: listings, totalPages: totalPages, currentPage: page, coordsSafe: true }),
                     "EX",
                     600
                 )
@@ -360,17 +398,20 @@ lists.get("/map-state-stays", async (req, res) => {
                 params
             );
 
-            stays = stayRows.map((row) => ({
-                id: row.ID,
-                title: row.title,
-                image: row.image,
-                city: row.city,
-                state: row.state,
-                type: row.PROPERTY_TYPE,
-                price: Number(row.price_per_night) || 0,
-                lat: row.latitude !== null && row.latitude !== undefined ? Number(row.latitude) : null,
-                lng: row.longitude !== null && row.longitude !== undefined ? Number(row.longitude) : null,
-            }));
+            stays = stayRows.map((row) => {
+                const approx = getApproximateCoords(row.ID, row.latitude, row.longitude);
+                return {
+                    id: row.ID,
+                    title: row.title,
+                    image: row.image,
+                    city: row.city,
+                    state: row.state,
+                    type: row.PROPERTY_TYPE,
+                    price: Number(row.price_per_night) || 0,
+                    lat: approx.latitude,
+                    lng: approx.longitude,
+                };
+            });
         }
 
         const publicPayload = {
@@ -465,6 +506,103 @@ function buildPropertyMeta(property) {
     };
 }
 
+function formatLocalDate(dateObj) {
+    const year = dateObj.getFullYear();
+    const month = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const day = String(dateObj.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+}
+
+// 3B. GET /listings/:id/availability -> Public read-only room availability for the show page calendar
+// Returns only anonymous booked date ranges (no guest PII) so visitors can check dates & prices without logging in.
+lists.get("/:id/availability", async (req, res) => {
+    try {
+        const propertyId = req.params.id;
+        if (!isValidUuid(propertyId)) {
+            return res.status(404).json({ error: "Property not found." });
+        }
+
+        const [propertyRows] = await db.execute(
+            `SELECT ID, AVAILABILITY_STATUS, check_in_time
+             FROM properties
+             WHERE ID = ? AND verification_status = 'approved'`,
+            [propertyId]
+        );
+        if (propertyRows.length === 0) {
+            return res.status(404).json({ error: "Property not found." });
+        }
+
+        const property = propertyRows[0];
+        const [roomRows] = await db.execute(
+            `SELECT ID, ROOM_TYPE, PRICE_PER_NIGHT, CAPACITY, TOTAL_ROOMS
+             FROM rooms
+             WHERE property_id = ?
+             ORDER BY PRICE_PER_NIGHT ASC`,
+            [propertyId]
+        );
+
+        const now = new Date();
+        const todayDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const todayStr = formatLocalDate(todayDate);
+
+        // If today's check-in cutoff time has already passed, earliest check-in starts tomorrow
+        const timeParts = String(property.check_in_time || "13:00:00").split(":");
+        const todayCheckInCutoff = new Date(todayDate.getTime());
+        todayCheckInCutoff.setHours(Number(timeParts[0]) || 13, Number(timeParts[1]) || 0, 0, 0);
+
+        const earliestDate = new Date(todayDate.getTime());
+        if (now >= todayCheckInCutoff) {
+            earliestDate.setDate(earliestDate.getDate() + 1);
+        }
+        const earliestCheckIn = formatLocalDate(earliestDate);
+
+        // Fetch upcoming active bookings for all rooms of this property (dates & room counts only)
+        const [bookingRows] = await db.execute(
+            `SELECT bookings.ROOM_ID, bookings.CHECK_IN_DATE, bookings.CHECK_OUT_DATE, bookings.rooms_count
+             FROM bookings
+             JOIN rooms ON bookings.ROOM_ID = rooms.ID
+             WHERE rooms.property_id = ?
+               AND bookings.STATUS IN ('pending', 'confirmed')
+               AND bookings.CHECK_OUT_DATE > ?`,
+            [propertyId, todayStr]
+        );
+
+        const bookingsByRoom = new Map();
+        for (const row of bookingRows) {
+            if (!bookingsByRoom.has(row.ROOM_ID)) {
+                bookingsByRoom.set(row.ROOM_ID, []);
+            }
+            bookingsByRoom.get(row.ROOM_ID).push({
+                checkIn: row.CHECK_IN_DATE,
+                checkOut: row.CHECK_OUT_DATE,
+                roomsCount: Number(row.rooms_count || 1),
+            });
+        }
+
+        const rooms = roomRows.map((room) => ({
+            id: room.ID,
+            roomType: room.ROOM_TYPE,
+            pricePerNight: Number(room.PRICE_PER_NIGHT),
+            capacity: Number(room.CAPACITY),
+            totalRooms: Number(room.TOTAL_ROOMS),
+            bookings: bookingsByRoom.get(room.ID) || [],
+        }));
+
+        res.set("Cache-Control", "no-store");
+        return res.json({
+            today: todayStr,
+            earliestCheckIn,
+            maxStayNights: 60,
+            maxAdvanceDays: 365,
+            propertyAvailable: property.AVAILABILITY_STATUS === "available",
+            rooms,
+        });
+    } catch (err) {
+        console.error("Availability check error:", err);
+        return res.status(500).json({ error: "Unable to load room availability." });
+    }
+});
+
 // 4. GET /listings/:id -> Show full details of a single approved property (kept last after static routes)
 lists.get("/:id", async (req, res, next) => {
     try {
@@ -490,7 +628,7 @@ lists.get("/:id", async (req, res, next) => {
 
         if (cachedData) {
             const parsedData = JSON.parse(cachedData);
-            if (Array.isArray(parsedData.similarStays)) {
+            if (parsedData.coordsSafe && parsedData.roomsVerified && Array.isArray(parsedData.similarStays)) {
                 return res.render("listings/show", {
                     title: parsedData.property.title,
                     ...buildPropertyMeta(parsedData.property),
@@ -516,7 +654,13 @@ lists.get("/:id", async (req, res, next) => {
             req.flash("error", "Property not found.");
             return res.redirect("/listings");
         }
-        const property = propertyResult[0][0];
+        const rawProperty = propertyResult[0][0];
+        const approxCoords = getApproximateCoords(rawProperty.ID, rawProperty.latitude, rawProperty.longitude);
+        const property = {
+            ...rawProperty,
+            latitude: approxCoords.latitude,
+            longitude: approxCoords.longitude,
+        };
 
         // Step 3: Fetch host info
         const hostResult = await db.execute(
@@ -569,16 +713,69 @@ lists.get("/:id", async (req, res, next) => {
         );
         const roomAmenities = roomAmenitiesResult[0];
 
-        // Attach each room's images and amenities to that room object
+        // Attach each room's images and amenities to that room object.
+        // Guarantee seeded/non-Cloudinary room photos are authentic Indian room interiors
+        // and never repeat across rooms on the same stay page (host Cloudinary uploads stay untouched).
+        const usedRoomUrls = new Set();
+        const propertyCoverSet = new Set(
+            [property.image, ...propertyImages.map((img) => img.IMAGE_URL)].filter(Boolean)
+        );
+        let fallbackIdx = 0;
+
+        const pickUnusedRoomInterior = (preferredUrl) => {
+            if (preferredUrl && !usedRoomUrls.has(preferredUrl) && !propertyCoverSet.has(preferredUrl)) {
+                usedRoomUrls.add(preferredUrl);
+                return preferredUrl;
+            }
+            for (let step = 0; step < ALL_ROOM_INTERIOR_PHOTOS.length; step++) {
+                const cand = ALL_ROOM_INTERIOR_PHOTOS[(fallbackIdx + step) % ALL_ROOM_INTERIOR_PHOTOS.length];
+                if (!usedRoomUrls.has(cand) && !propertyCoverSet.has(cand)) {
+                    fallbackIdx = (fallbackIdx + step + 1) % ALL_ROOM_INTERIOR_PHOTOS.length;
+                    usedRoomUrls.add(cand);
+                    return cand;
+                }
+            }
+            return preferredUrl || ALL_ROOM_INTERIOR_PHOTOS[0];
+        };
+
         for (let room of rooms) {
             room.images = [];
             room.amenities = [];
 
-            for (let img of roomImages) {
-                if (img.ROOM_ID === room.ID) {
-                    room.images.push(img);
+            const expectedPrimary = getPrimaryRoomPhoto(room.ROOM_TYPE);
+            const rawImgs = roomImages
+                .filter((img) => img.ROOM_ID === room.ID)
+                .sort((a, b) => {
+                    const aPrimary = a.IMAGE_URL === expectedPrimary ? 0 : 1;
+                    const bPrimary = b.IMAGE_URL === expectedPrimary ? 0 : 1;
+                    return aPrimary - bPrimary;
+                });
+
+            if (rawImgs.length === 0) {
+                const primary = pickUnusedRoomInterior(expectedPrimary);
+                room.images.push({ ROOM_ID: room.ID, IMAGE_URL: primary });
+            } else {
+                for (let idx = 0; idx < rawImgs.length; idx++) {
+                    const rawUrl = rawImgs[idx].IMAGE_URL || "";
+                    if (rawUrl.includes("cloudinary.com")) {
+                        usedRoomUrls.add(rawUrl);
+                        room.images.push(rawImgs[idx]);
+                        continue;
+                    }
+                    const isLocalRoomPhoto = rawUrl.startsWith("/images/rooms/");
+                    if (isLocalRoomPhoto && !usedRoomUrls.has(rawUrl) && !propertyCoverSet.has(rawUrl)) {
+                        usedRoomUrls.add(rawUrl);
+                        room.images.push(rawImgs[idx]);
+                    } else {
+                        const preferred = idx === 0 ? expectedPrimary : null;
+                        room.images.push({
+                            ROOM_ID: room.ID,
+                            IMAGE_URL: pickUnusedRoomInterior(preferred),
+                        });
+                    }
                 }
             }
+
             for (let am of roomAmenities) {
                 if (am.ROOM_ID === room.ID) {
                     room.amenities.push(am);
@@ -652,7 +849,7 @@ lists.get("/:id", async (req, res, next) => {
             [
                 property.image,
                 ...propertyImages.map((img) => img.IMAGE_URL),
-                ...roomImages.map((img) => img.IMAGE_URL),
+                ...rooms.flatMap((r) => r.images.map((img) => img.IMAGE_URL)),
             ].filter(Boolean)
         );
         const similarStays = [];
@@ -706,6 +903,8 @@ lists.get("/:id", async (req, res, next) => {
 
         // Step 7: Save in Redis cache for 10 minutes
         const dataToCache = {
+            coordsSafe: true,
+            roomsVerified: true,
             property: property,
             host: host,
             propertyImages: propertyImages,

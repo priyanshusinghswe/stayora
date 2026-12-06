@@ -253,3 +253,207 @@ export function getCityStayPool(city) {
     }
     return ALL_INDIA_PHOTOS;
 }
+
+// ============================================================================
+// DEDICATED INDIAN ROOM INTERIOR PHOTO CATALOG (21 visually verified photos)
+// All files live under public/images/rooms/ (960px wide, ~80-195 KB JPGs).
+// Strictly separate from exterior property cover photos so room galleries
+// always show authentic Indian room interiors and never repeat on a stay page.
+// ============================================================================
+
+const R = (name) => `/images/rooms/${name}`;
+
+// 1-to-1 primary interior photo for all 18 room categories
+export const ROOM_TYPE_PHOTOS = {
+    // Hotel
+    "Superior Queen Room": R("hotel-superior-queen.jpg"),
+    "Deluxe King Room": R("hotel-deluxe-king.jpg"),
+    "Executive Suite": R("hotel-executive-suite.jpg"),
+
+    // Resort
+    "Garden Pavilion Room": R("resort-garden-pavilion.jpg"),
+    "Poolside Luxury Suite": R("resort-poolside-suite.jpg"),
+    "Signature Ocean/Valley Villa": R("resort-signature-villa.jpg"),
+
+    // Hostel
+    "6-Bed Mixed Dorm": R("hostel-mixed-dorm.jpg"),
+    "4-Bed Female Dorm": R("hostel-female-dorm.jpg"),
+    "Private En-Suite Room": R("hostel-private-room.jpg"),
+
+    // Guesthouse
+    "Standard Cozy Room": R("guesthouse-standard-cozy.jpg"),
+    "Balcony Heritage Room": R("guesthouse-balcony-heritage.jpg"),
+    "Family Attic Suite": R("guesthouse-family-attic.jpg"),
+
+    // Villa
+    "Master Pool-View Suite": R("villa-master-poolview.jpg"),
+    "2-Bedroom Garden Wing": R("villa-garden-wing.jpg"),
+    "Entire Private Villa": R("villa-entire-private.jpg"),
+
+    // Apartment
+    "Minimalist Studio Suite": R("apartment-minimalist-studio.jpg"),
+    "1-Bedroom Designer Loft": R("apartment-designer-loft.jpg"),
+    "2-Bedroom Penthouse Flat": R("apartment-penthouse-flat.jpg"),
+};
+
+// Extra interior detail shots (used as secondary photos so rooms on the same stay never overlap)
+export const ROOM_EXTRA_INTERIOR_PHOTOS = [
+    R("room-detail-luxury-king.jpg"),
+    R("room-detail-sunlit-stay.jpg"),
+    R("room-detail-warm-suite.jpg"),
+];
+
+// Master list of all 21 unique verified room interior photos
+export const ALL_ROOM_INTERIOR_PHOTOS = [
+    ...Object.values(ROOM_TYPE_PHOTOS),
+    ...ROOM_EXTRA_INTERIOR_PHOTOS,
+];
+
+// Preferred secondary interior photos grouped by property type so thumbnails match the stay's aesthetic
+const SECONDARY_BY_PROPERTY_TYPE = {
+    hotel: [
+        R("room-detail-luxury-king.jpg"),
+        R("room-detail-sunlit-stay.jpg"),
+        R("room-detail-warm-suite.jpg"),
+        R("apartment-penthouse-flat.jpg"),
+        R("guesthouse-family-attic.jpg"),
+        R("apartment-designer-loft.jpg"),
+    ],
+    resort: [
+        R("villa-master-poolview.jpg"),
+        R("villa-entire-private.jpg"),
+        R("room-detail-warm-suite.jpg"),
+        R("room-detail-luxury-king.jpg"),
+        R("villa-garden-wing.jpg"),
+        R("guesthouse-balcony-heritage.jpg"),
+    ],
+    hostel: [
+        R("room-detail-sunlit-stay.jpg"),
+        R("guesthouse-standard-cozy.jpg"),
+        R("apartment-minimalist-studio.jpg"),
+        R("room-detail-warm-suite.jpg"),
+        R("guesthouse-family-attic.jpg"),
+        R("hotel-superior-queen.jpg"),
+    ],
+    guesthouse: [
+        R("room-detail-warm-suite.jpg"),
+        R("room-detail-sunlit-stay.jpg"),
+        R("hotel-superior-queen.jpg"),
+        R("villa-garden-wing.jpg"),
+        R("hostel-private-room.jpg"),
+        R("resort-garden-pavilion.jpg"),
+    ],
+    villa: [
+        R("resort-poolside-suite.jpg"),
+        R("resort-signature-villa.jpg"),
+        R("resort-garden-pavilion.jpg"),
+        R("room-detail-luxury-king.jpg"),
+        R("room-detail-warm-suite.jpg"),
+        R("guesthouse-balcony-heritage.jpg"),
+    ],
+    apartment: [
+        R("room-detail-sunlit-stay.jpg"),
+        R("room-detail-luxury-king.jpg"),
+        R("room-detail-warm-suite.jpg"),
+        R("hotel-executive-suite.jpg"),
+        R("hotel-deluxe-king.jpg"),
+        R("hostel-private-room.jpg"),
+    ],
+};
+
+function simpleHash(text) {
+    const str = String(text || "");
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+        hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+    }
+    return hash;
+}
+
+export function getPrimaryRoomPhoto(roomType) {
+    if (!roomType) return ALL_ROOM_INTERIOR_PHOTOS[0];
+    if (ROOM_TYPE_PHOTOS[roomType]) return ROOM_TYPE_PHOTOS[roomType];
+    const lower = String(roomType).trim().toLowerCase();
+    for (const [k, v] of Object.entries(ROOM_TYPE_PHOTOS)) {
+        if (k.toLowerCase() === lower) return v;
+    }
+    // Keyword-based match for custom host room names
+    if (lower.includes("female") && lower.includes("dorm")) return ROOM_TYPE_PHOTOS["4-Bed Female Dorm"];
+    if (lower.includes("dorm") || lower.includes("bunk")) return ROOM_TYPE_PHOTOS["6-Bed Mixed Dorm"];
+    if (lower.includes("penthouse")) return ROOM_TYPE_PHOTOS["2-Bedroom Penthouse Flat"];
+    if (lower.includes("loft")) return ROOM_TYPE_PHOTOS["1-Bedroom Designer Loft"];
+    if (lower.includes("studio")) return ROOM_TYPE_PHOTOS["Minimalist Studio Suite"];
+    if (lower.includes("pool")) return ROOM_TYPE_PHOTOS["Poolside Luxury Suite"];
+    if (lower.includes("villa")) return ROOM_TYPE_PHOTOS["Entire Private Villa"];
+    if (lower.includes("balcony") || lower.includes("heritage")) return ROOM_TYPE_PHOTOS["Balcony Heritage Room"];
+    if (lower.includes("family") || lower.includes("attic")) return ROOM_TYPE_PHOTOS["Family Attic Suite"];
+    if (lower.includes("executive") || lower.includes("suite")) return ROOM_TYPE_PHOTOS["Executive Suite"];
+    if (lower.includes("king") || lower.includes("deluxe")) return ROOM_TYPE_PHOTOS["Deluxe King Room"];
+    if (lower.includes("garden")) return ROOM_TYPE_PHOTOS["Garden Pavilion Room"];
+    if (lower.includes("queen") || lower.includes("superior")) return ROOM_TYPE_PHOTOS["Superior Queen Room"];
+    return ALL_ROOM_INTERIOR_PHOTOS[simpleHash(lower) % ALL_ROOM_INTERIOR_PHOTOS.length];
+}
+
+// Assigns 2 unique Indian room interior photos per room for a property:
+// - Every room gets its exact category-matched primary interior photo.
+// - Every secondary photo is unique across ALL rooms of the same property.
+export function pickRoomPhotosForProperty(rooms, propertyType = "", seedKey = "") {
+    const usedOnProperty = new Set();
+    const primaries = [];
+
+    // Pass 1: Reserve each room's primary category-matched interior photo first
+    for (let i = 0; i < rooms.length; i++) {
+        const room = rooms[i];
+        const roomType = room.ROOM_TYPE || room.type || "";
+        let primary = getPrimaryRoomPhoto(roomType);
+
+        if (usedOnProperty.has(primary)) {
+            const offset = simpleHash(`${seedKey}:${room.ID || i}`);
+            for (let step = 0; step < ALL_ROOM_INTERIOR_PHOTOS.length; step++) {
+                const cand = ALL_ROOM_INTERIOR_PHOTOS[(offset + step) % ALL_ROOM_INTERIOR_PHOTOS.length];
+                if (!usedOnProperty.has(cand)) {
+                    primary = cand;
+                    break;
+                }
+            }
+        }
+        usedOnProperty.add(primary);
+        primaries.push(primary);
+    }
+
+    // Pass 2: Pick a distinct, aesthetic-matched secondary interior photo for each room
+    const typeKey = String(propertyType || "").trim().toLowerCase();
+    const preferredPool = SECONDARY_BY_PROPERTY_TYPE[typeKey] || ROOM_EXTRA_INTERIOR_PHOTOS;
+    const baseOffset = simpleHash(seedKey || typeKey);
+
+    return rooms.map((room, i) => {
+        const primary = primaries[i];
+        let secondary = null;
+
+        // Try preferred pool first (rotated deterministically per property so stays vary)
+        for (let step = 0; step < preferredPool.length; step++) {
+            const cand = preferredPool[(baseOffset + i + step) % preferredPool.length];
+            if (!usedOnProperty.has(cand)) {
+                secondary = cand;
+                break;
+            }
+        }
+
+        // Fallback to any remaining unused room interior photo
+        if (!secondary) {
+            for (let step = 0; step < ALL_ROOM_INTERIOR_PHOTOS.length; step++) {
+                const cand = ALL_ROOM_INTERIOR_PHOTOS[(baseOffset + i * 3 + step) % ALL_ROOM_INTERIOR_PHOTOS.length];
+                if (!usedOnProperty.has(cand)) {
+                    secondary = cand;
+                    break;
+                }
+            }
+        }
+
+        if (secondary) {
+            usedOnProperty.add(secondary);
+            return [primary, secondary];
+        }
+        return [primary];
+    });
+}

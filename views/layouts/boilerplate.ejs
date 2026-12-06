@@ -11,7 +11,7 @@
             : (typeof title !== "undefined" && title && title !== "Home" ? `${title} | Stayora` : "Stayora | Verified villas and boutique hotels across India");
         const _pageDesc = (typeof ogDescription !== "undefined" && ogDescription)
             ? ogDescription
-            : "Admin verified villas, resorts, and boutique hotels across India. Upfront nightly rates, ₹0 platform fee, and instant confirmation on Stayora.";
+            : "Handpicked villas, resorts, and boutique hotels across India. Transparent nightly rates and instant booking confirmation on Stayora.";
         const _rawImg = (typeof ogImage !== "undefined" && ogImage) ? ogImage : `${_siteUrl}/images/og-cover.jpg?v=4`;
         const _pageImg = /^https?:\/\//i.test(_rawImg) ? _rawImg : `${_siteUrl}${_rawImg.startsWith("/") ? "" : "/"}${_rawImg}`;
         const _pageImgType = /\.png(\?|$)/i.test(_pageImg) ? "image/png" : "image/jpeg";

@@ -97,9 +97,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const siteHeader = document.querySelector(".site-header");
     if (siteHeader) {
         let scrollRaf = 0;
+        let lastScrolled = null;
         const syncHeaderScroll = () => {
             scrollRaf = 0;
-            siteHeader.classList.toggle("is-scrolled", window.scrollY > 24);
+            const isScrolled = window.scrollY > 24;
+            if (isScrolled === lastScrolled) return;
+            lastScrolled = isScrolled;
+            siteHeader.classList.toggle("is-scrolled", isScrolled);
         };
         const onScroll = () => {
             if (!scrollRaf) {

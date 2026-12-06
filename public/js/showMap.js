@@ -44,18 +44,6 @@
         jaisalmer: [26.9157, 70.9083],
     };
 
-    function deterministicOffset(seedText) {
-        let hash = 2166136261;
-        const text = String(seedText || "stayora");
-        for (let i = 0; i < text.length; i += 1) {
-            hash ^= text.charCodeAt(i);
-            hash = Math.imul(hash, 16777619);
-        }
-        const angle = ((hash >>> 0) % 360) * (Math.PI / 180);
-        const distanceDeg = 0.0014;
-        return [Math.sin(angle) * distanceDeg, Math.cos(angle) * distanceDeg];
-    }
-
     function lookupCityCoords(cityName) {
         const key = String(cityName || "").trim().toLowerCase();
         if (!key) return null;
@@ -94,8 +82,8 @@
         let radiusMeters = 650;
 
         if (hasExactCoords) {
-            const [dLat, dLng] = deterministicOffset(propId || city);
-            center = [parsedLat + dLat, parsedLng + dLng];
+            // Coordinates received from the server are already privacy-offset to the approximate neighbourhood
+            center = [parsedLat, parsedLng];
             zoom = 14;
             radiusMeters = 650;
             if (chipLabel) chipLabel.textContent = "Approximate area";
