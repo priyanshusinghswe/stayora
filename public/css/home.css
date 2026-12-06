@@ -85,6 +85,11 @@ body:has(.ab-home) .site-header.is-scrolled::before {
     border: 0;
 }
 
+.ab-home > section:nth-of-type(n+3) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
+}
+
 .ab-container {
     width: 100%;
     max-width: 1360px;
@@ -816,13 +821,10 @@ body:has(.ab-home) .site-header.is-scrolled::before {
     height: 100%;
     object-fit: cover;
     display: block;
-    backface-visibility: hidden;
-    transform: translateZ(0);
-    transition: transform 320ms var(--ab-ease);
+    transition: transform 260ms var(--ab-ease);
 }
 
 .ab-stay-card:hover .ab-card-img {
-    will-change: transform;
     transform: scale3d(1.035, 1.035, 1);
 }
 
@@ -1007,13 +1009,10 @@ body:has(.ab-home) .site-header.is-scrolled::before {
 }
 
 .ab-dest-img {
-    backface-visibility: hidden;
-    transform: translateZ(0);
-    transition: transform 340ms var(--ab-ease);
+    transition: transform 260ms var(--ab-ease);
 }
 
 .ab-dest-tile:hover .ab-dest-img {
-    will-change: transform;
     transform: scale3d(1.04, 1.04, 1);
 }
 
@@ -1059,13 +1058,10 @@ body:has(.ab-home) .site-header.is-scrolled::before {
 }
 
 .ab-col-img {
-    backface-visibility: hidden;
-    transform: translateZ(0);
-    transition: transform 360ms var(--ab-ease);
+    transition: transform 280ms var(--ab-ease);
 }
 
 .ab-col-card:hover .ab-col-img {
-    will-change: transform;
     transform: scale3d(1.035, 1.035, 1);
 }
 

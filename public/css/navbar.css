@@ -54,7 +54,7 @@ body {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     color: var(--stayora-on-surface);
     background-color: var(--stayora-surface);
-    text-rendering: optimizeLegibility;
+    text-rendering: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }

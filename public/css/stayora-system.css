@@ -54,7 +54,7 @@
 }
 
 html {
-    text-rendering: optimizeLegibility;
+    text-rendering: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -443,9 +443,7 @@ a.admin-kpi-card:hover,
 .guest-booking-card .guest-booking-img,
 .show-page .gallery-img,
 .show-page .room-main-img {
-    backface-visibility: hidden;
-    transform: translateZ(0);
-    transition: transform 320ms var(--us-ease) !important;
+    transition: transform 260ms var(--us-ease) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -458,7 +456,6 @@ a.admin-kpi-card:hover,
     .show-page .gallery-main:hover .gallery-img,
     .show-page .gallery-side-item:hover .gallery-img,
     .show-page .room-card:hover .room-main-img {
-        will-change: transform;
         transform: scale3d(1.035, 1.035, 1) !important;
     }
 }

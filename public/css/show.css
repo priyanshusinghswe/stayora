@@ -1338,6 +1338,12 @@ body.lightbox-open {
    SIMILAR STAYS SECTION
    ========================================================================== */
 
+.reviews-section,
+.similar-stays-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
+}
+
 .similar-stays-section {
     margin-top: 36px;
 }

@@ -79,23 +79,22 @@
         sections.forEach((section) => spyObserver.observe(section));
     }
 
-    if (dock && "IntersectionObserver" in window) {
+    const dockWrap = dock ? dock.closest(".cat-dock-wrap") : null;
+    if (dock && dockWrap && dockWrap.parentElement && "IntersectionObserver" in window) {
         const sentinel = document.createElement("div");
         sentinel.setAttribute("aria-hidden", "true");
-        sentinel.style.cssText = "position:relative;height:1px;width:100%;pointer-events:none;";
-        if (dock.parentElement) {
-            dock.parentElement.insertBefore(sentinel, dock);
-            const stickyObserver = new IntersectionObserver(
-                (entries) => {
-                    const entry = entries[0];
-                    if (entry) {
-                        dock.classList.toggle("is-stuck", !entry.isIntersecting);
-                    }
-                },
-                { rootMargin: "-74px 0px 0px 0px", threshold: 0 }
-            );
-            stickyObserver.observe(sentinel);
-        }
+        sentinel.style.cssText = "height:1px;width:100%;margin-bottom:-1px;pointer-events:none;";
+        dockWrap.parentElement.insertBefore(sentinel, dockWrap);
+        const stickyObserver = new IntersectionObserver(
+            (entries) => {
+                const entry = entries[0];
+                if (entry) {
+                    dock.classList.toggle("is-stuck", !entry.isIntersecting);
+                }
+            },
+            { rootMargin: "-74px 0px 0px 0px", threshold: 0 }
+        );
+        stickyObserver.observe(sentinel);
     }
 
     revealEls.forEach((el) => {

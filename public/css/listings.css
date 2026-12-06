@@ -701,6 +701,11 @@ body:has(.listings-filters) .site-header .nav-search {
         transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.listings-grid > .listing-card:nth-child(n+9) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 340px;
+}
+
 .listings-grid.is-grid-loading {
     opacity: 0.45;
     transform: translate3d(0, 4px, 0) scale(0.994);
