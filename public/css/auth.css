@@ -1,6 +1,6 @@
 /* ==========================================================================
-   STAYORA AUTHENTICATION â€” WARM LIMESTONE EDITORIAL FOLIO
-   Mobile-First Â· Newsreader + Instrument Sans + IBM Plex Mono
+   STAYORA AUTHENTICATION — AIRBNB-GRADE SUNLIT WHITE UI (144Hz / 165Hz SMOOTH)
+   Mobile-First · Instrument Sans · Zero box-shadow transitions · Zero blur
    ========================================================================== */
 
 body:has(.otp-screen) .site-header,
@@ -10,7 +10,8 @@ body:has(.otp-screen) .footer {
 
 body:has(.otp-screen),
 body:has(.auth-page) {
-    background-color: #fafaf9;
+    background-color: #ffffff;
+    color: #222222;
 }
 
 /* Legacy fallback container */
@@ -20,7 +21,7 @@ body:has(.auth-page) {
     align-items: center;
     justify-content: center;
     padding: 24px 16px;
-    background-color: #fafaf9;
+    background-color: #ffffff;
 }
 
 .auth-form {
@@ -30,8 +31,8 @@ body:has(.auth-page) {
 }
 
 .auth-error {
-    color: #b91c1c;
-    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #c13515;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12.5px;
     font-weight: 500;
     line-height: 1.45;
@@ -51,44 +52,42 @@ body:has(.auth-page) {
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    background-color: #fafaf9;
-    color: #1f1b16;
-    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #ffffff;
+    color: #222222;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 .otp-topbar {
     width: 100%;
     max-width: 1120px;
     margin: 0 auto;
-    padding: 20px 16px 8px;
+    padding: 16px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    border-bottom: 1px solid #ebebeb;
 }
 
 .otp-brand {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font-family: "Instrument Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 22px;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 21px;
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
     color: #1b4d7e;
     text-decoration: none;
-    transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.otp-brand:hover {
-    color: #153e66;
+    transition: opacity 140ms ease;
 }
 
 .otp-brand .brand-mark-svg {
-    width: 30px;
-    height: 27px;
+    width: 28px;
+    height: 25px;
     padding: 0;
     border: none;
     border-radius: 0;
@@ -99,14 +98,19 @@ body:has(.auth-page) {
 }
 
 .otp-back-link {
-    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13.5px;
-    font-weight: 500;
-    color: #5e554a;
+    font-weight: 600;
+    color: #222222;
     text-decoration: none;
-    padding: 7px 12px;
-    border-radius: 8px;
-    transition: color 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    padding: 8px 14px;
+    border: 1px solid #dddddd;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .otp-main {
@@ -115,29 +119,19 @@ body:has(.auth-page) {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px 16px 40px;
+    padding: 28px 20px 44px;
 }
 
+/* Airbnb clean card (borderless on compact mobile, crisp hairline frame on >= 560px) */
 .otp-card {
     width: 100%;
-    max-width: 440px;
-    padding: 28px 22px 26px;
+    max-width: 460px;
+    padding: 8px 0 4px;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: none;
     border-radius: 16px;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04), 0 12px 32px rgba(31, 27, 22, 0.04);
+    box-shadow: none;
     text-align: center;
-}
-
-@keyframes authReveal {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 .otp-icon-badge {
@@ -145,8 +139,8 @@ body:has(.auth-page) {
     height: 48px;
     margin: 0 auto 18px;
     border-radius: 12px;
-    background-color: #f4f4f2;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    background-color: #f7f7f7;
+    border: 1px solid #ebebeb;
     color: #1b4d7e;
     display: flex;
     align-items: center;
@@ -160,29 +154,29 @@ body:has(.auth-page) {
 
 .otp-title {
     margin: 0 0 8px;
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: clamp(26px, 4vw, 32px);
-    font-weight: 400;
-    line-height: 1.14;
-    letter-spacing: -0.02em;
-    color: #1f1b16;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(24px, 3.6vw, 28px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: #222222;
 }
 
 .otp-subtitle {
-    margin: 0 auto 20px;
-    max-width: 340px;
-    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0 auto 24px;
+    max-width: 360px;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14.5px;
     font-weight: 400;
-    line-height: 1.56;
-    color: #5e554a;
+    line-height: 1.5;
+    color: #717171;
 }
 
 .otp-email {
     display: block;
     margin-top: 3px;
     font-weight: 600;
-    color: #1f1b16;
+    color: #222222;
     word-break: break-word;
 }
 
@@ -192,23 +186,23 @@ body:has(.auth-page) {
     gap: 8px;
     margin: 0 auto 22px;
     padding: 6px 12px;
-    background-color: #f4f4f2;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    background-color: #f7f7f7;
+    border: 1px solid #ebebeb;
     border-radius: 8px;
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12px;
     line-height: 1.2;
 }
 
 .otp-ref-label {
-    color: #5e554a;
+    color: #717171;
     font-weight: 400;
 }
 
 .otp-ref-value {
     font-weight: 600;
     letter-spacing: 0.04em;
-    color: #1f1b16;
+    color: #222222;
 }
 
 .otp-form {
@@ -219,7 +213,7 @@ body:has(.auth-page) {
 
 .otp-form-stack {
     width: 100%;
-    margin-top: 4px;
+    margin-top: 0;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -233,40 +227,43 @@ body:has(.auth-page) {
 }
 
 .otp-field label {
-    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    color: #1f1b16;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: #222222;
 }
 
+/* Signature Airbnb tall crisp white inputs */
 .otp-field input {
     width: 100%;
-    min-height: 46px;
-    padding: 11px 14px;
-    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 16px;
-    color: #1f1b16;
-    background-color: #fafaf9;
-    border: 1px solid rgba(31, 27, 22, 0.18);
-    border-radius: 8px;
+    min-height: 52px;
+    padding: 13px 16px;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15.5px;
+    font-weight: 400;
+    color: #222222;
+    background-color: #ffffff;
+    border: 1px solid #b0b0b0;
+    border-radius: 10px;
     outline: none;
-    transition: border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: border-color 140ms ease;
 }
 
 .otp-field input::placeholder {
-    color: #8c8276;
+    color: #717171;
 }
 
 .otp-field input:focus {
     background-color: #ffffff;
-    border-color: #1b4d7e;
-    box-shadow: 0 0 0 3px rgba(27, 77, 126, 0.14);
+    border-color: #222222;
+    box-shadow: inset 0 0 0 1px #222222;
 }
 
 .otp-field-hint {
     font-size: 12px;
     line-height: 1.45;
-    color: #7b7266;
+    color: #717171;
 }
 
 .otp-label-row {
@@ -277,22 +274,26 @@ body:has(.auth-page) {
 }
 
 .otp-forgot-link {
-    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13px;
-    font-weight: 500;
-    color: #1b4d7e;
-    text-decoration: none;
+    font-weight: 600;
+    color: #222222;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(34, 34, 34, 0.35);
+    transition: color 140ms ease, text-decoration-color 140ms ease;
 }
 
+/* Clean Airbnb divider */
 .otp-divider {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin: 18px 0;
-    color: #7b7266;
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11.5px;
-    font-weight: 400;
+    gap: 14px;
+    margin: 20px 0;
+    color: #717171;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
 }
 
 .otp-divider::before,
@@ -300,48 +301,52 @@ body:has(.auth-page) {
     content: "";
     flex: 1;
     height: 1px;
-    background-color: rgba(31, 27, 22, 0.1);
+    background-color: #dddddd;
 }
 
+/* Signature Airbnb full-width rounded-rect primary CTA */
 .otp-submit-btn {
     width: 100%;
-    min-height: 46px;
-    padding: 11px 22px;
-    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 14.5px;
+    min-height: 50px;
+    margin-top: 4px;
+    padding: 13px 24px;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15.5px;
     font-weight: 600;
-    letter-spacing: -0.008em;
+    letter-spacing: -0.01em;
     color: #ffffff;
     background-color: #1b4d7e;
     border: 1px solid #1b4d7e;
-    border-radius: 9999px;
-    box-shadow: 0 2px 8px rgba(27, 77, 126, 0.2);
+    border-radius: 10px;
+    box-shadow: none;
     cursor: pointer;
-    transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: background-color 140ms ease, border-color 140ms ease, transform 110ms ease;
 }
 
 .otp-submit-btn:active {
     transform: scale(0.985);
 }
 
+/* Signature Airbnb outlined social button */
 .otp-google-btn {
+    position: relative;
     width: 100%;
-    min-height: 46px;
+    min-height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 11px 22px;
+    padding: 13px 24px;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.16);
-    border-radius: 9999px;
-    color: #171512;
-    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    border: 1px solid #222222;
+    border-radius: 10px;
+    color: #222222;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14.5px;
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    transition: background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: none;
+    transition: background-color 140ms ease, transform 110ms ease;
 }
 
 .otp-google-btn:active {
@@ -357,19 +362,21 @@ body:has(.auth-page) {
 .otp-card-footer {
     margin: 22px 0 0;
     padding-top: 18px;
-    border-top: 1px solid rgba(31, 27, 22, 0.09);
-    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    border-top: 1px solid #ebebeb;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14px;
-    color: #5e554a;
+    color: #717171;
     text-align: center;
 }
 
 .otp-card-footer a {
-    color: #1b4d7e;
+    color: #222222;
     font-weight: 600;
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
+/* OTP 6-digit inputs */
 .otp-digits-group {
     width: 100%;
     display: grid;
@@ -384,56 +391,56 @@ body:has(.auth-page) {
     max-height: 56px;
     padding: 0;
     text-align: center;
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 22px;
-    font-weight: 500;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: #1f1b16;
-    background-color: #fafaf9;
-    border: 1px solid rgba(31, 27, 22, 0.18);
+    color: #222222;
+    background-color: #ffffff;
+    border: 1px solid #b0b0b0;
     border-radius: 10px;
     outline: none;
     caret-color: #1b4d7e;
-    transition: border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: border-color 140ms ease;
 }
 
 .otp-digit-box:focus {
     background-color: #ffffff;
-    border-color: #1b4d7e;
-    box-shadow: 0 0 0 3px rgba(27, 77, 126, 0.14);
+    border-color: #222222;
+    box-shadow: inset 0 0 0 1px #222222;
 }
 
 .otp-digit-box.is-filled {
     background-color: #ffffff;
-    border-color: rgba(31, 27, 22, 0.36);
+    border-color: #222222;
 }
 
 .otp-inline-error {
     margin: 4px 0 14px;
     min-height: 18px;
-    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13px;
     font-weight: 500;
-    color: #b91c1c;
+    color: #c13515;
 }
 
 .otp-resend-form {
     margin-top: 22px;
     padding-top: 18px;
-    border-top: 1px solid rgba(31, 27, 22, 0.09);
+    border-top: 1px solid #ebebeb;
 }
 
 .otp-countdown {
     margin: 0;
     font-size: 13.5px;
-    color: #5e554a;
+    color: #717171;
 }
 
 .otp-countdown span {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-weight: 500;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: #1f1b16;
+    color: #222222;
 }
 
 .otp-resend-btn {
@@ -441,12 +448,14 @@ body:has(.auth-page) {
     border: none;
     padding: 8px 14px;
     border-radius: 8px;
-    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14px;
-    font-weight: 500;
-    color: #1b4d7e;
+    font-weight: 600;
+    color: #222222;
+    text-decoration: underline;
+    text-underline-offset: 3px;
     cursor: pointer;
-    transition: background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: background-color 140ms ease, color 140ms ease;
 }
 
 .otp-resend-btn[hidden],
@@ -455,22 +464,23 @@ body:has(.auth-page) {
 }
 
 .otp-footnote {
-    margin: 18px 0 0;
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px;
-    line-height: 1.55;
-    color: #7b7266;
+    margin: 22px 0 0;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #717171;
     text-align: center;
 }
 
 .otp-footnote a {
-    color: #4a433a;
+    color: #222222;
+    font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 2px;
 }
 
 /* ==========================================================================
-   EDITORIAL SPLIT AUTH LAYOUT (LOGIN & SIGNUP)
+   AIRBNB SPLIT AUTH LAYOUT (LOGIN & SIGNUP)
    ========================================================================== */
 
 .auth-split-screen {
@@ -478,7 +488,7 @@ body:has(.auth-page) {
     grid-template-columns: 1fr;
     min-height: 100vh;
     min-height: 100dvh;
-    background-color: #fafaf9;
+    background-color: #ffffff;
 }
 
 .auth-showcase {
@@ -490,17 +500,18 @@ body:has(.auth-page) {
     flex-direction: column;
     min-height: 100vh;
     min-height: 100dvh;
+    background-color: #ffffff;
 }
 
 .auth-stage-top {
     width: 100%;
-    max-width: 560px;
-    margin: 0 auto;
-    padding: 20px 16px 8px;
+    padding: 16px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    border-bottom: 1px solid #ebebeb;
+    background-color: #ffffff;
 }
 
 .auth-stage-body {
@@ -509,31 +520,30 @@ body:has(.auth-page) {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 16px 16px 36px;
+    padding: 28px 20px 44px;
 }
 
 .auth-editorial-card {
     text-align: left;
-    max-width: 440px;
-    padding: 28px 22px 26px;
+    max-width: 460px;
 }
 
 .auth-kicker {
     display: inline-block;
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px;
-    font-weight: 500;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
     color: #1b4d7e;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .auth-editorial-card .otp-title {
-    margin: 0 0 8px;
+    margin: 0 0 6px;
     text-align: left;
 }
 
 .auth-editorial-card .otp-subtitle {
-    margin: 0 0 22px;
+    margin: 0 0 24px;
     max-width: none;
     text-align: left;
 }
@@ -544,20 +554,26 @@ body:has(.auth-page) {
 
 /* Hover states strictly guarded for fine pointers */
 @media (hover: hover) and (pointer: fine) {
+    .otp-brand:hover {
+        opacity: 0.85;
+    }
+
     .otp-back-link:hover {
-        color: #1f1b16;
-        background-color: #f4f4f2;
+        background-color: #f7f7f7;
+        border-color: #222222;
     }
 
     .otp-field input:hover {
-        border-color: rgba(31, 27, 22, 0.32);
+        border-color: #222222;
     }
 
-    .otp-forgot-link:hover,
+    .otp-forgot-link:hover {
+        color: #1b4d7e;
+        text-decoration-color: #1b4d7e;
+    }
+
     .otp-card-footer a:hover {
-        color: #153e66;
-        text-decoration: underline;
-        text-underline-offset: 2px;
+        color: #1b4d7e;
     }
 
     .otp-submit-btn:hover {
@@ -566,32 +582,39 @@ body:has(.auth-page) {
     }
 
     .otp-google-btn:hover {
-        background-color: #f4f4f2;
-        border-color: rgba(31, 27, 22, 0.28);
+        background-color: #f7f7f7;
     }
 
     .otp-digit-box:hover {
-        border-color: rgba(31, 27, 22, 0.32);
+        border-color: #222222;
     }
 
     .otp-resend-btn:hover {
-        background-color: #f4f4f2;
-        color: #153e66;
+        background-color: #f7f7f7;
+        color: #1b4d7e;
     }
 
     .otp-footnote a:hover {
-        color: #1f1b16;
+        color: #1b4d7e;
     }
 }
 
-@media (min-width: 520px) {
+/* Tablet & up: crisp Airbnb framed card */
+@media (min-width: 560px) {
     .otp-topbar {
-        padding: 24px 32px 8px;
+        padding: 20px 32px;
+    }
+
+    .auth-stage-top {
+        padding: 20px 32px;
     }
 
     .otp-card,
     .auth-editorial-card {
-        padding: 36px 34px 30px;
+        padding: 36px 36px 32px;
+        border: 1px solid #dddddd;
+        border-radius: 16px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
     }
 
     .otp-digits-group {
@@ -604,9 +627,11 @@ body:has(.auth-page) {
     }
 }
 
+/* Desktop split layout: sunlit floating rounded Indian photo panel + pure white Airbnb form stage */
 @media (min-width: 960px) {
     .auth-split-screen {
-        grid-template-columns: minmax(420px, 46%) 1fr;
+        grid-template-columns: minmax(430px, 47%) 1fr;
+        background-color: #ffffff;
     }
 
     .auth-showcase {
@@ -614,10 +639,13 @@ body:has(.auth-page) {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 36px 40px 40px;
-        background-color: #161513;
-        color: #efe9de;
+        margin: 16px 0 16px 16px;
+        padding: 32px 36px 36px;
+        border-radius: 20px;
+        background-color: #f3f1ee;
+        color: #ffffff;
         overflow: hidden;
+        contain: layout paint;
     }
 
     .auth-showcase-img {
@@ -627,14 +655,17 @@ body:has(.auth-page) {
         height: 100%;
         object-fit: cover;
         object-position: center;
-        transform: scale(1.01);
     }
 
     .auth-showcase-scrim {
         position: absolute;
         inset: 0;
-        background:
-            linear-gradient(180deg, rgba(20, 17, 15, 0.72) 0%, rgba(20, 17, 15, 0.22) 40%, rgba(20, 17, 15, 0.88) 100%);
+        background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.28) 0%,
+            rgba(0, 0, 0, 0.02) 38%,
+            rgba(0, 0, 0, 0.68) 100%
+        );
     }
 
     .auth-showcase-top,
@@ -647,45 +678,49 @@ body:has(.auth-page) {
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        font-family: "Instrument Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-        font-size: 23px;
+        padding: 8px 14px;
+        border-radius: 9999px;
+        background-color: rgba(255, 255, 255, 0.94);
+        font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 19px;
         font-weight: 700;
         line-height: 1;
-        letter-spacing: -0.035em;
-        color: #ffffff;
+        letter-spacing: -0.03em;
+        color: #1b4d7e;
         text-decoration: none;
     }
 
     .auth-showcase-brand .brand-mark-svg {
-        width: 31px;
-        height: 28px;
+        width: 24px;
+        height: 22px;
         color: currentColor;
     }
 
     .auth-showcase-kicker {
         display: inline-block;
-        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 12px;
-        color: #d7bd8f;
-        margin-bottom: 10px;
+        font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 8px;
     }
 
-    .auth-showcase-title {
-        margin: 0 0 12px;
-        font-family: 'Newsreader', Georgia, serif;
-        font-size: clamp(30px, 2.8vw, 40px);
-        font-weight: 400;
-        line-height: 1.12;
-        letter-spacing: -0.022em;
-        color: #f4eee2;
+    .auth-split-screen .auth-showcase-title {
+        margin: 0 0 10px;
+        font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: clamp(28px, 2.5vw, 36px);
+        font-weight: 600 !important;
+        line-height: 1.15 !important;
+        letter-spacing: -0.025em;
+        color: #ffffff !important;
         max-width: 420px;
     }
 
     .auth-showcase-copy {
-        margin: 0 0 22px;
-        font-size: 15px;
-        line-height: 1.6;
-        color: rgba(244, 238, 226, 0.8);
+        margin: 0 0 20px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.88);
         max-width: 400px;
     }
 
@@ -693,16 +728,17 @@ body:has(.auth-page) {
         display: flex;
         flex-wrap: wrap;
         gap: 8px 18px;
-        padding-top: 16px;
-        border-top: 1px solid rgba(235, 217, 180, 0.2);
-        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 12px;
-        color: rgba(235, 217, 180, 0.82);
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.24);
+        font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.92);
     }
 
     .auth-stage-top {
-        max-width: none;
-        padding: 28px 36px 0;
+        border-bottom: none;
+        padding: 24px 36px 0;
         justify-content: flex-end;
     }
 
@@ -711,12 +747,6 @@ body:has(.auth-page) {
     }
 
     .auth-stage-body {
-        padding: 20px 36px 40px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .otp-card {
-        animation: none;
+        padding: 16px 40px 40px;
     }
 }

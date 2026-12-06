@@ -3,6 +3,7 @@ import { faker } from "@faker-js/faker";
 import { v4 as uuidv4 } from "uuid";
 import bcrypt from "bcrypt";
 import db from "../config/db.js";
+import { ALL_INDIA_PHOTOS, HOME_EDITORIAL_PHOTOS, getCityStayPool } from "../utils/indianPhotos.js";
 
 const TOTAL_PROPERTIES = 2000;
 const TOTAL_HOSTS = 40;
@@ -99,68 +100,8 @@ const ROOM_TEMPLATES = {
     ],
 };
 
-const unsplash = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=80`;
-
-const PROPERTY_IMAGES = {
-    hotel: [
-        "photo-1566073771259-6a8506099945", "photo-1542314831-068cd1dbfeeb", "photo-1551882547-ff40c63fe5fa",
-        "photo-1520250497591-112f2f40a3f4", "photo-1564501049412-61c2a3083791", "photo-1455587734955-081b22074882",
-        "photo-1517840901100-8179e982acb7", "photo-1568084680786-a84f91d1153c", "photo-1584132967334-10e028bd69f7",
-        "photo-1596436889106-be35e843f974", "photo-1549294413-26f195200c16", "photo-1578683010236-d716f9a3f461",
-        "photo-1561501900-3701fa6a0864", "photo-1563911302283-d2bc129e7570", "photo-1445019980597-93fa8acb246c",
-        "photo-1529290130-4ca3753253ae", "photo-1506059612708-99d6c258160e", "photo-1590073242678-70ee3fc28e8e",
-        "photo-1587985064135-0366536eab42", "photo-1562790351-d273a961e0e9",
-    ].map(unsplash),
-    resort: [
-        "photo-1582719508461-905c673771fd", "photo-1571896349842-33c89424de2d", "photo-1540541338287-41700207dee6",
-        "photo-1571003123894-1f0594d2b5d9", "photo-1610641818989-c2051b5e2cfd", "photo-1537996194471-e657df975ab4",
-        "photo-1573843981267-be1999ff37cd", "photo-1584132915807-fd1f5fbc078f", "photo-1519046904884-53103b34b206",
-        "photo-1596178065887-1198b6148b2b", "photo-1544161515-4ab6ce6db874", "photo-1570213489059-0aac6626cade",
-        "photo-1561501878-aabd62634533", "photo-1439130490301-25e322d88054", "photo-1510414842594-a61c69b5ae57",
-        "photo-1507525428034-b723cf961d3e", "photo-1602002418082-a4443e081dd1",
-    ].map(unsplash),
-    hostel: [
-        "photo-1555854877-bab0e564b8d5", "photo-1596394516093-501ba68a0ba6", "photo-1522771739844-6a9f6d5f14af",
-        "photo-1623625434462-e5e42318ae49", "photo-1513694203232-719a280e022f", "photo-1505693416388-ac5ce068fe85",
-        "photo-1595576508898-0ad5c879a061", "photo-1540518614846-7eded433c457", "photo-1586023492125-27b2c045efd7",
-        "photo-1524758631624-e2822e304c36", "photo-1519710164239-da123dc03ef4", "photo-1554995207-c18c203602cb",
-        "photo-1538688525198-9b88f6f53126", "photo-1505692952047-1a78307da8f2", "photo-1505691723518-36a5ac3be353",
-    ].map(unsplash),
-    guesthouse: [
-        "photo-1505691938895-1758d7feb511", "photo-1449844908441-8829872d2607", "photo-1510798831971-661eb04b3739",
-        "photo-1499793983690-e29da59ef1c2", "photo-1600585154340-be6161a56a0c", "photo-1518780664697-55e3ad937233",
-        "photo-1542718610-a1d656d1884c", "photo-1470770841072-f978cf4d019e", "photo-1464146072230-91cabc968266",
-        "photo-1568605114967-8130f3a36994", "photo-1570129477492-45c003edd2be", "photo-1588880331179-bc9b93a8cb5e",
-        "photo-1598228723793-52759bba239c", "photo-1564013799919-ab600027ffc6", "photo-1572120360610-d971b9d7767c",
-        "photo-1523217582562-09d0def993a6", "photo-1502005229762-cf1b2da7c5d6", "photo-1475855581690-80accde3ae2b",
-    ].map(unsplash),
-    villa: [
-        "photo-1613490493576-7fde63acd811", "photo-1600596542815-ffad4c1539a9", "photo-1512917774080-9991f1c4c750",
-        "photo-1600607687939-ce8a6c25118c", "photo-1580587771525-78b9dba3b914", "photo-1600585154526-990dced4db0d",
-        "photo-1600566753376-12c8ab7fb75b", "photo-1600573472592-401b489a3cdc", "photo-1613977257363-707ba9348227",
-        "photo-1576013551627-0cc20b96c2a7", "photo-1605276374104-dee2a0ed3cd6", "photo-1600047509807-ba8f99d2cdde",
-        "photo-1600585152220-90363fe7e115", "photo-1600566753190-17f0baa2a6c3", "photo-1600607687644-c7171b42498f",
-        "photo-1599427303058-f04cbcf4756f", "photo-1582268611958-ebfd161ef9cf",
-    ].map(unsplash),
-    apartment: [
-        "photo-1502672260266-1c1ef2d93688", "photo-1522708323590-d24dbb6b0267", "photo-1560448204-e02f11c3d0e2",
-        "photo-1493809842364-78817add7ffb", "photo-1536376072261-38c75010e6c9", "photo-1560185007-cde436f6a4d0",
-        "photo-1560185127-6ed189bf02f4", "photo-1560448075-bb485b067938", "photo-1484154218962-a197022b5858",
-        "photo-1556912172-45b7abe8b7e1", "photo-1567767292278-a4f21aa2d36e", "photo-1512918728675-ed5a9ecdebfd",
-        "photo-1502672023488-70e25813eb80", "photo-1533779283484-8ad4940aa3a8", "photo-1560184897-ae75f418493e",
-        "photo-1560185008-b033106af5c3",
-    ].map(unsplash),
-};
-
-const ROOM_IMAGE_POOL = [
-    "photo-1611892440504-42a792e24d32", "photo-1590490360182-c33d57733427", "photo-1618773928121-c32242e63f39",
-    "photo-1591088398332-8a7791972843", "photo-1582719478250-c89cae4dc85b", "photo-1560185893-a55cbc8c57e8",
-    "photo-1566665797739-1674de7a421a", "photo-1616594039964-ae9021a400a0", "photo-1598928506311-c55ded91a20c",
-    "photo-1617325247661-675ab4b64ae2", "photo-1560448205-4d9b3e6bb6db", "photo-1505693314120-0d443867891c",
-    "photo-1560185009-5bf9f2849488", "photo-1586105251261-72a756497a11", "photo-1576675784201-0e142b423952",
-    "photo-1595526114035-0d45ed16cfbf", "photo-1631049307264-da0ec9d70304", "photo-1631049552057-403cdb8f0658",
-    "photo-1618221195710-dd6b41faaea6", "photo-1616486338812-3dadae4b4ace",
-].map(unsplash);
+const EDITORIAL_SET = new Set(Object.values(HOME_EDITORIAL_PHOTOS));
+const STAY_IMAGE_POOL = ALL_INDIA_PHOTOS.filter((img) => !EDITORIAL_SET.has(img));
 
 const MASTER_AMENITIES = [
     // Property-level
@@ -364,8 +305,8 @@ async function seed() {
                     roomPrice,
                 ]);
 
-                // 2 images per room
-                const rImgs = pickUnique(ROOM_IMAGE_POOL, 2);
+                // 2 distinct Indian photos per room
+                const rImgs = pickUnique(STAY_IMAGE_POOL, 2);
                 for (const url of rImgs) {
                     roomImageRows.push([uuidv4(), roomId, url]);
                 }
@@ -379,12 +320,28 @@ async function seed() {
                 roomLookup.push({ roomId, propId, cap: tmpl.cap, price: roomPrice });
             }
 
-            const imgPool = PROPERTY_IMAGES[type];
-            const typeIdx = Math.floor(i / PROPERTY_TYPES.length);
-            const coverIdx = typeIdx % imgPool.length;
-            const coverImage = imgPool[coverIdx];
+            const cityPool = getCityStayPool(dest.city).filter((img) => !EDITORIAL_SET.has(img));
+            const coverImage = cityPool[i % cityPool.length] || STAY_IMAGE_POOL[i % STAY_IMAGE_POOL.length];
+            const usedForThisProp = new Set([coverImage]);
+            const nextDistinctPhoto = (offset) => {
+                for (const candidate of cityPool) {
+                    if (!usedForThisProp.has(candidate)) {
+                        usedForThisProp.add(candidate);
+                        return candidate;
+                    }
+                }
+                for (let step = 0; step < STAY_IMAGE_POOL.length; step++) {
+                    const candidate = STAY_IMAGE_POOL[(i * 7 + offset + step) % STAY_IMAGE_POOL.length];
+                    if (!usedForThisProp.has(candidate)) {
+                        usedForThisProp.add(candidate);
+                        return candidate;
+                    }
+                }
+                return STAY_IMAGE_POOL[0];
+            };
+
             for (let g = 1; g <= 3; g++) {
-                propertyImageRows.push([uuidv4(), propId, imgPool[(coverIdx + g * 3) % imgPool.length]]);
+                propertyImageRows.push([uuidv4(), propId, nextDistinctPhoto(g)]);
             }
 
             const pAmens = pickUnique(propertyAmenityIds, 5);

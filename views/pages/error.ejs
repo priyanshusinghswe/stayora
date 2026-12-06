@@ -1,12 +1,72 @@
-<section class="info-page" style="text-align: center; padding: 72px 20px;">
-    <header class="info-hero">
-        <span class="info-eyebrow">Error <%= statusCode %></span>
-        <h1 class="info-title"><%= heading %></h1>
-        <p class="info-subtitle"><%= message %></p>
-    </header>
+<%
+    const code = Number(typeof statusCode !== "undefined" ? statusCode : 500) || 500;
+    const errorLabels = {
+        400: "Bad Request",
+        401: "Unauthorized Access",
+        403: "Forbidden",
+        404: "Not Found",
+        413: "Payload Too Large",
+        429: "Too Many Requests",
+        500: "Internal Server Error",
+        502: "Bad Gateway",
+        503: "Service Unavailable",
+    };
 
-    <div style="margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-        <a href="/" class="info-btn">Back to Home</a>
-        <a href="/listings" class="info-btn" style="background: #1d1d1f;">Explore Stays</a>
+    const svgAnimations = {
+        400: { src: "/animations/error-400.svg", alt: "400 Bad Request" },
+        401: { src: "/animations/error-401.svg", alt: "401 Unauthorized Access" },
+        403: { src: "/animations/error-403.svg", alt: "403 Error Forbidden" },
+        413: { src: "/animations/error-413.svg", alt: "413 Payload Too Large" },
+        429: { src: "/animations/error-429.svg", alt: "429 Too Many Requests" },
+        500: { src: "/animations/error-500.svg", alt: "500 Internal Server Error" },
+        503: { src: "/animations/error-503.svg", alt: "503 Service Unavailable" },
+    };
+
+    const errorLabel = errorLabels[code] || (typeof heading !== "undefined" && heading ? heading : (code >= 500 ? "Server Error" : "Error"));
+    const is404 = code === 404;
+    const svgAnim = svgAnimations[code] || null;
+    const usesLottie = is404 || !svgAnim;
+    const _v = (typeof assetVersion !== "undefined" && assetVersion) ? `?v=${assetVersion}` : "";
+%>
+
+<section class="error-page" aria-labelledby="errorHeading">
+    <div class="error-card">
+        <% if (svgAnim) { %>
+            <div class="error-svg-stage">
+                <img
+                    src="<%= svgAnim.src %><%= _v %>"
+                    alt="<%= svgAnim.alt %>"
+                    class="error-svg-anim"
+                    decoding="async"
+                >
+            </div>
+            <h1 id="errorHeading" class="sr-only"><%= svgAnim.alt %></h1>
+        <% } else if (is404) { %>
+            <div class="error-visual" aria-hidden="true">
+                <div
+                    id="stayoraErrorLottie"
+                    class="error-lottie-box"
+                    data-lottie-src="/animations/error-404.json"
+                    data-error-code="404"
+                ></div>
+            </div>
+            <h1 id="errorHeading" class="error-heading error-glitch-label" data-text="<%= errorLabel %>"><%= errorLabel %></h1>
+        <% } else { %>
+            <div class="error-icon-stage" aria-hidden="true">
+                <div
+                    id="stayoraErrorLottie"
+                    class="error-lottie-box"
+                    data-lottie-src="/animations/error-generic.json"
+                    data-error-code="<%= code %>"
+                ></div>
+            </div>
+            <h1 id="errorHeading" class="error-status-code"><%= code %></h1>
+            <p class="error-status-label"><%= errorLabel %></p>
+        <% } %>
     </div>
 </section>
+
+<% if (usesLottie) { %>
+    <script src="/js/lottie-light.min.js<%= _v %>" defer></script>
+    <script src="/js/errorAnim.js<%= _v %>" defer></script>
+<% } %>

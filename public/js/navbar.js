@@ -112,58 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Cursor-following radial glow listeners removed for calm, zero-overhead 165Hz rendering
 
-    if (navMenu) {
-        const pill = document.createElement("span");
-        pill.className = "nav-liquid-pill";
-        pill.setAttribute("aria-hidden", "true");
-        navMenu.prepend(pill);
-
-        const navItems = Array.from(
-            navMenu.querySelectorAll(":scope > a, :scope > form > button, :scope > .nav-profile > .nav-profile-trigger")
-        );
-
-        const movePillTo = (target) => {
-            if (window.innerWidth < 901) {
-                pill.style.opacity = "0";
-                return;
-            }
-            const menuRect = navMenu.getBoundingClientRect();
-            const itemRect = target.getBoundingClientRect();
-            pill.style.width = `${itemRect.width}px`;
-            pill.style.height = `${itemRect.height}px`;
-            pill.style.transform = `translate3d(${itemRect.left - menuRect.left}px, ${itemRect.top - menuRect.top}px, 0)`;
-            pill.style.opacity = "1";
-        };
-
-        for (const item of navItems) {
-            item.addEventListener("pointerenter", () => movePillTo(item));
-            item.addEventListener("focus", () => movePillTo(item));
-        }
-
-        let isMenuDragging = false;
-        navMenu.addEventListener("pointerdown", () => {
-            isMenuDragging = true;
-            pill.classList.add("is-dragging");
-        });
-        window.addEventListener("pointerup", () => {
-            isMenuDragging = false;
-            pill.classList.remove("is-dragging");
-        });
-        navMenu.addEventListener("pointermove", (event) => {
-            if (!isMenuDragging || window.innerWidth < 901) return;
-            const el = document.elementFromPoint(event.clientX, event.clientY);
-            if (el && el.closest(".nav-profile-menu")) return;
-            const hit = el ? el.closest("a, button") : null;
-            if (hit && navItems.includes(hit)) {
-                movePillTo(hit);
-            }
-        });
-
-        navMenu.addEventListener("pointerleave", () => {
-            pill.style.opacity = "0";
-            pill.classList.remove("is-dragging");
-        });
-    }
+    /* Nav menu pure CSS hover highlight (zero width/height layout thrash at 165Hz) */
 
     const navProfile = document.getElementById("navProfile");
     const navProfileTrigger = document.getElementById("navProfileTrigger");

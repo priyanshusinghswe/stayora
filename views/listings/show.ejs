@@ -71,16 +71,15 @@
             tabindex="0"
             role="button"
             aria-label="View <%= property.title %> main photo in fullscreen"
-            style="view-transition-name: stay-photo-<%= property.ID %>;"
         >
-            <img src="<%= property.image %>" alt="<%= property.title %>" class="gallery-img" fetchpriority="high" decoding="async">
+            <img src="<%= optImg(property.image, 1200) %>" alt="<%= property.title %>" class="gallery-img" fetchpriority="high" decoding="async">
         </div>
 
         <% if (propertyImages.length > 0) { %>
             <div class="gallery-side">
                 <% for (let i = 0; i < propertyImages.length && i < 4; i++) { %>
                     <div class="gallery-side-item" data-gallery-index="<%= i + 1 %>" tabindex="0" role="button" aria-label="View <%= property.title %> photo <%= i + 1 %> in fullscreen">
-                        <img src="<%= propertyImages[i].IMAGE_URL %>" alt="<%= property.title %> photo <%= i + 1 %>" class="gallery-img" loading="lazy" decoding="async">
+                        <img src="<%= optImg(propertyImages[i].IMAGE_URL, 640) %>" alt="<%= property.title %> photo <%= i + 1 %>" class="gallery-img" loading="<%= i < 2 ? 'eager' : 'lazy' %>" decoding="async">
                     </div>
                 <% } %>
             </div>
@@ -410,7 +409,7 @@
                     <article class="similar-stay-card">
                         <div class="listing-media-wrap">
                             <a href="/listings/<%= rec.ID %>" class="similar-stay-media" aria-label="View <%= rec.title %>">
-                                <img src="<%= rec.image %>" alt="<%= rec.title %>" class="listing-img similar-stay-img" loading="lazy" decoding="async">
+                                <img src="<%= optImg(rec.image, 640) %>" alt="<%= rec.title %>" class="listing-img similar-stay-img" loading="lazy" decoding="async">
                                 <span class="similar-stay-type"><%= rec.PROPERTY_TYPE %></span>
                             </a>
                             <% if (!currentUser || currentUser.ROLE !== 'admin') { %>

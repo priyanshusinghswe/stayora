@@ -12,16 +12,16 @@
 }
 
 :root {
-    /* Bright Porcelain Light Ramp */
-    --st-page-bg: #fafaf9;
+    /* Sunlit Airbnb Porcelain Light Ramp */
+    --st-page-bg: #ffffff;
     --st-shell-bg: #ffffff;
     --st-topbar-bg: #ffffff;
-    --st-left-bg: #f4f4f2;
+    --st-left-bg: #f7f6f4;
     --st-right-bg: #ffffff;
     --st-card-bg: #ffffff;
-    --st-inset-bg: #fafaf9;
-    --st-raised-bg: #f4f4f2;
-    --st-raised-hover: #eaeae6;
+    --st-inset-bg: #f7f6f4;
+    --st-raised-bg: #f4f3ef;
+    --st-raised-hover: #ebe9e3;
 
     --st-border: rgba(31, 27, 22, 0.1);
     --st-border-strong: rgba(31, 27, 22, 0.18);
@@ -48,10 +48,10 @@
     --st-red-soft: #fdf1f1;
     --st-red-border: rgba(185, 28, 28, 0.24);
 
-    /* Typography & Motion */
+    /* Typography & Motion — Pure Airbnb Instrument Sans */
     --st-font-ui: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --st-font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-    --st-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --st-font-serif: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --st-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
     --st-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 

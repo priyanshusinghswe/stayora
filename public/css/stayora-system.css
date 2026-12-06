@@ -7,15 +7,16 @@
    ========================================================================== */
 
 :root {
-    --us-bg: #fafaf9;
+    --us-bg: #ffffff;
+    --us-tint: #f7f6f4;
     --us-card: #ffffff;
-    --us-raised: #f4f4f2;
-    --us-raised-hover: #eaeae6;
-    --us-hairline: rgba(31, 27, 22, 0.1);
-    --us-hairline-strong: rgba(31, 27, 22, 0.18);
+    --us-raised: #f4f3ef;
+    --us-raised-hover: #ebe9e3;
+    --us-hairline: rgba(31, 27, 22, 0.09);
+    --us-hairline-strong: rgba(31, 27, 22, 0.16);
     --us-text-primary: #1f1b16;
     --us-text-secondary: #5e554a;
-    --us-text-muted: #7b7266;
+    --us-text-muted: #766d62;
 
     /* Single Brand Accent (Deep Coastal Blue Ã¢â‚¬â€ 8.5:1 on white) */
     --us-accent: #1b4d7e;
@@ -34,10 +35,11 @@
     --us-danger-bg: #fdf1f1;
     --us-danger-border: rgba(185, 28, 28, 0.24);
 
-    /* Typography */
+    /* Typography — Pure Airbnb Single-Family Instrument Sans */
     --us-font-ui: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --us-font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-    --us-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --us-font-serif: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --us-font-mono: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --us-font-code: ui-monospace, SFMono-Regular, Menlo, monospace;
 
     /* Nested Radii & Motion */
     --us-radius-sm: 6px;
@@ -118,12 +120,54 @@ body:has(.destinations-page) {
 .guest-title,
 .host-title,
 .admin-title,
-.info-title {
-    font-family: var(--us-font-serif) !important;
-    font-weight: 400 !important;
-    line-height: 1.12 !important;
-    letter-spacing: -0.02em !important;
+.info-title,
+.cat-title,
+.cat-heading,
+.info-section-title,
+.founder-name,
+.contact-value,
+.stayora-stat-num,
+.cat-cta-title,
+.destinations-bottom-cta h2,
+.otp-title,
+.auth-showcase-title {
+    font-family: var(--us-font-ui) !important;
+    font-weight: 600 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.025em !important;
     color: var(--us-text-primary) !important;
+}
+
+.auth-showcase-title {
+    color: #f4eee2 !important;
+}
+
+.listings-eyebrow,
+.show-type-badge,
+.booking-eyebrow,
+.guest-eyebrow,
+.host-eyebrow,
+.admin-eyebrow,
+.info-eyebrow,
+.cat-eyebrow,
+.cat-index-tag,
+.cat-cta-eyebrow,
+.dest-cta-eyebrow,
+.stayora-section-kicker,
+.stayora-toc-title,
+.stayora-doc-meta-pill,
+.stayora-status-chip,
+.stayora-stat-label,
+.contact-label,
+.founder-role,
+.similar-stays-eyebrow,
+.host-welcome-eyebrow {
+    font-family: var(--us-font-ui) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 18px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
 }
 
 .listings-eyebrow,
@@ -133,12 +177,6 @@ body:has(.destinations-page) {
 .host-eyebrow,
 .admin-eyebrow,
 .info-eyebrow {
-    font-family: var(--us-font-mono) !important;
-    font-size: 12px !important;
-    font-weight: 400 !important;
-    line-height: 16px !important;
-    letter-spacing: 0.01em !important;
-    text-transform: none !important;
     color: var(--us-text-muted) !important;
     background: transparent !important;
     border: none !important;
@@ -263,7 +301,7 @@ body:has(.destinations-page) {
 }
 
 .guest-ref {
-    font-family: var(--us-font-mono) !important;
+    font-family: var(--us-font-code) !important;
     font-size: 13px !important;
     color: var(--us-text-secondary) !important;
 }
@@ -272,16 +310,12 @@ body:has(.destinations-page) {
    3. WARM LINEN CARDS & PANELS (16px Outer, Quiet Hairline, Zero Card Jump)
    ========================================================================== */
 
-.listing-card,
 .guest-kpi-card,
 .guest-booking-card,
 .admin-kpi-card,
 .admin-empty,
 .host-empty,
 .guest-empty,
-.show-host-bar,
-.show-section,
-.show-page .booking-summary-card,
 .booking-form-card,
 .booking-confirm-box,
 .booking-page .booking-summary-card,
@@ -294,47 +328,242 @@ body:has(.destinations-page) {
 .no-listings {
     background: var(--us-card) !important;
     background-image: none !important;
-    border: 1px solid rgba(31, 27, 22, 0.085) !important;
-    border-radius: var(--us-radius-card) !important;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035) !important;
+    border: 1px solid rgba(31, 27, 22, 0.09) !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
     transition:
-        border-color 200ms var(--us-ease),
-        background-color 200ms var(--us-ease),
-        box-shadow 240ms var(--us-ease),
-        transform 240ms var(--us-ease) !important;
+        border-color 150ms var(--us-ease),
+        background-color 150ms var(--us-ease) !important;
 }
 
-.listing-card:hover,
+.guest-kpi-card,
+.admin-kpi-card {
+    background: var(--us-tint) !important;
+}
+
 .guest-kpi-card:hover,
 .guest-booking-card:hover,
 a.admin-kpi-card:hover,
 .admin-listing-card:hover,
 .host-listing-card:hover,
 .room-card:hover {
-    border-color: rgba(27, 77, 126, 0.18) !important;
-    box-shadow:
-        0 14px 32px -12px rgba(15, 23, 42, 0.1),
-        0 4px 10px -2px rgba(15, 23, 42, 0.04) !important;
-    transform: translate3d(0, -2px, 0) !important;
+    border-color: rgba(31, 27, 22, 0.2) !important;
+    box-shadow: none !important;
+    transform: none !important;
 }
 
 .host-card:hover {
     border-color: rgba(31, 27, 22, 0.14) !important;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+    box-shadow: none !important;
     transform: none !important;
 }
 
-/* Nested media radii (18px outer card -> 12px inner photo) */
+/* ==========================================================================
+   3B. TRUE AIRBNB FRAMELESS STAY CARDS (/listings, /categories, /wishlist, Similar)
+   Zero outer card box, zero shadow repaint, GPU-only image zoom
+   ========================================================================== */
+
+.listings-section {
+    max-width: 1360px !important;
+}
+
+.listings-grid,
+.cat-cards-grid {
+    gap: 28px 22px !important;
+}
+
+@media (min-width: 1180px) {
+    .listings-grid,
+    .cat-cards-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 32px 24px !important;
+    }
+}
+
+.listings-section .listing-card,
+.cat-cards-grid .listing-card,
+.wishlist-page .listing-card,
+.show-page .similar-stay-card {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    contain: layout style;
+    transition: none !important;
+}
+
+.listings-section .listing-card:hover,
+.listings-section .listing-card:active,
+.cat-cards-grid .listing-card:hover,
+.cat-cards-grid .listing-card:active,
+.wishlist-page .listing-card:hover,
+.show-page .similar-stay-card:hover,
+.show-page .similar-stay-card:active {
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* Keep Host & Admin management listing cards as crisp flat hairline panels */
+.host-listing-card,
+.admin-listing-card {
+    background: #ffffff !important;
+    border: 1px solid rgba(31, 27, 22, 0.09) !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    contain: layout style;
+    transition: border-color 150ms var(--us-ease) !important;
+}
+
+/* Frameless Airbnb 20:19 Photo Frame with Isolated GPU Compositor Layer */
+.listings-section .listing-img-box,
+.cat-cards-grid .listing-img-box,
+.wishlist-page .listing-img-box,
+.show-page .similar-stay-media {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto !important;
+    aspect-ratio: 20 / 19 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    contain: layout paint;
+    background-color: #f0efe9 !important;
+}
+
+.listings-section .listing-img,
+.cat-cards-grid .listing-img,
+.wishlist-page .listing-img,
+.show-page .similar-stay-img,
+.guest-booking-card .guest-booking-img,
+.show-page .gallery-img,
+.show-page .room-main-img {
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    transition: transform 320ms var(--us-ease) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .listings-section .listing-card:hover .listing-img,
+    .cat-cards-grid .listing-card:hover .listing-img,
+    .wishlist-page .listing-card:hover .listing-img,
+    .show-page .similar-stay-card:hover .similar-stay-img,
+    .guest-booking-card:hover .guest-booking-img,
+    .show-page .gallery-item:hover .gallery-img,
+    .show-page .gallery-main:hover .gallery-img,
+    .show-page .gallery-side-item:hover .gallery-img,
+    .show-page .room-card:hover .room-main-img {
+        will-change: transform;
+        transform: scale3d(1.035, 1.035, 1) !important;
+    }
+}
+
+.listings-section .listing-info,
+.cat-cards-grid .listing-info,
+.wishlist-page .listing-info,
+.show-page .similar-stay-body {
+    padding: 10px 2px 0 !important;
+    gap: 2px !important;
+}
+
+.listings-section .listing-title,
+.cat-cards-grid .listing-title,
+.wishlist-page .listing-title,
+.show-page .similar-stay-title {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 20px !important;
+    letter-spacing: -0.01em !important;
+    margin: 0 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.listings-section .listing-location,
+.cat-cards-grid .listing-location,
+.wishlist-page .listing-location,
+.show-page .similar-stay-location {
+    font-size: 14px !important;
+    line-height: 20px !important;
+    color: #6a6a6a !important;
+    margin: 1px 0 0 !important;
+}
+
+.listings-section .listing-card-footer,
+.cat-cards-grid .listing-card-footer,
+.wishlist-page .listing-card-footer {
+    margin-top: 4px !important;
+    padding-top: 0 !important;
+    border-top: none !important;
+}
+
+.listings-section .listing-price,
+.cat-cards-grid .listing-price,
+.wishlist-page .listing-price,
+.show-page .similar-stay-price {
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    line-height: 20px !important;
+    color: var(--us-text-primary) !important;
+}
+
+.listings-section .listing-price-from,
+.cat-cards-grid .listing-price-from,
+.wishlist-page .listing-price-from {
+    display: none !important;
+}
+
+.listings-section .listing-explore-pill,
+.cat-cards-grid .listing-explore-pill,
+.wishlist-page .listing-explore-pill {
+    display: none !important;
+}
+
+/* ==========================================================================
+   3C. TRUE AIRBNB PROPERTY DETAIL PAGE (/listings/:id)
+   Flush 5-photo mosaic gallery + sunlit hairline sections + crisp booking card
+   ========================================================================== */
+
 .show-gallery {
-    background-color: var(--us-card) !important;
-    border: 1px solid rgba(31, 27, 22, 0.085) !important;
-    border-radius: var(--us-radius-card) !important;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035) !important;
-    padding: 8px !important;
+    background-color: #ffffff !important;
+    border: none !important;
+    border-radius: 18px !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    gap: 8px !important;
+    overflow: hidden !important;
+    contain: layout paint;
 }
 
 .gallery-main,
-.gallery-side-item,
+.gallery-side-item {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    contain: layout paint;
+}
+
+@media (max-width: 767px) {
+    .show-gallery {
+        border-radius: 16px !important;
+        gap: 6px !important;
+    }
+
+    .gallery-main,
+    .gallery-side-item {
+        border-radius: 12px !important;
+    }
+}
+
+.gallery-side {
+    gap: 8px !important;
+}
+
 .room-main-img,
 .room-thumb-img,
 .summary-room-img,
@@ -343,23 +572,52 @@ a.admin-kpi-card:hover,
 .guest-booking-media {
     border-radius: 12px !important;
     box-shadow: none !important;
+    contain: layout paint;
 }
 
-.listing-card .listing-img-box {
-    border-radius: var(--us-radius-card) var(--us-radius-card) 0 0 !important;
+.show-page .show-host-bar,
+.show-page .show-section {
+    background: transparent !important;
+    border: none !important;
+    border-top: 1px solid var(--us-hairline) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 28px 0 !important;
+    margin: 0 !important;
 }
 
-.listing-card .listing-img,
-.guest-booking-card .guest-booking-img {
-    transition: transform 420ms var(--us-ease) !important;
+.show-page .show-host-bar {
+    border-top: none !important;
+    padding-top: 4px !important;
 }
 
-.listing-card:hover .listing-img,
-.guest-booking-card:hover .guest-booking-img {
-    transform: scale(1.03) !important;
+.show-page .booking-summary-card {
+    background: #ffffff !important;
+    border: 1px solid rgba(31, 27, 22, 0.12) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 12px 32px -10px rgba(31, 27, 22, 0.1) !important;
+    transition: border-color 150ms var(--us-ease) !important;
 }
 
-/* Policy, fact, and inset sub-boxes inside cards */
+.show-page .gallery-view-all-btn {
+    background: #ffffff !important;
+    border: 1px solid rgba(31, 27, 22, 0.18) !important;
+    border-radius: 10px !important;
+    color: #1f1b16 !important;
+    box-shadow: 0 2px 10px rgba(15, 14, 12, 0.14) !important;
+    transition: background-color 140ms var(--us-ease), transform 130ms var(--us-ease) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .show-page .gallery-view-all-btn:hover {
+        background: #f7f6f4 !important;
+        border-color: rgba(31, 27, 22, 0.3) !important;
+        color: #1f1b16 !important;
+        transform: none !important;
+        box-shadow: 0 2px 10px rgba(15, 14, 12, 0.14) !important;
+    }
+}
+
 .policy-card,
 .booking-policies-box,
 .guest-booking-meta-grid,
@@ -373,8 +631,8 @@ a.admin-kpi-card:hover,
 .policy-card,
 .booking-policies-box,
 .guest-booking-meta-grid {
-    background-color: var(--us-bg) !important;
-    border-radius: var(--us-radius-control) !important;
+    background-color: var(--us-tint) !important;
+    border-radius: 12px !important;
 }
 
 /* ==========================================================================
@@ -383,24 +641,43 @@ a.admin-kpi-card:hover,
 
 .filter-form {
     background: #ffffff !important;
-    border: 1px solid rgba(31, 27, 22, 0.12) !important;
-    border-radius: 14px !important;
+    border: 1px solid rgba(31, 27, 22, 0.13) !important;
+    border-radius: 18px !important;
     padding: 8px 10px !important;
-    box-shadow: 0 2px 10px rgba(31, 27, 22, 0.04) !important;
+    box-shadow:
+        0 6px 20px -4px rgba(31, 27, 22, 0.07),
+        0 1px 3px rgba(31, 27, 22, 0.04) !important;
+    transition: border-color 150ms var(--us-ease) !important;
+}
+
+@media (min-width: 960px) {
+    .filter-form {
+        border-radius: 9999px !important;
+        padding: 7px 8px 7px 14px !important;
+    }
 }
 
 .filter-form:hover {
-    border-color: rgba(31, 27, 22, 0.2) !important;
-    box-shadow: 0 6px 20px -6px rgba(31, 27, 22, 0.08) !important;
+    border-color: rgba(31, 27, 22, 0.22) !important;
+    box-shadow:
+        0 6px 20px -4px rgba(31, 27, 22, 0.07),
+        0 1px 3px rgba(31, 27, 22, 0.04) !important;
 }
 
 .filter-group .stayora-select-trigger {
-    border-radius: 10px !important;
-    transition: background-color 160ms var(--us-ease), border-color 160ms var(--us-ease) !important;
+    border-radius: 12px !important;
+    transition: background-color 140ms var(--us-ease), border-color 140ms var(--us-ease) !important;
 }
 
-.filter-group .stayora-select-trigger:hover {
-    background-color: transparent !important;
+@media (min-width: 960px) {
+    .filter-group .stayora-select-trigger {
+        border-radius: 9999px !important;
+    }
+}
+
+.filter-group .stayora-select-trigger:hover,
+.filter-group.is-open .stayora-select-trigger {
+    background-color: #f6f5f2 !important;
 }
 
 .filter-icon {
@@ -523,7 +800,7 @@ a.admin-kpi-card:hover,
 
 .stayora-select-option:hover,
 .stayora-select-option.is-highlighted {
-    background-color: transparent !important;
+    background-color: #f6f5f2 !important;
     color: #171512 !important;
 }
 
@@ -551,14 +828,10 @@ a.admin-kpi-card:hover,
 }
 
 .filter-bar-liquid-pill {
-    border-radius: var(--us-radius-control) !important;
-    background: linear-gradient(
-        180deg,
-        rgba(27, 77, 126, 0.09) 0%,
-        rgba(27, 77, 126, 0.04) 100%
-    ) !important;
-    border: 1px solid rgba(27, 77, 126, 0.2) !important;
-    box-shadow: 0 4px 14px -4px rgba(27, 77, 126, 0.16) !important;
+    border-radius: 9999px !important;
+    background: #f6f5f2 !important;
+    border: 1px solid rgba(31, 27, 22, 0.07) !important;
+    box-shadow: none !important;
 }
 
 /* Inputs, date pickers, selects, textareas (16px base prevents iOS Safari tap-zoom) */
@@ -626,16 +899,19 @@ a.admin-kpi-card:hover,
     background-image: none !important;
     color: #ffffff !important;
     border: 1px solid transparent !important;
-    border-radius: 9999px !important;
+    border-radius: 10px !important;
     font-family: var(--us-font-ui) !important;
     font-size: 14px !important;
     font-weight: 500 !important;
     letter-spacing: -0.005em !important;
-    box-shadow: 0 2px 8px rgba(27, 77, 126, 0.2) !important;
+    box-shadow: none !important;
     transition:
-        background-color 180ms var(--us-ease),
-        box-shadow 180ms var(--us-ease),
-        transform 160ms var(--us-ease) !important;
+        background-color 140ms var(--us-ease),
+        transform 130ms var(--us-ease) !important;
+}
+
+.filter-btn {
+    border-radius: 9999px !important;
 }
 
 .filter-btn:hover,
@@ -654,11 +930,11 @@ a.admin-kpi-card:hover,
     background: var(--us-accent-hover) !important;
     background-image: none !important;
     color: #ffffff !important;
-    box-shadow: 0 6px 16px rgba(27, 77, 126, 0.26) !important;
-    transform: translateY(-1px) !important;
+    box-shadow: none !important;
+    transform: none !important;
 }
 
-/* Secondary / Outline Controls (Crisp Pill Surface + Quiet Hairline) */
+/* Secondary / Outline Controls (Crisp Flat Hairline Surface) */
 .listing-explore-pill,
 .view-more-btn,
 .back-link,
@@ -670,26 +946,24 @@ a.admin-kpi-card:hover,
 .pagination-btn,
 .show-save-pill,
 .admin-unverify-btn,
-.host-welcome-btn-secondary,
-.gallery-view-all-btn {
+.host-welcome-btn-secondary {
     background: #ffffff !important;
     background-image: none !important;
-    border: 1px solid rgba(31, 27, 22, 0.14) !important;
-    border-radius: 9999px !important;
+    border: 1px solid rgba(31, 27, 22, 0.15) !important;
+    border-radius: 10px !important;
     color: #171512 !important;
     font-family: var(--us-font-ui) !important;
     font-size: 13.5px !important;
     font-weight: 500 !important;
     letter-spacing: -0.005em !important;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+    box-shadow: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     transition:
-        background-color 180ms var(--us-ease),
-        border-color 180ms var(--us-ease),
-        color 180ms var(--us-ease),
-        box-shadow 180ms var(--us-ease),
-        transform 160ms var(--us-ease) !important;
+        background-color 140ms var(--us-ease),
+        border-color 140ms var(--us-ease),
+        color 140ms var(--us-ease),
+        transform 130ms var(--us-ease) !important;
 }
 
 .listing-card:hover .listing-explore-pill,
@@ -704,17 +978,12 @@ a.admin-kpi-card:hover,
 .pagination-btn:hover,
 .show-save-pill:hover,
 .admin-unverify-btn:hover,
-.host-welcome-btn-secondary:hover,
-.gallery-view-all-btn:hover {
-    background: #f4f4f2 !important;
-    border-color: rgba(31, 27, 22, 0.26) !important;
+.host-welcome-btn-secondary:hover {
+    background: #f7f6f4 !important;
+    border-color: rgba(31, 27, 22, 0.28) !important;
     color: #171512 !important;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07) !important;
-    transform: translateY(-1px) !important;
-}
-
-.gallery-view-all-btn {
-    background: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: none !important;
+    transform: none !important;
 }
 
 /* Approve & Destructive Actions (Toned Semantic Pills) */
@@ -869,9 +1138,8 @@ a.admin-kpi-card:hover,
     box-shadow: none !important;
 }
 
-/* Obsidian Smoked-Glass Editorial Photo Tags (.listing-type & .similar-stay-type)
-   Applies consistently across /listings, /categories, /guest/wishlist, /listings/:id,
-   /host/dashboard, and /admin/dashboard */
+/* Crisp White Airbnb Photo Tags (.listing-type & .similar-stay-type)
+   Zero dark bottom gradient overlay, matching homepage stay cards */
 .listing-img-box,
 .similar-stay-media {
     position: relative;
@@ -879,62 +1147,37 @@ a.admin-kpi-card:hover,
 
 .listing-img-box::after,
 .similar-stay-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(16, 15, 13, 0) 56%,
-        rgba(16, 15, 13, 0.44) 100%
-    );
-    pointer-events: none;
-    z-index: 1;
+    display: none !important;
 }
 
 .listing-type,
 .similar-stay-type {
-    top: auto !important;
-    bottom: 12px !important;
+    top: 12px !important;
+    bottom: auto !important;
     left: 12px !important;
     z-index: 2 !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 7px !important;
     padding: 5px 10px !important;
-    border-radius: 6px !important;
-    background-color: rgba(20, 18, 15, 0.84) !important;
+    border-radius: 9999px !important;
+    background-color: rgba(255, 255, 255, 0.96) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    border: 1px solid rgba(235, 217, 180, 0.22) !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
-    font-family: var(--us-font-mono) !important;
-    font-size: 11.5px !important;
-    font-weight: 400 !important;
-    line-height: 16px !important;
-    letter-spacing: 0.02em !important;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(15, 14, 12, 0.12) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 14px !important;
+    letter-spacing: 0 !important;
     text-transform: capitalize !important;
-    color: #efe9de !important;
-    transition:
-        background-color 200ms var(--us-ease),
-        border-color 200ms var(--us-ease) !important;
+    color: #1f1b16 !important;
+    transition: none !important;
 }
 
 .listing-type::before,
 .similar-stay-type::before {
-    content: "";
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background-color: #8fc0ea;
-    flex-shrink: 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .listing-card:hover .listing-type,
-    .similar-stay-card:hover .similar-stay-type {
-        background-color: rgba(16, 15, 13, 0.82) !important;
-        border-color: rgba(239, 233, 222, 0.34) !important;
-    }
+    display: none !important;
 }
 
 .host-status-approved,
@@ -1007,66 +1250,57 @@ a.admin-kpi-card:hover,
 
 .wishlist-card-btn {
     position: absolute !important;
-    top: 14px !important;
-    right: 14px !important;
+    top: 10px !important;
+    right: 10px !important;
     z-index: 4;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1px solid rgba(239, 233, 222, 0.24);
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    border: none !important;
     padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(20, 18, 15, 0.82);
+    background: transparent !important;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
-    color: #efe9de;
+    box-shadow: none !important;
+    color: #ffffff;
     cursor: pointer;
-    transition:
-        background-color 180ms var(--us-ease),
-        border-color 180ms var(--us-ease),
-        color 180ms var(--us-ease),
-        transform 180ms var(--us-ease),
-        box-shadow 180ms var(--us-ease);
+    transition: transform 150ms var(--us-ease) !important;
 }
 
 .wishlist-card-btn svg {
-    width: 17px;
-    height: 17px;
+    width: 22px;
+    height: 22px;
     display: block;
-    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    fill: rgba(22, 21, 19, 0.42);
+    stroke: #ffffff;
+    stroke-width: 1.9;
+    transition: fill 150ms var(--us-ease), stroke 150ms var(--us-ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .wishlist-card-btn:hover {
-        background-color: rgba(16, 15, 13, 0.84);
-        border-color: rgba(239, 233, 222, 0.42);
-        color: #ffffff;
-    }
-
-    .wishlist-card-btn:hover svg {
-        transform: scale(1.1);
+        background: transparent !important;
+        box-shadow: none !important;
+        transform: scale3d(1.08, 1.08, 1) !important;
     }
 }
 
 .wishlist-card-btn:active {
-    transform: scale(0.92);
+    transform: scale3d(0.92, 0.92, 1) !important;
 }
 
 .wishlist-card-btn.is-saved {
-    background-color: rgba(28, 14, 17, 0.82) !important;
-    border-color: rgba(244, 63, 94, 0.48) !important;
-    color: #f43f5e !important;
-    box-shadow:
-        0 4px 16px rgba(244, 63, 94, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 .wishlist-card-btn.is-saved svg {
-    fill: #f43f5e;
-    stroke: #f43f5e;
+    fill: #e11d48 !important;
+    stroke: #ffffff !important;
 }
 
 .show-save-pill.is-saved {
@@ -1718,22 +1952,6 @@ a.admin-kpi-card:hover,
 .listings-section .filter-btn,
 .listings-section .filter-reset,
 .listings-section .listings-view-btn,
-.listings-section .listing-explore-pill,
-.listings-section .view-more-btn,
-.listings-section .recent-stays-clear,
-.listings-section .listings-map-back-btn,
-.listings-section .listings-map-browse-link,
-.listings-section .listings-map-preview-cta,
-.listings-section .listings-map-preview-heart,
-.listings-section ~ .pagination .pagination-btn {
-    position: relative;
-}
-
-.listings-section .filter-btn,
-.listings-section .filter-reset,
-.listings-section .listings-view-btn,
-.listings-section .listing-explore-pill,
-.listings-section .wishlist-card-btn,
 .listings-section .view-more-btn,
 .listings-section .recent-stays-clear,
 .listings-section .listings-map-back-btn,
@@ -1742,42 +1960,15 @@ a.admin-kpi-card:hover,
 .listings-section .listings-map-preview-heart,
 .listings-section .listings-map-preview-close,
 .listings-section ~ .pagination .pagination-btn {
+    position: relative;
     transition:
-        transform 180ms var(--us-ease),
-        background-color 180ms var(--us-ease),
-        border-color 180ms var(--us-ease),
-        color 180ms var(--us-ease),
-        box-shadow 200ms var(--us-ease) !important;
+        transform 140ms var(--us-ease),
+        background-color 140ms var(--us-ease),
+        border-color 140ms var(--us-ease),
+        color 140ms var(--us-ease) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .listings-section .filter-btn:hover,
-    .listings-section .view-more-btn:hover,
-    .listings-section .recent-stays-clear:hover,
-    .listings-section .listings-map-browse-link:hover,
-    .listings-section .listings-map-preview-cta:hover {
-        transform: translate3d(0, -1px, 0) !important;
-        box-shadow: 0 6px 16px -6px rgba(27, 77, 126, 0.34) !important;
-    }
-
-    .listings-section .filter-reset:hover,
-    .listings-section .listing-explore-pill:hover,
-    .listings-section .listings-map-back-btn:hover,
-    .listings-section ~ .pagination .pagination-btn:hover {
-        transform: translate3d(0, -1px, 0) !important;
-        box-shadow: 0 4px 12px -4px rgba(31, 27, 22, 0.12) !important;
-    }
-
-    .listings-section .wishlist-card-btn:hover,
-    .listings-section .listings-map-preview-heart:hover {
-        transform: translate3d(0, -1px, 0) scale(1.04) !important;
-        box-shadow: 0 4px 12px -4px rgba(31, 27, 22, 0.16) !important;
-    }
-
-    .listings-section .filter-group .stayora-select-trigger:hover {
-        background-color: transparent !important;
-    }
-
     .listings-section .filter-group .stayora-select-trigger:hover .filter-icon {
         color: var(--us-accent) !important;
         background-color: rgba(27, 77, 126, 0.08) !important;
@@ -1785,47 +1976,18 @@ a.admin-kpi-card:hover,
         box-shadow: none !important;
     }
 
-    .listings-section .listing-card:hover {
-        transform: translate3d(0, -3px, 0) !important;
-        border-color: rgba(31, 27, 22, 0.18) !important;
-        box-shadow: 0 12px 28px -12px rgba(31, 27, 22, 0.14) !important;
-    }
-
-    .listings-section .listing-card:hover .listing-img {
-        transform: scale(1.03) !important;
-    }
-
-    .listings-section .listing-card:hover .listing-title-link {
+    .listings-section .listing-card:hover .listing-title-link,
+    .cat-cards-grid .listing-card:hover .listing-title-link,
+    .wishlist-page .listing-card:hover .listing-title-link,
+    .show-page .similar-stay-card:hover .similar-stay-title {
         color: var(--us-accent) !important;
     }
 
-    .listings-section .listing-card:hover .listing-explore-pill {
-        background: var(--us-accent) !important;
-        border-color: var(--us-accent) !important;
-        color: #ffffff !important;
-    }
-
-    /* Particular Stay View (/listings/:id) Quiet Editorial Hover Motion */
-    .show-page .gallery-item:hover .gallery-img {
-        transform: scale(1.03) !important;
-    }
-
-    .show-page .gallery-view-all-btn:hover {
-        background: rgba(23, 21, 18, 0.94) !important;
-        border-color: rgba(215, 189, 143, 0.48) !important;
-        color: #fafaf9 !important;
-        transform: translate3d(0, -1px, 0) !important;
-        box-shadow: 0 8px 20px -8px rgba(18, 15, 12, 0.4) !important;
-    }
-
-    .show-page .room-card:hover {
-        transform: translate3d(0, -2px, 0) !important;
-        border-color: rgba(31, 27, 22, 0.18) !important;
-        box-shadow: 0 12px 26px -12px rgba(31, 27, 22, 0.12) !important;
-    }
-
-    .show-page .room-card:hover .room-main-img {
-        transform: scale(1.03) !important;
+    .show-page .room-card:hover,
+    .show-page .review-card:hover {
+        border-color: rgba(31, 27, 22, 0.2) !important;
+        box-shadow: none !important;
+        transform: none !important;
     }
 
     .show-page .room-thumb-img:hover {
@@ -1834,48 +1996,13 @@ a.admin-kpi-card:hover,
 
     .show-page .amenity-item:hover {
         border-color: rgba(31, 27, 22, 0.16) !important;
-        background-color: #f5f0e7 !important;
+        background-color: #f7f6f4 !important;
     }
-
-    .show-page .review-card:hover {
-        border-color: rgba(31, 27, 22, 0.16) !important;
-        box-shadow: 0 8px 20px -12px rgba(31, 27, 22, 0.09) !important;
-    }
-
-    .show-page .similar-stay-card:hover {
-        transform: translate3d(0, -3px, 0) !important;
-        border-color: rgba(31, 27, 22, 0.18) !important;
-        box-shadow: 0 12px 28px -12px rgba(31, 27, 22, 0.13) !important;
-    }
-
-    .show-page .similar-stay-card:hover .similar-stay-img {
-        transform: scale(1.03) !important;
-    }
-
-    .show-page .similar-stay-card:hover .similar-stay-title {
-        color: var(--us-accent) !important;
-    }
-
-    .show-page .show-primary-btn:hover,
-    .show-page .room-book-btn:not(.room-book-disabled):hover {
-        transform: translate3d(0, -1px, 0) !important;
-        box-shadow: 0 6px 16px -8px rgba(27, 77, 126, 0.4) !important;
-    }
-
-    .show-page .show-save-pill:hover {
-        transform: translate3d(0, -1px, 0) !important;
-    }
-}
-
-.listings-section .filter-group .stayora-select-trigger {
-    transition: background-color 180ms var(--us-ease) !important;
 }
 
 .listings-section .filter-btn:active,
 .listings-section .filter-reset:active,
 .listings-section .listings-view-btn:active,
-.listings-section .listing-explore-pill:active,
-.listings-section .wishlist-card-btn:active,
 .listings-section .view-more-btn:active,
 .listings-section .recent-stays-clear:active,
 .listings-section .listings-map-back-btn:active,
@@ -1890,88 +2017,76 @@ a.admin-kpi-card:hover,
     transition-duration: 100ms !important;
 }
 
-/* Hotel / Stay Listing Card Base & Containment on /listings */
-.listings-section .listing-card,
 .guest-booking-card,
 .host-card,
-.admin-card {
-    contain: layout style;
-}
-
-.listings-section .listing-card {
-    position: relative;
-    overflow: hidden;
-    transition:
-        transform 280ms var(--us-ease),
-        border-color 200ms var(--us-ease),
-        box-shadow 280ms var(--us-ease) !important;
-}
-
-.listings-section .listing-card:active {
-    transform: translate3d(0, -1px, 0) scale(0.994) !important;
-    transition-duration: 110ms !important;
-}
-
-.listings-section .listing-card .listing-img-box {
-    overflow: hidden;
-}
-
-.listings-section .listing-card .listing-img {
-    transition: transform 420ms var(--us-ease) !important;
-}
-
-/* Particular Stay View (/listings/:id) Smooth Base Transitions & Editorial Surfaces */
-.show-page .gallery-view-all-btn {
-    background: rgba(23, 21, 18, 0.9) !important;
-    border: 1px solid rgba(253, 251, 247, 0.22) !important;
-    color: #ffffff !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    transition:
-        background-color 180ms var(--us-ease),
-        border-color 180ms var(--us-ease),
-        transform 200ms var(--us-ease),
-        box-shadow 200ms var(--us-ease) !important;
-}
-
-.show-page .host-avatar-fallback {
-    background: linear-gradient(145deg, #2b2926 0%, #171512 100%) !important;
-    color: #ffffff !important;
-    border: 2px solid #ffffff !important;
-    border-radius: 9999px !important;
-    box-shadow:
-        0 0 0 1px rgba(0, 0, 0, 0.08),
-        0 8px 20px -4px rgba(15, 23, 42, 0.16) !important;
-    font-family: var(--us-font-ui) !important;
-    font-weight: 600 !important;
-}
-
-.show-page .gallery-img,
-.show-page .room-main-img,
-.show-page .similar-stay-img {
-    transition: transform 420ms var(--us-ease) !important;
-}
-
+.admin-card,
 .show-page .room-card,
-.show-page .similar-stay-card,
 .show-page .review-card {
     contain: layout style;
-    transition:
-        transform 260ms var(--us-ease),
-        border-color 200ms var(--us-ease),
-        box-shadow 260ms var(--us-ease) !important;
+    transition: border-color 150ms var(--us-ease) !important;
 }
 
 .show-page .room-thumb-img,
 .show-page .amenity-item {
     transition:
-        border-color 180ms var(--us-ease),
-        background-color 180ms var(--us-ease) !important;
+        border-color 150ms var(--us-ease),
+        background-color 150ms var(--us-ease) !important;
 }
 
-.show-page .similar-stay-card:active {
-    transform: translate3d(0, -1px, 0) scale(0.994) !important;
-    transition-duration: 110ms !important;
+.mobile-sticky-book-bar {
+    padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+}
+
+/* Mobile-First Ergonomics across Listings, Show, Categories, Destinations, & Dashboards */
+@media (max-width: 599px) {
+    .listings-section,
+    .show-page,
+    .categories-showcase,
+    .destinations-page {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .listings-section {
+        margin-top: 20px !important;
+    }
+
+    .listings-hero-head {
+        margin-bottom: 18px !important;
+    }
+
+    .listings-filters {
+        margin-bottom: 24px !important;
+    }
+
+    .filter-form {
+        padding: 10px !important;
+        gap: 6px !important;
+    }
+
+    .filter-actions {
+        width: 100%;
+        display: grid !important;
+        grid-template-columns: 1fr auto;
+        gap: 8px !important;
+    }
+
+    .filter-btn,
+    .filter-reset {
+        min-height: 44px !important;
+    }
+
+    .listings-grid,
+    .cat-cards-grid,
+    .destinations-grid {
+        gap: 24px !important;
+    }
+
+    .listings-section .listing-img-box,
+    .cat-cards-grid .listing-img-box,
+    .wishlist-page .listing-img-box {
+        aspect-ratio: 4 / 3 !important;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

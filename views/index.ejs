@@ -1,95 +1,338 @@
-<main class="us-home" id="usHome">
+<%
+    const _home = (typeof homeData !== "undefined" && homeData) ? homeData : {};
+    const _allStays = Array.isArray(_home.allProperties) ? _home.allProperties : [];
+    const _featuredStays = Array.isArray(_home.featuredStays) ? _home.featuredStays : [];
+    const _villaStays = Array.isArray(_home.villaAndResortStays) ? _home.villaAndResortStays : [];
+    const _boutiqueStays = Array.isArray(_home.boutiqueAndUrbanStays) ? _home.boutiqueAndUrbanStays : [];
+    const _topDestinations = Array.isArray(_home.topDestinations) ? _home.topDestinations : [];
+    const _stats = _home.stats || { totalStays: 0, totalCities: 0 };
+    const _savedIds = (typeof savedPropertyIds !== "undefined" && savedPropertyIds) ? savedPropertyIds : new Set();
 
-    <!-- 0. AIRBNB-STYLE QUICK CATEGORY ICON RAIL -->
-    <nav class="us-cat-rail" aria-label="Quick stay categories">
-        <div class="us-container">
-            <div class="us-cat-track">
-                <a href="/" class="us-cat-item is-featured" aria-current="page">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M3 10.5L12 3l9 7.5"></path>
-                        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
-                        <path d="M9.5 21v-6.5h5V21"></path>
+    const typeLabelMap = {
+        villa: "Villa",
+        resort: "Resort",
+        hotel: "Boutique hotel",
+        apartment: "City loft",
+        guesthouse: "Guesthouse",
+        hostel: "Hostel",
+    };
+
+    const formatType = (raw) => typeLabelMap[String(raw || "").toLowerCase()] || "Stay";
+    const formatPrice = (val) => Number(val || 0).toLocaleString("en-IN");
+
+    const coastalCities = new Set(["goa", "alibaug", "kochi", "pondicherry", "mumbai"]);
+    const heritageCities = new Set(["udaipur", "jaipur", "agra", "varanasi", "hyderabad"]);
+    const mountainCities = new Set(["manali", "shimla", "mussoorie", "leh", "srinagar", "darjeeling", "gangtok", "ooty", "rishikesh"]);
+    const estateCities = new Set(["coorg", "munnar", "lonavala"]);
+
+    const getSettingTags = (item) => {
+        const cityKey = String(item.city || "").trim().toLowerCase();
+        const typeKey = String(item.PROPERTY_TYPE || "").trim().toLowerCase();
+        const tags = ["all", typeKey];
+        if (coastalCities.has(cityKey)) tags.push("beachfront");
+        if (heritageCities.has(cityKey)) tags.push("heritage");
+        if (mountainCities.has(cityKey)) tags.push("mountains");
+        if (estateCities.has(cityKey)) tags.push("estates");
+        return tags.join(" ");
+    };
+
+    const quickCities = [
+        { city: "Goa", region: "Beaches & private villas" },
+        { city: "Udaipur", region: "Lakefront heritage" },
+        { city: "Jaipur", region: "Sandstone havelis" },
+        { city: "Manali", region: "Himalayan chalets" },
+        { city: "Coorg", region: "Misty coffee estates" },
+        { city: "Alibaug", region: "Coastal pool homes" },
+        { city: "Mumbai", region: "Designer city lofts" },
+        { city: "Kochi", region: "Backwater resorts" },
+        { city: "Munnar", region: "Tea plantation hills" },
+        { city: "Bengaluru", region: "Boutique city stays" },
+        { city: "Rishikesh", region: "Riverside retreats" },
+        { city: "Leh", region: "High altitude stays" },
+    ];
+
+    const fallbackDestinations = [
+        { city: "Goa", state: "Goa", tag: "Coastal villas", image: "/images/india/goa-villa-pool.jpg", stayCount: 0, minPrice: 0 },
+        { city: "Udaipur", state: "Rajasthan", tag: "Heritage lake suites", image: "/images/india/udaipur-lake-haveli.jpg", stayCount: 0, minPrice: 0 },
+        { city: "Coorg", state: "Karnataka", tag: "Coffee estate cabins", image: "/images/india/coorg-coffee-estate.jpg", stayCount: 0, minPrice: 0 },
+        { city: "Manali", state: "Himachal Pradesh", tag: "Alpine chalets", image: "/images/india/manali-himachal-chalet.jpg", stayCount: 0, minPrice: 0 },
+        { city: "Kochi", state: "Kerala", tag: "Lagoon resorts", image: "/images/india/kerala-backwater-resort.jpg", stayCount: 0, minPrice: 0 },
+        { city: "Mumbai", state: "Maharashtra", tag: "City residences", image: "/images/india/mumbai-indian-loft.jpg", stayCount: 0, minPrice: 0 },
+    ];
+
+    const curatedCollections = [
+        {
+            eyebrow: "Goa · Alibaug",
+            title: "Poolside villas",
+            copy: "Private horizon pools and direct host contact",
+            href: "/listings?type=villa",
+            image: "/images/india/goa-villa-pool.jpg",
+            alt: "Sunlit Goan Portuguese laterite and white lime plaster luxury villa with coconut palms and turquoise plunge pool",
+        },
+        {
+            eyebrow: "Jaipur · Udaipur · Mumbai",
+            title: "Heritage and boutique stays",
+            copy: "Design led sandstone havelis and city suites reviewed before publishing",
+            href: "/listings?type=hotel",
+            image: "/images/india/jaipur-sandstone-hotel.jpg",
+            alt: "Restored Jaipur sandstone heritage boutique hotel courtyard with carved arches and morning sunlight",
+        },
+        {
+            eyebrow: "Kochi · Coorg · Munnar",
+            title: "Quiet nature retreats",
+            copy: "Backwater resorts and misty hill estates across India",
+            href: "/listings?type=resort",
+            image: "/images/india/kerala-backwater-resort.jpg",
+            alt: "Serene Kerala backwater luxury resort pavilion with sloping terracotta roof and emerald lagoon reflection",
+        },
+    ];
+
+    const destinationCards = _topDestinations.length >= 4 ? _topDestinations : fallbackDestinations;
+%>
+
+<main class="ab-home" id="abHome">
+
+    <!-- 1. AIRBNB STYLE SEARCH DOCK -->
+    <section class="ab-search-dock" aria-label="Search verified stays across India">
+        <div class="ab-container ab-search-dock-inner">
+            <h1 class="ab-sr-only">Stayora verified villas and boutique hotels across India</h1>
+
+            <form class="ab-search-bar" id="abHeroSearch" action="/listings" method="GET" role="search" aria-label="Find a verified stay">
+                <input type="hidden" name="type" id="abSearchTypeInput" value="All Types">
+                <input type="hidden" name="price" id="abSearchPriceInput" value="Any Price">
+
+                <!-- Segment 1: Where -->
+                <div class="ab-search-seg ab-search-seg-where" data-seg="where">
+                    <label for="abSearchCityInput" class="ab-search-label">Where</label>
+                    <input
+                        type="text"
+                        name="city"
+                        id="abSearchCityInput"
+                        class="ab-search-input"
+                        placeholder="Search Indian destinations"
+                        autocomplete="off"
+                        aria-autocomplete="list"
+                        aria-expanded="false"
+                        aria-controls="abWherePopover"
+                    >
+
+                    <div class="ab-search-popover ab-popover-where" id="abWherePopover" role="listbox" aria-label="Suggested Indian cities" hidden>
+                        <div class="ab-popover-head">
+                            <span>Popular destinations</span>
+                            <span class="ab-mono">Pan India</span>
+                        </div>
+                        <div class="ab-popover-grid">
+                            <% for (const item of quickCities) { %>
+                                <button
+                                    type="button"
+                                    class="ab-city-opt"
+                                    role="option"
+                                    data-city-opt="<%= item.city %>"
+                                    data-search="<%= (item.city + ' ' + item.region).toLowerCase() %>"
+                                >
+                                    <span class="ab-city-pin" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                            <circle cx="12" cy="10" r="3"></circle>
+                                        </svg>
+                                    </span>
+                                    <span class="ab-city-copy">
+                                        <strong><%= item.city %></strong>
+                                        <span><%= item.region %></span>
+                                    </span>
+                                </button>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+
+                <span class="ab-search-sep" aria-hidden="true"></span>
+
+                <!-- Segment 2: Stay type -->
+                <div class="ab-search-seg ab-search-seg-select" data-seg="type">
+                    <button type="button" class="ab-search-trigger" id="abTypeTrigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="abTypePopover">
+                        <span class="ab-search-label">Stay type</span>
+                        <span class="ab-search-val is-placeholder" id="abTypeDisplay">Any stay</span>
+                    </button>
+
+                    <div class="ab-search-popover ab-popover-list" id="abTypePopover" role="listbox" aria-label="Select stay type" hidden>
+                        <button type="button" class="ab-list-opt is-selected" role="option" aria-selected="true" data-type-val="All Types" data-label="Any stay">
+                            <strong>Any stay</strong>
+                            <span>All verified property types</span>
+                        </button>
+                        <button type="button" class="ab-list-opt" role="option" aria-selected="false" data-type-val="villa" data-label="Villas">
+                            <strong>Villas</strong>
+                            <span>Private homes and pool estates</span>
+                        </button>
+                        <button type="button" class="ab-list-opt" role="option" aria-selected="false" data-type-val="resort" data-label="Resorts">
+                            <strong>Resorts</strong>
+                            <span>Full service coastal and hill retreats</span>
+                        </button>
+                        <button type="button" class="ab-list-opt" role="option" aria-selected="false" data-type-val="hotel" data-label="Boutique hotels">
+                            <strong>Boutique hotels</strong>
+                            <span>Design led city and heritage rooms</span>
+                        </button>
+                        <button type="button" class="ab-list-opt" role="option" aria-selected="false" data-type-val="apartment" data-label="City lofts">
+                            <strong>City lofts</strong>
+                            <span>Sunlit residences in metro neighborhoods</span>
+                        </button>
+                        <button type="button" class="ab-list-opt" role="option" aria-selected="false" data-type-val="guesthouse" data-label="Guesthouses">
+                            <strong>Guesthouses</strong>
+                            <span>Warm hosted homestays</span>
+                        </button>
+                    </div>
+                </div>
+
+                <span class="ab-search-sep" aria-hidden="true"></span>
+
+                <!-- Segment 3: Nightly budget -->
+                <div class="ab-search-seg ab-search-seg-select" data-seg="price">
+                    <button type="button" class="ab-search-trigger" id="abPriceTrigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="abPricePopover">
+                        <span class="ab-search-label">Nightly budget</span>
+                        <span class="ab-search-val is-placeholder" id="abPriceDisplay">Any budget</span>
+                    </button>
+
+                    <div class="ab-search-popover ab-popover-list ab-popover-right" id="abPricePopover" role="listbox" aria-label="Select nightly budget" hidden>
+                        <button type="button" class="ab-list-opt is-selected" role="option" aria-selected="true" data-price-val="Any Price" data-label="Any budget">
+                            <strong>Any budget</strong>
+                            <span>Show every verified nightly rate</span>
+                        </button>
+                        <button type="button" class="ab-list-opt" role="option" aria-selected="false" data-price-val="under_3000" data-label="Under ₹3,000">
+                            <strong>Under ₹3,000</strong>
+                            <span>Smart value stays per night</span>
+                        </button>
+                        <button type="button" class="ab-list-opt" role="option" aria-selected="false" data-price-val="3000_5000" data-label="₹3,000 to ₹5,000">
+                            <strong>₹3,000 to ₹5,000</strong>
+                            <span>Comfort boutique tier</span>
+                        </button>
+                        <button type="button" class="ab-list-opt" role="option" aria-selected="false" data-price-val="5000_10000" data-label="₹5,000 to ₹10,000">
+                            <strong>₹5,000 to ₹10,000</strong>
+                            <span>Curated hotels and pool villas</span>
+                        </button>
+                        <button type="button" class="ab-list-opt" role="option" aria-selected="false" data-price-val="10000_20000" data-label="₹10,000 to ₹20,000">
+                            <strong>₹10,000 to ₹20,000</strong>
+                            <span>Signature retreats</span>
+                        </button>
+                        <button type="button" class="ab-list-opt" role="option" aria-selected="false" data-price-val="above_20000" data-label="₹20,000+">
+                            <strong>₹20,000+</strong>
+                            <span>Private estates and flagship suites</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="ab-search-submit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
-                    <span>Home</span>
-                </a>
-                <a href="/listings" class="us-cat-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <span>Search</span>
+                </button>
+            </form>
+
+            <p class="ab-dock-sub">
+                <span>100% admin verified stays</span>
+                <span class="ab-dot" aria-hidden="true">&middot;</span>
+                <span>₹0 checkout platform fee</span>
+                <span class="ab-dot" aria-hidden="true">&middot;</span>
+                <span>Real time room lock across India</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- 2. STICKY AIRBNB-STYLE CATEGORY RAIL -->
+    <nav class="ab-cat-rail" id="abCatRail" aria-label="Filter stays by category">
+        <div class="ab-container ab-cat-inner">
+            <div class="ab-cat-track" id="abCatTrack" role="tablist" aria-label="Stay categories">
+                <button type="button" class="ab-cat-item is-active" role="tab" aria-selected="true" data-cat="all" data-href="/listings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
                         <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
                         <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
                         <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
                     </svg>
                     <span>All stays</span>
-                </a>
-                <a href="/listings?type=villa" class="us-cat-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                </button>
+                <button type="button" class="ab-cat-item" role="tab" aria-selected="false" data-cat="villa" data-href="/listings?type=villa">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M2 20h20"></path>
                         <path d="M4 20V11l6-5 6 5v9"></path>
                         <path d="M16 14h4v6"></path>
                         <path d="M8.5 20v-4.5h3V20"></path>
                     </svg>
                     <span>Villas</span>
-                </a>
-                <a href="/listings?type=resort" class="us-cat-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M2 18c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0 2 1.5 2 1.5"></path>
+                </button>
+                <button type="button" class="ab-cat-item" role="tab" aria-selected="false" data-cat="resort" data-href="/listings?type=resort">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 18c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"></path>
                         <path d="M12 14V5"></path>
                         <path d="M12 5c-2.5-1.5-5.5-.5-7 1.5"></path>
                         <path d="M12 5c2.5-1.5 5.5-.5 7 1.5"></path>
                         <circle cx="17.5" cy="11" r="2"></circle>
                     </svg>
                     <span>Resorts</span>
-                </a>
-                <a href="/listings?type=hotel" class="us-cat-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                </button>
+                <button type="button" class="ab-cat-item" role="tab" aria-selected="false" data-cat="hotel" data-href="/listings?type=hotel">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16"></path>
                         <path d="M2 21h20"></path>
                         <path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h6v6H9z"></path>
                     </svg>
                     <span>Boutique hotels</span>
-                </a>
-                <a href="/listings?city=Goa" class="us-cat-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                </button>
+                <button type="button" class="ab-cat-item" role="tab" aria-selected="false" data-cat="beachfront" data-href="/listings?city=Goa">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M2 16c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0"></path>
                         <path d="M2 20c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0"></path>
                         <circle cx="12" cy="8" r="3.5"></circle>
                     </svg>
                     <span>Beachfront</span>
-                </a>
-                <a href="/listings?city=Udaipur" class="us-cat-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                </button>
+                <button type="button" class="ab-cat-item" role="tab" aria-selected="false" data-cat="heritage" data-href="/listings?city=Udaipur">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 21h18"></path>
                         <path d="M5 21V11l7-6 7 6v10"></path>
                         <path d="M9 21v-5a3 3 0 0 1 6 0v5"></path>
                         <path d="M12 5V2"></path>
                     </svg>
                     <span>Heritage</span>
-                </a>
-                <a href="/listings?city=Manali" class="us-cat-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                </button>
+                <button type="button" class="ab-cat-item" role="tab" aria-selected="false" data-cat="mountains" data-href="/listings?city=Manali">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 20l6.5-12 4.5 7 3-4.5L21 20H3z"></path>
                     </svg>
                     <span>Mountains</span>
-                </a>
-                <a href="/listings?city=Coorg" class="us-cat-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                </button>
+                <button type="button" class="ab-cat-item" role="tab" aria-selected="false" data-cat="estates" data-href="/listings?city=Coorg">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 22V12"></path>
                         <path d="M12 12C12 7.5 8 4 3 4c0 5 3.5 8 9 8z"></path>
                         <path d="M12 15c0-4 3.5-7 9-7 0 4.5-3.5 7-9 7z"></path>
                     </svg>
                     <span>Coffee estates</span>
-                </a>
-                <a href="/listings?type=apartment" class="us-cat-item">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                </button>
+                <button type="button" class="ab-cat-item" role="tab" aria-selected="false" data-cat="apartment" data-href="/listings?type=apartment">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="4" y="4" width="16" height="17" rx="2"></rect>
                         <path d="M9 9h2m2 0h2M9 13h2m2 0h2M9 17h6"></path>
                     </svg>
                     <span>City lofts</span>
-                </a>
-                <a href="/destinations" class="us-cat-item">
+                </button>
+                <button type="button" class="ab-cat-item" role="tab" aria-selected="false" data-cat="guesthouse" data-href="/listings?type=guesthouse">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 10.5L12 3l9 7.5"></path>
+                        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                        <path d="M9.5 21v-6.5h5V21"></path>
+                    </svg>
+                    <span>Guesthouses</span>
+                </button>
+            </div>
+
+            <div class="ab-cat-actions">
+                <a href="/destinations" class="ab-rail-btn">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9"></circle>
-                        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                        <line x1="8" y1="2" x2="8" y2="18"></line>
+                        <line x1="16" y1="6" x2="16" y2="22"></line>
                     </svg>
                     <span>Pan India</span>
                 </a>
@@ -97,517 +340,371 @@
         </div>
     </nav>
 
-    <!-- 1. FRAMED AIRBNB-LUXE SCENE HERO -->
-    <div class="us-hero-shell">
-        <section class="hero us-hero" id="homeHero" aria-label="Stayora introduction">
-            <img
-                src="/images/signature-retreat.jpg"
-                alt="Oceanfront cliffside glass pavilion glowing warmly over a dark stone infinity pool at dusk"
-                class="us-media-cover us-hero-photo"
-                fetchpriority="high"
-                decoding="async"
-            >
-            <div class="us-hero-scrim" aria-hidden="true"></div>
-
-            <div class="us-container us-hero-grid">
-                <div class="us-hero-copy">
-                    <p class="us-mono-meta us-hero-kicker">
-                        <span class="us-status-dot" aria-hidden="true"></span>
-                        <span>Pan India &middot; ₹0 platform fee &middot; Admin verified</span>
-                    </p>
-
-                    <h1 class="us-hero-title">Verified villas and boutique hotels across India</h1>
-
-                    <p class="us-hero-sub">
-                        Hand-checked before listing, priced upfront with no checkout fees, and confirmed in real time.
-                    </p>
-
-                    <div class="us-actions">
-                        <a href="/listings" class="us-btn us-btn-light">Explore stays</a>
-                        <a href="/destinations" class="us-btn us-btn-ghost-dark">Browse Pan India</a>
+    <!-- 3. INSTANT ABOVE-THE-FOLD AIRBNB STAY GRID (Live Bookable Stays Immediately on Load) -->
+    <% if (_allStays.length > 0) { %>
+        <section class="ab-section ab-section-first" id="featuredStaysSection" aria-label="Verified stays across India">
+            <div class="ab-container">
+                <header class="ab-shelf-head">
+                    <div class="ab-shelf-title-group">
+                        <h2 class="ab-shelf-title" id="abLiveShelfTitle">Guest favourite stays across India</h2>
+                        <span class="ab-mono ab-shelf-count" id="abLiveShelfCount"><%= Math.min(8, _featuredStays.length) %> curated</span>
                     </div>
+                    <a href="/listings" class="ab-text-link" id="abLiveShelfLink">
+                        <span>Show all stays</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </a>
+                </header>
+
+                <div class="ab-stay-grid" id="abLiveStayGrid">
+                    <% _allStays.forEach((item, idx) => { %>
+                        <%
+                            const isSaved = _savedIds.has(item.ID);
+                            const hasRating = item.review_count > 0 && item.avg_rating > 0;
+                            const isGuestFav = hasRating && item.avg_rating >= 4.5;
+                            const hiddenInitially = idx >= 8;
+                            const isAboveFold = idx < 8;
+                        %>
+                        <article
+                            class="ab-stay-card"
+                            data-tags="<%= getSettingTags(item) %>"
+                            data-initial="<%= idx < 8 ? '1' : '0' %>"
+                            <%= hiddenInitially ? 'hidden' : '' %>
+                        >
+                            <div class="ab-card-media">
+                                <a href="/listings/<%= item.ID %>" class="ab-card-img-link" aria-label="View <%= item.title %>">
+                                    <img
+                                        src="<%= optImg(item.image, 640) %>"
+                                        alt="<%= item.title %> in <%= item.city %>"
+                                        class="ab-card-img"
+                                        loading="<%= isAboveFold ? 'eager' : 'lazy' %>"
+                                        <%= idx < 4 ? 'fetchpriority="high"' : '' %>
+                                        decoding="async"
+                                    >
+                                </a>
+                                <span class="ab-card-tag"><%= isGuestFav ? 'Guest favourite' : 'Verified' %></span>
+                                <% if (!currentUser || currentUser.ROLE !== 'admin') { %>
+                                    <button
+                                        type="button"
+                                        class="ab-heart-btn <%= isSaved ? 'is-saved' : '' %>"
+                                        data-wishlist-btn
+                                        data-property-id="<%= item.ID %>"
+                                        data-property-title="<%= item.title %>"
+                                        aria-pressed="<%= isSaved ? 'true' : 'false' %>"
+                                        aria-label="<%= isSaved ? 'Remove ' + item.title + ' from saved stays' : 'Save ' + item.title + ' to wishlist' %>"
+                                    >
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                        </svg>
+                                    </button>
+                                <% } %>
+                            </div>
+
+                            <a href="/listings/<%= item.ID %>" class="ab-card-body">
+                                <div class="ab-card-row">
+                                    <h3 class="ab-card-title"><%= item.title %></h3>
+                                    <span class="ab-card-rating ab-tabular">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                        </svg>
+                                        <span><%= hasRating ? item.avg_rating.toFixed(2) : 'New' %></span>
+                                    </span>
+                                </div>
+                                <p class="ab-card-sub"><%= item.city %>, <%= item.state %> &middot; <%= formatType(item.PROPERTY_TYPE) %></p>
+                                <p class="ab-card-price ab-tabular">
+                                    <strong>₹<%= formatPrice(item.price_per_night) %></strong>
+                                    <span>night &middot; ₹0 fee</span>
+                                </p>
+                            </a>
+                        </article>
+                    <% }); %>
+                </div>
+
+                <div class="ab-cat-empty" id="abLiveEmpty" hidden>
+                    <p>No stays in this category on the featured shelf yet.</p>
+                    <a href="/listings" class="ab-btn ab-btn-outline" id="abLiveEmptyLink">Browse full catalogue</a>
                 </div>
             </div>
         </section>
-    </div>
 
-    <!-- 2. THE STAYORA STANDARD: UNOBSTRUCTED 10-PHOTO ARCHITECTURAL SHOWCASE -->
-    <section class="us-section us-surface-light" id="standard" aria-label="The Stayora standard">
-        <div class="us-container">
-            <header class="us-split-head">
-                <div class="us-head-left">
-                    <span class="us-mono-meta us-muted">The Stayora standard</span>
-                    <h2 class="us-section-title">Spaces chosen for light, material, and quiet</h2>
-                </div>
-                <div class="us-head-right">
-                    <p class="us-body us-secondary">
-                        Every stay is reviewed for photo accuracy, honest room specs, and calm hospitality before a guest checks in.
-                    </p>
-                    <div class="us-actions">
-                        <a href="/categories" class="us-btn us-btn-primary">Browse categories</a>
-                        <a href="/about" class="us-btn us-btn-secondary">How we vet stays</a>
-                    </div>
-                </div>
-            </header>
-
-            <div
-                class="us-showcase-card"
-                id="standardShowcase"
-                role="region"
-                aria-roledescription="carousel"
-                aria-label="Featured architectural showcase"
-                tabindex="0"
-            >
-                <div class="us-showcase-frame">
-                    <div class="us-slider-track" id="standardShowcaseTrack">
-                        <div
-                            class="us-slide-item"
-                            data-eyebrow="Lake Brienz · Switzerland"
-                            data-headline="Timber and glass chalets above turquoise alpine waters"
-                            data-href="/listings?type=villa"
-                        >
-                            <img src="/images/showcase-swiss-lake-4k.jpg" alt="Modern luxury timber and glass chalet perched above turquoise Lake Brienz and snow-dusted Swiss Alps" class="us-media-cover" decoding="async">
+        <!-- 4. HORIZONTAL AIRBNB CAROUSEL: PRIVATE VILLAS & COASTAL RESORTS -->
+        <% if (_villaStays.length >= 2) { %>
+            <section class="ab-section ab-section-compact" aria-label="Private villas and resorts">
+                <div class="ab-container">
+                    <header class="ab-shelf-head">
+                        <div class="ab-shelf-title-group">
+                            <h2 class="ab-shelf-title">Private villas and coastal resorts</h2>
+                            <a href="/listings?type=villa" class="ab-text-link ab-text-link-inline">
+                                <span>Explore all</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </a>
                         </div>
-
-                        <div
-                            class="us-slide-item"
-                            data-eyebrow="Kauai · Hawaii"
-                            data-headline="Teak beachfront villas facing the emerald Na Pali coast"
-                            data-href="/listings?type=villa"
-                        >
-                            <img src="/images/showcase-hawaii-kauai-4k.jpg" alt="Modern luxury teak and glass beachfront villa in Kauai overlooking emerald Na Pali cliffs and turquoise Pacific waves" class="us-media-cover" loading="lazy" decoding="async">
-                        </div>
-
-                        <div
-                            class="us-slide-item"
-                            data-eyebrow="Zermatt · Switzerland"
-                            data-headline="Heated stone infinity pools beneath alpine twilight peaks"
-                            data-href="/listings?type=resort"
-                        >
-                            <img src="/images/showcase-swiss-zermatt-4k.jpg" alt="Minimalist alpine-stone and glass luxury villa in Zermatt with steaming infinity pool and Matterhorn twilight glow" class="us-media-cover" loading="lazy" decoding="async">
-                        </div>
-
-                        <div
-                            class="us-slide-item"
-                            data-eyebrow="Maui · Hawaii"
-                            data-headline="Lava-stone pools stepping directly onto white Pacific sands"
-                            data-href="/listings?type=resort"
-                        >
-                            <img src="/images/showcase-hawaii-maui-4k.jpg" alt="Ultra-luxury minimalist Maui beachfront resort pavilion with lava-stone infinity pool, palms, and white sand" class="us-media-cover" loading="lazy" decoding="async">
-                        </div>
-
-                        <div
-                            class="us-slide-item"
-                            data-eyebrow="Lauterbrunnen · Switzerland"
-                            data-headline="Cantilevered mountain glass above misty alpine waterfalls"
-                            data-href="/listings?type=villa"
-                        >
-                            <img src="/images/showcase-swiss-valley-4k.jpg" alt="Luxury cedar and glass mountain sanctuary cantilevered over the emerald cliffs and waterfalls of Lauterbrunnen Valley" class="us-media-cover" loading="lazy" decoding="async">
-                        </div>
-
-                        <div
-                            class="us-slide-item"
-                            data-eyebrow="Oahu · Hawaii"
-                            data-headline="Sunset limestone sanctuaries along tranquil ocean surf"
-                            data-href="/listings?type=villa"
-                        >
-                            <img src="/images/showcase-hawaii-oahu-4k.jpg" alt="Luxury modern glass and limestone coastal house on Oahu North Shore with mirror infinity pool at golden-blue sunset" class="us-media-cover" loading="lazy" decoding="async">
-                        </div>
-
-                        <div
-                            class="us-slide-item"
-                            data-eyebrow="Lake Lucerne · Switzerland"
-                            data-headline="Minimalist lakeside glass reflecting snow-capped peaks"
-                            data-href="/listings?type=hotel"
-                        >
-                            <img src="/images/showcase-swiss-lucerne-4k.jpg" alt="Minimalist concrete and glass lakeside pavilion on Lake Lucerne reflecting snow-capped Swiss Alps at blue hour" class="us-media-cover" loading="lazy" decoding="async">
-                        </div>
-
-                        <div
-                            class="us-slide-item"
-                            data-eyebrow="Big Island · Hawaii"
-                            data-headline="Dark volcanic coves and warm teak horizon villas"
-                            data-href="/listings?type=villa"
-                        >
-                            <img src="/images/showcase-hawaii-bigisland-4k.jpg" alt="Modern dark lava-stone and warm teak beachfront villa on the Big Island of Hawaii overlooking a turquoise Pacific cove" class="us-media-cover" loading="lazy" decoding="async">
-                        </div>
-
-                        <div
-                            class="us-slide-item"
-                            data-eyebrow="Stormy Sea Cliffs · Oceanfront"
-                            data-headline="Cantilevered concrete above dark coastal swells"
-                            data-href="/listings?type=villa"
-                        >
-                            <img src="/images/showcase-dark-rainsea-4k.jpg" alt="Dark matte-black concrete and glass oceanfront villa perched above stormy rainy sea cliffs at twilight" class="us-media-cover" loading="lazy" decoding="async">
-                        </div>
-
-                        <div
-                            class="us-slide-item"
-                            data-eyebrow="Glass Pavilions · Rainy Evening"
-                            data-headline="Black steel and warm light after the rain"
-                            data-href="/listings?type=villa"
-                        >
-                            <img src="/images/showcase-dark-pavilion-4k.jpg" alt="Matte-black steel and glass architectural residence glowing warmly at twilight after rain" class="us-media-cover" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Quiet Metadata & Controls Rail Below Photo (Zero Blurred Bar Covering the Image) -->
-                <div class="us-showcase-bar">
-                    <div class="us-showcase-meta" id="standardShowcaseCaption">
-                        <span class="us-mono-meta us-muted" id="standardShowcaseEyebrow">Lake Brienz · Switzerland</span>
-                        <h3 class="us-showcase-headline" id="standardShowcaseHeadline">Timber and glass chalets above turquoise alpine waters</h3>
-                    </div>
-
-                    <div class="us-showcase-controls">
-                        <div class="us-slide-ticks" id="standardShowcaseDots" role="tablist" aria-label="Select featured photo">
-                            <% for (let i = 0; i < 10; i++) { %>
-                                <button
-                                    type="button"
-                                    class="us-slide-tick <%= i === 0 ? 'is-active' : '' %>"
-                                    data-slide="<%= i %>"
-                                    aria-label="Photo <%= i + 1 %> of 10"
-                                    aria-selected="<%= i === 0 ? 'true' : 'false' %>"
-                                ></button>
-                            <% } %>
-                        </div>
-
-                        <span class="us-mono-meta us-muted us-tabular" id="standardShowcaseCounter" aria-live="polite">01 / 10</span>
-
-                        <div class="us-nav-pair">
-                            <button type="button" class="us-icon-btn" id="standardShowcasePrev" aria-label="Previous photo">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <div class="ab-carousel-nav" data-carousel-controls="villaCarousel">
+                            <button type="button" class="ab-circle-btn" data-dir="prev" aria-label="Scroll villas left" disabled>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="15 18 9 12 15 6"></polyline>
                                 </svg>
                             </button>
-                            <button type="button" class="us-icon-btn" id="standardShowcaseNext" aria-label="Next photo">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <button type="button" class="ab-circle-btn" data-dir="next" aria-label="Scroll villas right">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="9 18 15 12 9 6"></polyline>
                                 </svg>
                             </button>
                         </div>
+                    </header>
 
-                        <a href="/listings?type=villa" class="us-inline-link" id="standardShowcaseLink">Explore stays</a>
+                    <div class="ab-carousel-track" id="villaCarousel" tabindex="0" aria-label="Private villas and resorts list">
+                        <% for (const item of _villaStays) { %>
+                            <%
+                                const isSaved = _savedIds.has(item.ID);
+                                const hasRating = item.review_count > 0 && item.avg_rating > 0;
+                            %>
+                            <article class="ab-stay-card ab-carousel-card">
+                                <div class="ab-card-media">
+                                    <a href="/listings/<%= item.ID %>" class="ab-card-img-link" aria-label="View <%= item.title %>">
+                                        <img src="<%= optImg(item.image, 640) %>" alt="<%= item.title %> in <%= item.city %>" class="ab-card-img" loading="lazy" decoding="async">
+                                    </a>
+                                    <span class="ab-card-tag"><%= formatType(item.PROPERTY_TYPE) %></span>
+                                    <% if (!currentUser || currentUser.ROLE !== 'admin') { %>
+                                        <button
+                                            type="button"
+                                            class="ab-heart-btn <%= isSaved ? 'is-saved' : '' %>"
+                                            data-wishlist-btn
+                                            data-property-id="<%= item.ID %>"
+                                            data-property-title="<%= item.title %>"
+                                            aria-pressed="<%= isSaved ? 'true' : 'false' %>"
+                                            aria-label="<%= isSaved ? 'Remove ' + item.title + ' from saved stays' : 'Save ' + item.title + ' to wishlist' %>"
+                                        >
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                            </svg>
+                                        </button>
+                                    <% } %>
+                                </div>
+                                <a href="/listings/<%= item.ID %>" class="ab-card-body">
+                                    <div class="ab-card-row">
+                                        <h3 class="ab-card-title"><%= item.title %></h3>
+                                        <span class="ab-card-rating ab-tabular">
+                                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                            </svg>
+                                            <span><%= hasRating ? item.avg_rating.toFixed(2) : 'New' %></span>
+                                        </span>
+                                    </div>
+                                    <p class="ab-card-sub"><%= item.city %>, <%= item.state %></p>
+                                    <p class="ab-card-price ab-tabular">
+                                        <strong>₹<%= formatPrice(item.price_per_night) %></strong>
+                                        <span>night</span>
+                                    </p>
+                                </a>
+                            </article>
+                        <% } %>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
+            </section>
+        <% } %>
 
-    <!-- 3. ASYMMETRIC DARK STONE SPOTLIGHT (Coastal Estates) -->
-    <section class="us-section us-surface-dark" aria-label="Coastal villas">
-        <div class="us-container us-spotlight-grid">
-            <div class="us-spotlight-copy">
-                <span class="us-mono-meta us-dark-muted">Goa &middot; Alibaug &middot; Kochi</span>
-                <h2 class="us-section-title us-dark-title">Coastal estates for unhurried escapes</h2>
-                <p class="us-body us-dark-secondary">
-                    Cantilevered cliffside villas and private pool homes verified directly with property owners, with transparent cancellation rules shown before you book.
-                </p>
-                <div class="us-actions">
-                    <a href="/destinations" class="us-btn us-btn-light">Explore destinations</a>
-                    <a href="/listings?type=villa" class="us-btn us-btn-ghost-dark">Browse villas</a>
-                </div>
-            </div>
+        <!-- 5. HORIZONTAL AIRBNB CAROUSEL: BOUTIQUE HOTELS & CITY RESIDENCES -->
+        <% if (_boutiqueStays.length >= 2) { %>
+            <section class="ab-section ab-section-compact" aria-label="Boutique hotels and city lofts">
+                <div class="ab-container">
+                    <header class="ab-shelf-head">
+                        <div class="ab-shelf-title-group">
+                            <h2 class="ab-shelf-title">Boutique hotels and city residences</h2>
+                            <a href="/listings?type=hotel" class="ab-text-link ab-text-link-inline">
+                                <span>Explore all</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="ab-carousel-nav" data-carousel-controls="boutiqueCarousel">
+                            <button type="button" class="ab-circle-btn" data-dir="prev" aria-label="Scroll boutique stays left" disabled>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg>
+                            </button>
+                            <button type="button" class="ab-circle-btn" data-dir="next" aria-label="Scroll boutique stays right">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </header>
 
-            <a href="/listings?type=villa" class="us-spotlight-media" aria-label="Browse coastal villas">
-                <img
-                    src="/images/hero-villa.jpg"
-                    alt="Cantilevered dark concrete and glass cliffside villa glowing warmly over a twilight ocean"
-                    class="us-media-cover"
-                    loading="lazy"
-                    decoding="async"
-                >
-            </a>
-        </div>
-    </section>
-
-    <!-- 4. PRIVATE RETREATS & CURATED INTERIORS (Matched Warm Dark Stone Cards, Asymmetric 1.2fr / 1fr Rhythm) -->
-    <section class="us-section us-surface-dark us-section-tight-top" aria-label="Featured collections">
-        <div class="us-container us-duo-asymmetric">
-            <article class="us-dark-card">
-                <div class="us-dark-card-head">
-                    <div>
-                        <span class="us-mono-meta us-dark-muted">Villas &amp; retreats</span>
-                        <h2 class="us-card-heading us-dark-title">Private Retreats</h2>
-                        <p class="us-body-sm us-dark-secondary">Quiet villas with private pools and direct host contact</p>
+                    <div class="ab-carousel-track" id="boutiqueCarousel" tabindex="0" aria-label="Boutique hotels and residences list">
+                        <% for (const item of _boutiqueStays) { %>
+                            <%
+                                const isSaved = _savedIds.has(item.ID);
+                                const hasRating = item.review_count > 0 && item.avg_rating > 0;
+                            %>
+                            <article class="ab-stay-card ab-carousel-card">
+                                <div class="ab-card-media">
+                                    <a href="/listings/<%= item.ID %>" class="ab-card-img-link" aria-label="View <%= item.title %>">
+                                        <img src="<%= optImg(item.image, 640) %>" alt="<%= item.title %> in <%= item.city %>" class="ab-card-img" loading="lazy" decoding="async">
+                                    </a>
+                                    <span class="ab-card-tag"><%= formatType(item.PROPERTY_TYPE) %></span>
+                                    <% if (!currentUser || currentUser.ROLE !== 'admin') { %>
+                                        <button
+                                            type="button"
+                                            class="ab-heart-btn <%= isSaved ? 'is-saved' : '' %>"
+                                            data-wishlist-btn
+                                            data-property-id="<%= item.ID %>"
+                                            data-property-title="<%= item.title %>"
+                                            aria-pressed="<%= isSaved ? 'true' : 'false' %>"
+                                            aria-label="<%= isSaved ? 'Remove ' + item.title + ' from saved stays' : 'Save ' + item.title + ' to wishlist' %>"
+                                        >
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                            </svg>
+                                        </button>
+                                    <% } %>
+                                </div>
+                                <a href="/listings/<%= item.ID %>" class="ab-card-body">
+                                    <div class="ab-card-row">
+                                        <h3 class="ab-card-title"><%= item.title %></h3>
+                                        <span class="ab-card-rating ab-tabular">
+                                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                            </svg>
+                                            <span><%= hasRating ? item.avg_rating.toFixed(2) : 'New' %></span>
+                                        </span>
+                                    </div>
+                                    <p class="ab-card-sub"><%= item.city %>, <%= item.state %></p>
+                                    <p class="ab-card-price ab-tabular">
+                                        <strong>₹<%= formatPrice(item.price_per_night) %></strong>
+                                        <span>night</span>
+                                    </p>
+                                </a>
+                            </article>
+                        <% } %>
                     </div>
-                    <a href="/listings?type=villa" class="us-inline-link us-link-dark">Explore villas</a>
                 </div>
-                <a href="/listings?type=villa" class="us-dark-card-media" aria-label="Explore Private Retreats">
-                    <img
-                        src="/images/private-retreats-4k.jpg"
-                        alt="Sculptural white travertine cliffside villa colonnade with mirror turquoise infinity pool"
-                        class="us-media-cover"
-                        loading="lazy"
-                        decoding="async"
-                    >
+            </section>
+        <% } %>
+    <% } %>
+
+    <!-- 6. EXPLORE INDIA BY DESTINATION -->
+    <section class="ab-section ab-section-tinted" aria-label="Popular Indian destinations">
+        <div class="ab-container">
+            <header class="ab-shelf-head ab-shelf-head-editorial">
+                <div>
+                    <span class="ab-mono ab-muted">Pan India regions</span>
+                    <h2 class="ab-editorial-title">Explore India by setting</h2>
+                </div>
+                <a href="/destinations" class="ab-text-link">
+                    <span>All destinations</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
                 </a>
-            </article>
-
-            <article class="us-dark-card">
-                <div class="us-dark-card-head">
-                    <div>
-                        <span class="us-mono-meta us-dark-muted">Boutique hotels</span>
-                        <h2 class="us-card-heading us-dark-title">Curated Interiors</h2>
-                        <p class="us-body-sm us-dark-secondary">Design-led city rooms and suites across India</p>
-                    </div>
-                    <a href="/listings?type=hotel" class="us-inline-link us-link-dark">Explore hotels</a>
-                </div>
-                <a href="/listings?type=hotel" class="us-dark-card-media" aria-label="Explore Curated Interiors">
-                    <img
-                        src="/images/curated-interiors-4k.jpg"
-                        alt="Double-height minimalist luxury suite with smoked walnut wood slats and blue-hour ocean panorama"
-                        class="us-media-cover"
-                        loading="lazy"
-                        decoding="async"
-                    >
-                </a>
-            </article>
-        </div>
-    </section>
-
-    <!-- 5. STAYS BY SETTING (Warm Limestone Floor, 8px Control Tabs, Varied-Width Card Rhythm) -->
-    <section class="us-section us-surface-light" aria-label="Explore stays by setting">
-        <div class="us-container">
-            <header class="us-split-head us-split-head-bottom">
-                <div class="us-head-left">
-                    <span class="us-mono-meta us-muted">Curated regions</span>
-                    <h2 class="us-section-title">Stays by setting</h2>
-                </div>
-
-                <div class="us-segmented" id="bmDestinationTabs" role="tablist" aria-label="Filter curated destinations">
-                    <button type="button" class="us-seg-btn is-selected" role="tab" aria-selected="true" data-filter="all">All stays</button>
-                    <button type="button" class="us-seg-btn" role="tab" aria-selected="false" data-filter="coastal">Coastal</button>
-                    <button type="button" class="us-seg-btn" role="tab" aria-selected="false" data-filter="heritage">Heritage</button>
-                    <button type="button" class="us-seg-btn" role="tab" aria-selected="false" data-filter="highlands">Highlands</button>
-                    <button type="button" class="us-seg-btn" role="tab" aria-selected="false" data-filter="urban">Urban</button>
-                </div>
             </header>
 
-            <div class="us-places-grid" id="bmFeatureGrid">
-                <article class="us-place-card us-place-featured" data-atmosphere="coastal">
-                    <a href="/listings?type=villa" class="us-place-media" aria-label="Explore Poolside Villas">
-                        <img src="/images/style-poolside-villa-4k.jpg" alt="Cantilevered concrete and teak coastal poolside villa" class="us-media-cover" loading="lazy" decoding="async">
-                    </a>
-                    <div class="us-place-body">
-                        <span class="us-mono-meta us-muted">Goa &middot; Alibaug</span>
-                        <h3 class="us-place-title">Poolside Villas</h3>
-                        <p class="us-body-sm us-secondary">Private horizon pools with exact nightly pricing upfront</p>
-                        <div class="us-place-foot">
-                            <a href="/listings?type=villa" class="us-inline-link">Explore villas</a>
-                            <a href="/listings?city=Goa" class="us-btn us-btn-compact">View Goa</a>
+            <div class="ab-dest-grid">
+                <% for (const dest of destinationCards) { %>
+                    <a href="/listings?city=<%= encodeURIComponent(dest.city) %>" class="ab-dest-tile">
+                        <div class="ab-dest-media">
+                            <img src="<%= optImg(dest.image, 640) %>" alt="Verified stays in <%= dest.city %>" class="ab-media-cover ab-dest-img" loading="lazy" decoding="async">
                         </div>
-                    </div>
-                </article>
+                        <div class="ab-dest-meta">
+                            <h3 class="ab-dest-city"><%= dest.city %></h3>
+                            <p class="ab-dest-sub ab-tabular">
+                                <% if (dest.stayCount > 0) { %>
+                                    <%= dest.stayCount %> <%= dest.stayCount === 1 ? 'stay' : 'stays' %><% if (dest.minPrice > 0) { %> &middot; From ₹<%= formatPrice(dest.minPrice) %><% } %>
+                                <% } else { %>
+                                    <%= dest.tag || dest.state %>
+                                <% } %>
+                            </p>
+                        </div>
+                    </a>
+                <% } %>
+            </div>
 
-                <article class="us-place-card" data-atmosphere="heritage">
-                    <a href="/listings?city=Udaipur" class="us-place-media" aria-label="Explore Udaipur Heritage Suites">
-                        <img src="/images/showcase-udaipur.jpg" alt="Udaipur lakefront sandstone heritage residence at dusk" class="us-media-cover" loading="lazy" decoding="async">
-                    </a>
-                    <div class="us-place-body">
-                        <span class="us-mono-meta us-muted">Udaipur &middot; Jaipur</span>
-                        <h3 class="us-place-title">Heritage Lake Suites</h3>
-                        <p class="us-body-sm us-secondary">Restored Rajasthan courtyards overlooking calm water</p>
-                        <div class="us-place-foot">
-                            <a href="/listings?city=Udaipur" class="us-inline-link">Explore Udaipur</a>
-                            <a href="/listings?city=Jaipur" class="us-btn us-btn-compact">View Jaipur</a>
+            <!-- Curated Architectural Collections (3 Asymmetric Pan-India Editorial Cards) -->
+            <div class="ab-collections-grid">
+                <% curatedCollections.forEach((col, index) => { %>
+                    <a href="<%= col.href %>" class="ab-col-card <%= index === 0 ? 'ab-col-card-wide' : '' %>">
+                        <img src="<%= col.image %>" alt="<%= col.alt %>" class="ab-media-cover ab-col-img" loading="lazy" decoding="async">
+                        <div class="ab-col-scrim" aria-hidden="true"></div>
+                        <div class="ab-col-copy">
+                            <span class="ab-mono ab-col-eyebrow"><%= col.eyebrow %></span>
+                            <h3 class="ab-col-title"><%= col.title %></h3>
+                            <p class="ab-col-sub"><%= col.copy %></p>
                         </div>
-                    </div>
-                </article>
-
-                <article class="us-place-card" data-atmosphere="coastal">
-                    <a href="/listings?type=resort" class="us-place-media" aria-label="Explore Luxury Resorts">
-                        <img src="/images/style-luxury-resort-4k.jpg" alt="Symmetrical timber and glass lagoon resort pavilions" class="us-media-cover" loading="lazy" decoding="async">
                     </a>
-                    <div class="us-place-body">
-                        <span class="us-mono-meta us-muted">Kochi &middot; Goa</span>
-                        <h3 class="us-place-title">Lagoon Resorts</h3>
-                        <p class="us-body-sm us-secondary">Waterfront pavilions crafted for quiet coastal stays</p>
-                        <div class="us-place-foot">
-                            <a href="/listings?type=resort" class="us-inline-link">Explore resorts</a>
-                            <a href="/listings?city=Kochi" class="us-btn us-btn-compact">View Kochi</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="us-place-card" data-atmosphere="highlands">
-                    <a href="/listings?city=Coorg" class="us-place-media" aria-label="Explore Coorg Estate Cabins">
-                        <img src="/images/showcase-coorg.jpg" alt="Misty Coorg highland coffee estate glass cabin" class="us-media-cover" loading="lazy" decoding="async">
-                    </a>
-                    <div class="us-place-body">
-                        <span class="us-mono-meta us-muted">Coorg &middot; Munnar</span>
-                        <h3 class="us-place-title">Coffee Estate Cabins</h3>
-                        <p class="us-body-sm us-secondary">Timber and glass retreats tucked into misty hills</p>
-                        <div class="us-place-foot">
-                            <a href="/listings?city=Coorg" class="us-inline-link">Explore Coorg</a>
-                            <a href="/listings?city=Munnar" class="us-btn us-btn-compact">View Munnar</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="us-place-card" data-atmosphere="urban">
-                    <a href="/listings?type=apartment" class="us-place-media" aria-label="Explore City Residences">
-                        <img src="/images/style-city-residence-4k.jpg" alt="Double-height minimalist penthouse with golden-hour skyline" class="us-media-cover" loading="lazy" decoding="async">
-                    </a>
-                    <div class="us-place-body">
-                        <span class="us-mono-meta us-muted">Mumbai &middot; Bengaluru</span>
-                        <h3 class="us-place-title">City Residences</h3>
-                        <p class="us-body-sm us-secondary">Sunlit designer lofts in prime metro neighborhoods</p>
-                        <div class="us-place-foot">
-                            <a href="/listings?type=apartment" class="us-inline-link">Explore lofts</a>
-                            <a href="/listings?city=Mumbai" class="us-btn us-btn-compact">View Mumbai</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="us-place-card" data-atmosphere="highlands">
-                    <a href="/listings?city=Manali" class="us-place-media" aria-label="Explore Himalayan Chalets">
-                        <img src="/images/showcase-himalayas.jpg" alt="Himalayan alpine chalet surrounded by cedar forest" class="us-media-cover" loading="lazy" decoding="async">
-                    </a>
-                    <div class="us-place-body">
-                        <span class="us-mono-meta us-muted">Manali &middot; Leh</span>
-                        <h3 class="us-place-title">Alpine Chalets</h3>
-                        <p class="us-body-sm us-secondary">High-elevation stays vetted for winter heating and views</p>
-                        <div class="us-place-foot">
-                            <a href="/listings?city=Manali" class="us-inline-link">Explore Manali</a>
-                            <a href="/listings?city=Leh" class="us-btn us-btn-compact">View Leh</a>
-                        </div>
-                    </div>
-                </article>
+                <% }); %>
             </div>
         </div>
     </section>
 
-    <!-- 6. PLATFORM FIGURES & TRAVELLERS / HOSTS DISCIPLINES -->
-    <section class="us-section us-surface-paper" id="experience" aria-label="Platform highlights for travellers and hosts">
-        <div class="us-container">
-            <div class="us-stats-grid" id="highlights">
-                <div class="us-stat-cell">
-                    <span class="us-stat-label">Destination reach</span>
-                    <span class="us-stat-figure">Pan India</span>
-                    <span class="us-mono-meta us-muted">Coast, hills, and heritage</span>
+    <!-- 8. CRISP WHITE EDITORIAL BAND (The Stayora Standard + Founder Note + Hosting) -->
+    <section class="ab-standard-band" id="standard" aria-label="The Stayora standard and hosting">
+        <div class="ab-container">
+            <div class="ab-standard-top">
+                <div class="ab-standard-intro">
+                    <span class="ab-mono ab-muted">The Stayora standard</span>
+                    <h2 class="ab-standard-title">Built for calm trips and independent hosts</h2>
+                    <p class="ab-standard-sub">
+                        Every stay is reviewed by our team for photo accuracy, honest room specs, and clear cancellation terms before a single guest checks in.
+                    </p>
                 </div>
-                <div class="us-stat-cell">
-                    <span class="us-stat-label">Admin verified</span>
-                    <span class="us-stat-figure us-tabular">100%</span>
-                    <span class="us-mono-meta us-muted">Reviewed before publishing</span>
-                </div>
-                <div class="us-stat-cell">
-                    <span class="us-stat-label">Hidden platform fee</span>
-                    <span class="us-stat-figure us-tabular">₹0</span>
-                    <span class="us-mono-meta us-muted">Exact nightly rate upfront</span>
-                </div>
-                <div class="us-stat-cell">
-                    <span class="us-stat-label">Room confirmation</span>
-                    <span class="us-stat-figure">Instant</span>
-                    <span class="us-mono-meta us-muted">Real-time inventory lock</span>
+
+                <div class="ab-standard-stats">
+                    <div class="ab-stat-box">
+                        <span class="ab-stat-val ab-tabular"><%= _stats.totalStays > 0 ? `${_stats.totalStays}+` : '100%' %></span>
+                        <span class="ab-stat-lbl"><%= _stats.totalStays > 0 ? 'Admin verified stays' : 'Admin reviewed listings' %></span>
+                    </div>
+                    <div class="ab-stat-box">
+                        <span class="ab-stat-val ab-tabular">₹0</span>
+                        <span class="ab-stat-lbl">Hidden checkout fee</span>
+                    </div>
+                    <div class="ab-stat-box">
+                        <span class="ab-stat-val">Instant</span>
+                        <span class="ab-stat-lbl">Real time room lock</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="us-split-head us-split-head-bottom us-exp-head">
-                <div class="us-head-left">
-                    <span class="us-mono-meta us-muted">How Stayora works</span>
-                    <h2 class="us-section-title">Built for travellers and independent hosts</h2>
+            <div class="ab-standard-divider" aria-hidden="true"></div>
+
+            <div class="ab-founder-grid">
+                <div class="ab-founder-copy">
+                    <span class="ab-mono ab-muted">Note from the founder</span>
+                    <blockquote class="ab-founder-quote">
+                        &ldquo;I started Stayora because booking a stay should feel as calm and thoughtful as the trip itself. Every detail, from honest pricing to verified hosts, is built to earn your trust one stay at a time.&rdquo;
+                    </blockquote>
+                    <div class="ab-founder-byline">
+                        <span class="ab-founder-name">Priyanshu Singh</span>
+                        <span class="ab-mono ab-muted">Founder &amp; Owner, Stayora</span>
+                    </div>
+
+                    <div class="ab-standard-actions">
+                        <% if (currentUser && currentUser.ROLE === 'host') { %>
+                            <a href="/host/dashboard" class="ab-btn ab-btn-primary">Host dashboard</a>
+                        <% } else if (currentUser && currentUser.ROLE !== 'admin') { %>
+                            <form action="/listings/update/host" method="POST" class="ab-inline-form">
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                <button type="submit" class="ab-btn ab-btn-primary">Become a host</button>
+                            </form>
+                        <% } else { %>
+                            <a href="/listings/update/host" class="ab-btn ab-btn-primary">Become a host</a>
+                        <% } %>
+                        <a href="/about" class="ab-btn ab-btn-outline">How we vet stays</a>
+                    </div>
                 </div>
 
-                <div class="us-segmented" id="homeExperienceTabs" role="tablist" aria-label="Switch between traveller and host experience" data-active="travelers">
-                    <button
-                        type="button"
-                        class="us-seg-btn is-selected"
-                        role="tab"
-                        aria-selected="true"
-                        aria-controls="panel-travelers"
-                        data-tab="travelers"
+                <div class="ab-founder-media">
+                    <img
+                        src="/images/india/mumbai-indian-loft.jpg"
+                        alt="Sunlit contemporary Indian luxury living room with Burma teak, rattan cane seating, and brass accents"
+                        class="ab-media-cover"
+                        loading="lazy"
+                        decoding="async"
                     >
-                        For travellers
-                    </button>
-                    <button
-                        type="button"
-                        class="us-seg-btn"
-                        role="tab"
-                        aria-selected="false"
-                        aria-controls="panel-hosts"
-                        data-tab="hosts"
-                    >
-                        For hosts
-                    </button>
                 </div>
-            </div>
-
-            <div class="us-steps-list is-active" id="panel-travelers" role="tabpanel">
-                <div class="us-step-row">
-                    <span class="us-mono-meta us-step-index">01</span>
-                    <h3 class="us-step-title">Discover verified spaces</h3>
-                    <p class="us-body-sm us-secondary">Filter by city, stay style, and budget across admin-reviewed villas, resorts, and boutique rooms.</p>
-                </div>
-                <div class="us-step-row">
-                    <span class="us-mono-meta us-step-index">02</span>
-                    <h3 class="us-step-title">Book with upfront totals</h3>
-                    <p class="us-body-sm us-secondary">Real-time room locks, clear cancellation policies, and exact nightly totals with ₹0 platform fees.</p>
-                </div>
-                <div class="us-step-row">
-                    <span class="us-mono-meta us-step-index">03</span>
-                    <h3 class="us-step-title">Manage every trip in one place</h3>
-                    <p class="us-body-sm us-secondary">Track upcoming check-ins, shortlist favorites, message hosts directly, or cancel cleanly from your dashboard.</p>
-                </div>
-            </div>
-
-            <div class="us-steps-list" id="panel-hosts" role="tabpanel" hidden>
-                <div class="us-step-row">
-                    <span class="us-mono-meta us-step-index">01</span>
-                    <h3 class="us-step-title">List properties and rooms fast</h3>
-                    <p class="us-body-sm us-secondary">Upload high-res galleries, set room categories and capacities, and pick your preferred cancellation policy.</p>
-                </div>
-                <div class="us-step-row">
-                    <span class="us-mono-meta us-step-index">02</span>
-                    <h3 class="us-step-title">Earn the Verified Host badge</h3>
-                    <p class="us-body-sm us-secondary">Admin quality review protects both guests and property owners so trusted stays stand out immediately.</p>
-                </div>
-                <div class="us-step-row">
-                    <span class="us-mono-meta us-step-index">03</span>
-                    <h3 class="us-step-title">Keep full pricing control</h3>
-                    <p class="us-body-sm us-secondary">Filter reservations by property, monitor upcoming check-ins, and track live revenue from one console.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 7. FOUNDER NOTE & HOSTING INVITATION (Asymmetric Warm Dark Stone Band) -->
-    <section class="us-section us-surface-dark us-founder-band" aria-label="Note from the founder">
-        <div class="us-container us-founder-grid">
-            <div class="us-founder-copy">
-                <span class="us-mono-meta us-dark-muted">Note from the founder</span>
-                <blockquote class="us-founder-quote">
-                    &ldquo;I started Stayora because booking a stay should feel as calm and thoughtful as the trip itself. Every detail, from honest pricing to verified hosts, is built to earn your trust one stay at a time.&rdquo;
-                </blockquote>
-                <div class="us-founder-byline">
-                    <span class="us-founder-name">Priyanshu Singh</span>
-                    <span class="us-mono-meta us-dark-muted">Founder &amp; Owner, Stayora</span>
-                </div>
-
-                <div class="us-actions us-founder-actions">
-                    <% if (currentUser && currentUser.ROLE === 'host') { %>
-                        <a href="/host/dashboard" class="us-btn us-btn-light">Host dashboard</a>
-                    <% } else if (currentUser && currentUser.ROLE !== 'admin') { %>
-                        <form action="/listings/update/host" method="POST" class="us-inline-form">
-                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                            <button type="submit" class="us-btn us-btn-light">Start hosting</button>
-                        </form>
-                    <% } else { %>
-                        <a href="/listings/update/host" class="us-btn us-btn-light">Start hosting</a>
-                    <% } %>
-                    <a href="/help#hosting-guide" class="us-btn us-btn-ghost-dark">Hosting guide</a>
-                </div>
-            </div>
-
-            <div class="us-founder-media">
-                <img
-                    src="/images/spotlight-interior.jpg"
-                    alt="Minimalist warm travertine suite overlooking a quiet coastal horizon"
-                    class="us-media-cover"
-                    loading="lazy"
-                    decoding="async"
-                >
             </div>
         </div>
     </section>

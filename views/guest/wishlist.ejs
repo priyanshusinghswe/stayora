@@ -32,9 +32,8 @@
                             href="/listings/<%= item.ID %>"
                             class="listing-img-box"
                             aria-label="View <%= item.title %>"
-                            style="view-transition-name: stay-photo-<%= item.ID %>;"
                         >
-                            <img src="<%= item.image %>" alt="<%= item.title %>" class="listing-img" loading="lazy" decoding="async">
+                            <img src="<%= optImg(item.image, 640) %>" alt="<%= item.title %>" class="listing-img" loading="lazy" decoding="async">
                             <span class="listing-type"><%= item.PROPERTY_TYPE %></span>
                         </a>
                         <button

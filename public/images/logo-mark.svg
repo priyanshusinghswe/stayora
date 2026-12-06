@@ -1,19 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-  <defs>
-    <radialGradient id="espressoBg" cx="26%" cy="20%" r="82%">
-      <stop offset="0%" stop-color="#2c251e"/>
-      <stop offset="52%" stop-color="#1a1613"/>
-      <stop offset="100%" stop-color="#120f0d"/>
-    </radialGradient>
-    <linearGradient id="champagneFoil" x1="10%" y1="8%" x2="90%" y2="92%">
-      <stop offset="0%" stop-color="#ecdbb7"/>
-      <stop offset="52%" stop-color="#d7bd8f"/>
-      <stop offset="100%" stop-color="#bba070"/>
-    </linearGradient>
-  </defs>
-  <rect width="48" height="48" rx="12" fill="url(#espressoBg)"/>
-  <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="11.25" stroke="#d7bd8f" stroke-opacity="0.22" stroke-width="1"/>
-  <g transform="translate(2 4)" fill="url(#champagneFoil)">
+  <rect width="48" height="48" rx="12" fill="#1b4d7e"/>
+  <g transform="translate(2 4)" fill="#ffffff">
     <path d="M9.6 30.8C9.9 21.4 13.1 14.4 18.8 11.1C15.2 15.2 13.4 21.7 13.2 30.8H9.6Z"/>
     <path d="M18.6 11.1C13.5 8.6 8.2 9.7 5 13.7C9.2 11.9 13.8 11.8 18 13Z"/>
     <path d="M18.3 11.1C20.2 7.4 23 6.9 25.5 8.3C22.8 8.7 20.5 10.1 18.8 12.6Z"/>

@@ -106,7 +106,7 @@
                             <article class="listing-card cat-card">
                                 <div class="listing-media-wrap">
                                     <a href="/listings/<%= item.ID %>" class="listing-img-box" aria-label="View <%= item.title %>">
-                                        <img src="<%= item.image %>" alt="<%= item.title %>" class="listing-img" loading="lazy" decoding="async">
+                                        <img src="<%= optImg(item.image, 640) %>" alt="<%= item.title %>" class="listing-img" loading="<%= i === 0 ? 'eager' : 'lazy' %>" decoding="async">
                                         <span class="listing-type"><%= item.PROPERTY_TYPE %></span>
                                     </a>
                                     <% if (!currentUser || currentUser.ROLE !== 'admin') { %>

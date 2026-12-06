@@ -81,7 +81,7 @@ body:has(.show-page) {
 }
 
 .show-title {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: clamp(28px, 3.8vw, 42px);
     font-weight: 400;
     letter-spacing: -0.024em;
@@ -94,7 +94,7 @@ body:has(.show-page) {
 .show-type-badge {
     display: inline-flex;
     align-items: center;
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 11.5px;
     font-weight: 500;
     text-transform: capitalize;
@@ -382,7 +382,7 @@ body:has(.show-page) {
 }
 
 .host-heading {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 21px;
     font-weight: 400;
     letter-spacing: -0.015em;
@@ -394,7 +394,7 @@ body:has(.show-page) {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 11px;
     font-weight: 500;
     color: #15803d;
@@ -411,7 +411,7 @@ body:has(.show-page) {
 }
 
 .section-heading {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: clamp(22px, 2.6vw, 26px);
     font-weight: 400;
     letter-spacing: -0.016em;
@@ -434,7 +434,7 @@ body:has(.show-page) {
 }
 
 .section-count {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 500;
     color: #5e554a;
@@ -517,7 +517,7 @@ body:has(.show-page) {
 }
 
 .policy-label {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 11.5px;
     font-weight: 500;
     color: #7b7266;
@@ -556,7 +556,7 @@ body:has(.show-page) {
 
 .summary-from {
     display: block;
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 11.5px;
     font-weight: 500;
     color: #7b7266;
@@ -564,7 +564,7 @@ body:has(.show-page) {
 }
 
 .summary-price {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 32px;
     font-weight: 400;
     letter-spacing: -0.02em;
@@ -602,7 +602,7 @@ body:has(.show-page) {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 500;
     padding: 5px 11px;
@@ -762,7 +762,7 @@ body:has(.show-page) {
     display: block;
     background-color: #f4f4f2;
     cursor: zoom-in;
-    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .room-content {
@@ -782,7 +782,7 @@ body:has(.show-page) {
 }
 
 .room-title {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 22px;
     font-weight: 400;
     letter-spacing: -0.014em;
@@ -810,7 +810,7 @@ body:has(.show-page) {
 
 .room-price {
     display: block;
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 24px;
     font-weight: 400;
     font-variant-numeric: tabular-nums;
@@ -819,7 +819,7 @@ body:has(.show-page) {
 }
 
 .room-per-night {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 11px;
     color: #7b7266;
 }
@@ -989,7 +989,7 @@ body:has(.show-page) {
 
 .review-rating-num {
     margin-left: 6px;
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
@@ -1053,7 +1053,7 @@ body.lightbox-open {
 }
 
 .stayora-lb-counter {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12.5px;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
@@ -1066,7 +1066,7 @@ body.lightbox-open {
 }
 
 .stayora-lb-caption {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 17px;
     font-weight: 400;
     color: rgba(244, 238, 226, 0.86);
@@ -1278,14 +1278,14 @@ body.lightbox-open {
 }
 
 .mobile-sticky-from {
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 10.5px;
     font-weight: 500;
     color: #7b7266;
 }
 
 .mobile-sticky-price strong {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 21px;
     font-weight: 400;
     font-variant-numeric: tabular-nums;
@@ -1338,7 +1338,7 @@ body.lightbox-open {
 
 .similar-stays-eyebrow {
     display: block;
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 500;
     color: #1b4d7e;
@@ -1347,7 +1347,7 @@ body.lightbox-open {
 
 .similar-stays-heading {
     margin: 0;
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: clamp(24px, 3vw, 32px);
     font-weight: 400;
     line-height: 1.14;
@@ -1424,7 +1424,7 @@ body.lightbox-open {
     border-radius: 7px;
     background-color: rgba(20, 18, 15, 0.84);
     border: 1px solid rgba(235, 217, 180, 0.22);
-    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 11px;
     font-weight: 500;
     text-transform: capitalize;
@@ -1468,7 +1468,7 @@ body.lightbox-open {
 
 .similar-stay-title {
     margin: 0 0 12px;
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 19px;
     font-weight: 400;
     line-height: 1.24;

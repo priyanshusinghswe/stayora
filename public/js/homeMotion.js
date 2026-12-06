@@ -1,285 +1,289 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const prefersReduced =
-        window.matchMedia &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    initStandardShowcase(prefersReduced);
-    initDestinationFilterTabs();
-    initExperienceSwitcher();
+    syncStickyNavOffset();
+    initHeroSearch();
+    initCategoryRail();
+    initStayCarousels();
 });
 
-function initStandardShowcase(prefersReduced) {
-    const frame = document.getElementById("standardShowcase");
-    const track = document.getElementById("standardShowcaseTrack");
-    if (!frame || !track) return;
+function syncStickyNavOffset() {
+    const header = document.querySelector(".site-header");
+    const root = document.documentElement;
+    if (!header) return;
 
-    const slides = Array.from(track.querySelectorAll(".us-slide-item"));
-    const captionEl = document.getElementById("standardShowcaseCaption");
-    const eyebrowEl = document.getElementById("standardShowcaseEyebrow");
-    const headlineEl = document.getElementById("standardShowcaseHeadline");
-    const linkEl = document.getElementById("standardShowcaseLink");
-    const counterEl = document.getElementById("standardShowcaseCounter");
-    const prevBtn = document.getElementById("standardShowcasePrev");
-    const nextBtn = document.getElementById("standardShowcaseNext");
-    const dotsWrap = document.getElementById("standardShowcaseDots");
-    const ticks = dotsWrap ? Array.from(dotsWrap.querySelectorAll(".us-slide-tick")) : [];
-
-    const totalSlides = slides.length;
-    if (totalSlides < 2) return;
-
-    const INTERVAL_MS = 5000;
-    const DISSOLVE_MS = 500;
-    let currentIndex = 0;
-    let isInView = true;
-    let timerId = null;
-    let settleTimerId = null;
-    let captionTimerId = null;
-
-    const formatCounter = (idx) =>
-        `${String(idx + 1).padStart(2, "0")} / ${String(totalSlides).padStart(2, "0")}`;
-
-    const syncControls = (idx) => {
-        if (counterEl) counterEl.textContent = formatCounter(idx);
-        ticks.forEach((tick, i) => {
-            const active = i === idx;
-            tick.classList.toggle("is-active", active);
-            tick.setAttribute("aria-selected", String(active));
-        });
-    };
-
-    track.classList.add("is-cinema-ready");
-    slides.forEach((slide, idx) => {
-        slide.classList.remove("is-preparing", "is-active", "is-settled", "is-exiting");
-        if (idx === 0) slide.classList.add("is-settled");
-    });
-    syncControls(0);
-
-    const updateCaption = (slideIndex) => {
-        const slide = slides[slideIndex];
-        if (!captionEl || !slide) return;
-
-        if (captionTimerId) window.clearTimeout(captionTimerId);
-        captionEl.classList.add("is-swapping");
-
-        captionTimerId = window.setTimeout(() => {
-            if (eyebrowEl) eyebrowEl.textContent = slide.dataset.eyebrow || "";
-            if (headlineEl) headlineEl.textContent = slide.dataset.headline || "";
-            if (linkEl && slide.dataset.href) linkEl.setAttribute("href", slide.dataset.href);
-            captionEl.classList.remove("is-swapping");
-        }, prefersReduced ? 0 : 140);
-    };
-
-    const stopAuto = () => {
-        if (timerId) {
-            window.clearInterval(timerId);
-            timerId = null;
+    let rafId = 0;
+    const measure = () => {
+        rafId = 0;
+        if (window.innerWidth >= 901) {
+            const h = Math.round(header.getBoundingClientRect().height);
+            if (h > 0) root.style.setProperty("--ab-nav-h", `${h}px`);
         }
     };
 
-    const goToSlide = (targetIndex, resetAuto = false) => {
-        const nextIndex = ((targetIndex % totalSlides) + totalSlides) % totalSlides;
-        if (nextIndex === currentIndex) return;
-
-        if (settleTimerId) {
-            window.clearTimeout(settleTimerId);
-            settleTimerId = null;
-        }
-
-        const outgoing = slides[currentIndex];
-        const incoming = slides[nextIndex];
-
-        slides.forEach((slide) => {
-            if (slide !== outgoing && slide !== incoming) {
-                slide.classList.remove("is-preparing", "is-active", "is-settled", "is-exiting");
-            }
-        });
-
-        outgoing.classList.remove("is-preparing", "is-active", "is-settled");
-        outgoing.classList.add("is-exiting");
-
-        incoming.classList.remove("is-active", "is-settled", "is-exiting");
-        incoming.classList.add("is-preparing");
-        void incoming.offsetWidth;
-
-        incoming.classList.remove("is-preparing");
-        incoming.classList.add("is-active");
-
-        currentIndex = nextIndex;
-        syncControls(nextIndex);
-        updateCaption(nextIndex);
-
-        if (resetAuto) startAuto();
-
-        settleTimerId = window.setTimeout(() => {
-            outgoing.classList.remove("is-exiting");
-            incoming.classList.remove("is-active");
-            incoming.classList.add("is-settled");
-            settleTimerId = null;
-        }, prefersReduced ? 40 : DISSOLVE_MS);
-    };
-
-    const startAuto = () => {
-        if (prefersReduced || !isInView || document.hidden) {
-            stopAuto();
-            return;
-        }
-        if (timerId) window.clearInterval(timerId);
-        timerId = window.setInterval(() => {
-            goToSlide(currentIndex + 1, false);
-        }, INTERVAL_MS);
-    };
-
-    if (prevBtn) prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1, true));
-    if (nextBtn) nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1, true));
-    ticks.forEach((tick) => {
-        tick.addEventListener("click", () => {
-            const idx = Number(tick.dataset.slide);
-            if (!Number.isNaN(idx)) goToSlide(idx, true);
-        });
-    });
-
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchDeltaX = 0;
-    let isHorizontalSwipe = false;
-
-    frame.addEventListener(
-        "touchstart",
-        (event) => {
-            if (!event.touches || event.touches.length !== 1) return;
-            touchStartX = event.touches[0].clientX;
-            touchStartY = event.touches[0].clientY;
-            touchDeltaX = 0;
-            isHorizontalSwipe = false;
-        },
-        { passive: true }
-    );
-
-    frame.addEventListener(
-        "touchmove",
-        (event) => {
-            if (!event.touches || event.touches.length !== 1) return;
-            const dx = event.touches[0].clientX - touchStartX;
-            const dy = event.touches[0].clientY - touchStartY;
-            touchDeltaX = dx;
-            if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.15) {
-                isHorizontalSwipe = true;
-            }
-        },
-        { passive: true }
-    );
-
-    frame.addEventListener(
-        "touchend",
+    measure();
+    window.addEventListener(
+        "resize",
         () => {
-            if (isHorizontalSwipe && Math.abs(touchDeltaX) >= 36) {
-                goToSlide(touchDeltaX < 0 ? currentIndex + 1 : currentIndex - 1, true);
-            }
-            touchDeltaX = 0;
-            isHorizontalSwipe = false;
+            if (!rafId) rafId = window.requestAnimationFrame(measure);
         },
         { passive: true }
     );
+}
 
-    frame.addEventListener("keydown", (event) => {
-        if (event.key === "ArrowLeft") {
-            event.preventDefault();
-            goToSlide(currentIndex - 1, true);
-        } else if (event.key === "ArrowRight") {
-            event.preventDefault();
-            goToSlide(currentIndex + 1, true);
+function initHeroSearch() {
+    const form = document.getElementById("abHeroSearch");
+    if (!form) return;
+
+    const cityInput = document.getElementById("abSearchCityInput");
+    const wherePopover = document.getElementById("abWherePopover");
+    const typeInput = document.getElementById("abSearchTypeInput");
+    const typeTrigger = document.getElementById("abTypeTrigger");
+    const typeDisplay = document.getElementById("abTypeDisplay");
+    const typePopover = document.getElementById("abTypePopover");
+    const priceInput = document.getElementById("abSearchPriceInput");
+    const priceTrigger = document.getElementById("abPriceTrigger");
+    const priceDisplay = document.getElementById("abPriceDisplay");
+    const pricePopover = document.getElementById("abPricePopover");
+
+    const panels = [
+        { key: "where", seg: form.querySelector('[data-seg="where"]'), trigger: cityInput, popover: wherePopover },
+        { key: "type", seg: form.querySelector('[data-seg="type"]'), trigger: typeTrigger, popover: typePopover },
+        { key: "price", seg: form.querySelector('[data-seg="price"]'), trigger: priceTrigger, popover: pricePopover },
+    ];
+
+    const closeAll = (exceptKey = null) => {
+        for (const p of panels) {
+            if (p.key === exceptKey) continue;
+            if (p.popover) p.popover.hidden = true;
+            if (p.seg) p.seg.classList.remove("is-open");
+            if (p.trigger) p.trigger.setAttribute("aria-expanded", "false");
+        }
+    };
+
+    const openPanel = (key) => {
+        closeAll(key);
+        const panel = panels.find((p) => p.key === key);
+        if (!panel || !panel.popover) return;
+        document.dispatchEvent(new CustomEvent("stayora:popover-open", { detail: { source: "hero-search" } }));
+        panel.popover.hidden = false;
+        if (panel.seg) panel.seg.classList.add("is-open");
+        if (panel.trigger) panel.trigger.setAttribute("aria-expanded", "true");
+    };
+
+    document.addEventListener("stayora:popover-open", (event) => {
+        if (event.detail && event.detail.source !== "hero-search") {
+            closeAll();
         }
     });
 
-    if ("IntersectionObserver" in window) {
-        const viewObserver = new IntersectionObserver(
-            (entries) => {
-                isInView = entries[0] ? entries[0].isIntersecting : true;
-                if (isInView) startAuto();
-                else stopAuto();
-            },
-            { threshold: 0.15 }
-        );
-        viewObserver.observe(frame);
+    if (cityInput && wherePopover) {
+        const cityOpts = Array.from(wherePopover.querySelectorAll(".ab-city-opt"));
+
+        const filterCities = () => {
+            const q = cityInput.value.trim().toLowerCase();
+            for (const opt of cityOpts) {
+                const hay = opt.dataset.search || "";
+                opt.hidden = q !== "" && !hay.includes(q);
+            }
+        };
+
+        cityInput.addEventListener("focus", () => {
+            filterCities();
+            openPanel("where");
+        });
+        cityInput.addEventListener("click", () => {
+            filterCities();
+            openPanel("where");
+        });
+        cityInput.addEventListener("input", () => {
+            filterCities();
+            openPanel("where");
+        });
+
+        for (const opt of cityOpts) {
+            opt.addEventListener("click", () => {
+                cityInput.value = opt.dataset.cityOpt || "";
+                closeAll();
+            });
+        }
     }
 
-    document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stopAuto();
-        else startAuto();
+    if (typeTrigger && typePopover && typeInput && typeDisplay) {
+        const opts = Array.from(typePopover.querySelectorAll("[data-type-val]"));
+        typeTrigger.addEventListener("click", () => {
+            if (typePopover.hidden) openPanel("type");
+            else closeAll();
+        });
+
+        for (const opt of opts) {
+            opt.addEventListener("click", () => {
+                const val = opt.dataset.typeVal || "All Types";
+                const label = opt.dataset.label || "Any stay";
+                typeInput.value = val;
+                typeDisplay.textContent = label;
+                typeDisplay.classList.toggle("is-placeholder", val === "All Types");
+                for (const other of opts) {
+                    const selected = other === opt;
+                    other.classList.toggle("is-selected", selected);
+                    other.setAttribute("aria-selected", String(selected));
+                }
+                closeAll();
+            });
+        }
+    }
+
+    if (priceTrigger && pricePopover && priceInput && priceDisplay) {
+        const opts = Array.from(pricePopover.querySelectorAll("[data-price-val]"));
+        priceTrigger.addEventListener("click", () => {
+            if (pricePopover.hidden) openPanel("price");
+            else closeAll();
+        });
+
+        for (const opt of opts) {
+            opt.addEventListener("click", () => {
+                const val = opt.dataset.priceVal || "Any Price";
+                const label = opt.dataset.label || "Any budget";
+                priceInput.value = val;
+                priceDisplay.textContent = label;
+                priceDisplay.classList.toggle("is-placeholder", val === "Any Price");
+                for (const other of opts) {
+                    const selected = other === opt;
+                    other.classList.toggle("is-selected", selected);
+                    other.setAttribute("aria-selected", String(selected));
+                }
+                closeAll();
+            });
+        }
+    }
+
+    document.addEventListener("click", (event) => {
+        if (!form.contains(event.target)) {
+            closeAll();
+        }
     });
 
-    startAuto();
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeAll();
+        }
+    });
 }
 
-function initDestinationFilterTabs() {
-    const tabList = document.getElementById("bmDestinationTabs");
-    const grid = document.getElementById("bmFeatureGrid");
-    if (!tabList || !grid) return;
+function initCategoryRail() {
+    const track = document.getElementById("abCatTrack");
+    if (!track) return;
 
-    const buttons = Array.from(tabList.querySelectorAll(".us-seg-btn"));
-    const cards = Array.from(grid.querySelectorAll(".us-place-card"));
+    const tabs = Array.from(track.querySelectorAll(".ab-cat-item"));
+    const grid = document.getElementById("abLiveStayGrid");
+    const section = document.getElementById("featuredStaysSection");
+    const titleEl = document.getElementById("abLiveShelfTitle");
+    const countEl = document.getElementById("abLiveShelfCount");
+    const linkEl = document.getElementById("abLiveShelfLink");
+    const emptyEl = document.getElementById("abLiveEmpty");
+    const emptyLink = document.getElementById("abLiveEmptyLink");
 
-    const applyFilter = (filterKey) => {
-        grid.classList.toggle("is-filtered", filterKey !== "all");
-
-        buttons.forEach((btn) => {
-            const active = btn.dataset.filter === filterKey;
-            btn.classList.toggle("is-selected", active);
-            btn.setAttribute("aria-selected", String(active));
-        });
-
-        cards.forEach((card) => {
-            const match = filterKey === "all" || card.dataset.atmosphere === filterKey;
-            card.hidden = !match;
-        });
+    const titles = {
+        all: "Guest favourite stays across India",
+        villa: "Private villas across India",
+        resort: "Resorts and sanctuaries",
+        hotel: "Boutique hotels across India",
+        beachfront: "Coastal and beachfront stays",
+        heritage: "Heritage stays and lakefront havelis",
+        mountains: "Mountain and alpine escapes",
+        estates: "Coffee estates and hill retreats",
+        apartment: "City lofts and modern residences",
+        guesthouse: "Warm guesthouses and homestays",
     };
 
-    buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            applyFilter(btn.dataset.filter || "all");
-        });
-    });
+    const cards = grid ? Array.from(grid.querySelectorAll(".ab-stay-card")) : [];
+
+    const selectCategory = (tab, userTriggered) => {
+        const cat = tab.dataset.cat || "all";
+        const href = tab.dataset.href || "/listings";
+
+        if (!grid || cards.length === 0) {
+            if (userTriggered) window.location.href = href;
+            return;
+        }
+
+        for (const t of tabs) {
+            const active = t === tab;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", String(active));
+        }
+
+        let visibleCount = 0;
+        const maxVisible = 8;
+
+        for (const card of cards) {
+            const tags = (card.dataset.tags || "").split(/\s+/);
+            const matches = cat === "all" ? card.dataset.initial === "1" : tags.includes(cat);
+            if (matches && visibleCount < maxVisible) {
+                card.hidden = false;
+                visibleCount += 1;
+            } else {
+                card.hidden = true;
+            }
+        }
+
+        if (titleEl) titleEl.textContent = titles[cat] || "Verified stays across India";
+        if (countEl) {
+            countEl.textContent =
+                cat === "all"
+                    ? `${visibleCount} curated`
+                    : `${visibleCount} ${visibleCount === 1 ? "stay" : "stays"}`;
+        }
+        if (linkEl) linkEl.setAttribute("href", href);
+        if (emptyLink) emptyLink.setAttribute("href", href);
+        if (emptyEl) emptyEl.hidden = visibleCount > 0;
+
+        if (userTriggered && cat !== "all" && section) {
+            const rect = section.getBoundingClientRect();
+            const navOffset = window.innerWidth >= 901 ? 148 : 80;
+            if (rect.top < navOffset || rect.top > window.innerHeight * 0.65) {
+                const targetY = Math.max(0, window.scrollY + rect.top - navOffset);
+                window.scrollTo({ top: targetY, behavior: "smooth" });
+            }
+        }
+    };
+
+    for (const tab of tabs) {
+        tab.addEventListener("click", () => selectCategory(tab, true));
+    }
 }
 
-function initExperienceSwitcher() {
-    const tabList = document.getElementById("homeExperienceTabs");
-    if (!tabList) return;
+function initStayCarousels() {
+    const controlGroups = Array.from(document.querySelectorAll("[data-carousel-controls]"));
 
-    const buttons = Array.from(tabList.querySelectorAll(".us-seg-btn"));
-    const travelersPanel = document.getElementById("panel-travelers");
-    const hostsPanel = document.getElementById("panel-hosts");
-    if (buttons.length === 0 || !travelersPanel || !hostsPanel) return;
+    for (const group of controlGroups) {
+        const targetId = group.dataset.carouselControls;
+        const track = targetId ? document.getElementById(targetId) : null;
+        if (!track) continue;
 
-    const activateTab = (tabName) => {
-        tabList.setAttribute("data-active", tabName);
+        const prevBtn = group.querySelector('[data-dir="prev"]');
+        const nextBtn = group.querySelector('[data-dir="next"]');
 
-        buttons.forEach((btn) => {
-            const isSelected = btn.dataset.tab === tabName;
-            btn.classList.toggle("is-selected", isSelected);
-            btn.setAttribute("aria-selected", String(isSelected));
-        });
+        let rafId = 0;
+        const syncButtons = () => {
+            rafId = 0;
+            const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+            if (prevBtn) prevBtn.disabled = track.scrollLeft <= 4;
+            if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 4;
+        };
 
-        const showTravelers = tabName === "travelers";
-        travelersPanel.hidden = !showTravelers;
-        travelersPanel.classList.toggle("is-active", showTravelers);
+        const scheduleSync = () => {
+            if (!rafId) rafId = window.requestAnimationFrame(syncButtons);
+        };
 
-        hostsPanel.hidden = showTravelers;
-        hostsPanel.classList.toggle("is-active", !showTravelers);
-    };
+        const scrollByPage = (direction) => {
+            const step = Math.max(280, Math.round(track.clientWidth * 0.78));
+            track.scrollBy({ left: direction * step, behavior: "smooth" });
+        };
 
-    buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            activateTab(btn.dataset.tab || "travelers");
-        });
-    });
+        if (prevBtn) prevBtn.addEventListener("click", () => scrollByPage(-1));
+        if (nextBtn) nextBtn.addEventListener("click", () => scrollByPage(1));
 
-    tabList.addEventListener("keydown", (event) => {
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-        event.preventDefault();
-        const current = tabList.getAttribute("data-active") || "travelers";
-        const nextTab = current === "travelers" ? "hosts" : "travelers";
-        activateTab(nextTab);
-        const nextBtn = buttons.find((b) => b.dataset.tab === nextTab);
-        if (nextBtn) nextBtn.focus();
-    });
+        track.addEventListener("scroll", scheduleSync, { passive: true });
+        window.addEventListener("resize", scheduleSync, { passive: true });
+        syncButtons();
+    }
 }

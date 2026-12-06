@@ -68,7 +68,7 @@
                     <option value="">All Properties (<%= hostProperties.length %>)</option>
                     <% for (let prop of hostProperties) { %>
                         <option value="<%= prop.ID %>" <% if (selectedPropertyId === prop.ID) { %>selected<% } %>>
-                            <%= prop.title %> - <%= prop.city %>
+                            <%= prop.title %> &middot; <%= prop.city %>
                         </option>
                     <% } %>
                 </select>

@@ -1,6 +1,7 @@
 import express from "express";
 import db from "../config/db.js";
 import redis from "../config/redis.js";
+import { getCityDestinationHero } from "../utils/indianPhotos.js";
 
 const pageRouter = express.Router();
 
@@ -53,25 +54,42 @@ pageRouter.get("/categories", async (req, res, next) => {
             { type: "hostel", heading: "Hostels", description: "Budget-friendly social stays for solo travellers and backpackers." }
         ];
 
-        // Step 3: Fetch 4 approved properties for all 6 categories in parallel (1 round-trip instead of 6 sequential)
-        const categories = await Promise.all(
+        // Step 3: Fetch candidate approved properties for all 6 categories in parallel, then deduplicate images across all 24 cards
+        const categoryCandidates = await Promise.all(
             categoryList.map(async (categoryItem) => {
-                const [properties] = await db.execute(
+                const [rows] = await db.execute(
                     `SELECT ID, title, image, city, state, price_per_night, PROPERTY_TYPE
                      FROM properties
                      WHERE PROPERTY_TYPE = ? AND verification_status = 'approved'
                      ORDER BY price_per_night ASC
-                     LIMIT 4`,
+                     LIMIT 28`,
                     [categoryItem.type]
                 );
-                return {
-                    type: categoryItem.type,
-                    heading: categoryItem.heading,
-                    description: categoryItem.description,
-                    properties,
-                };
+                return { categoryItem, rows };
             })
         );
+
+        const usedCategoryImages = new Set();
+        const categories = categoryCandidates.map(({ categoryItem, rows }) => {
+            const picked = [];
+            for (const row of rows) {
+                if (picked.length >= 4) break;
+                if (row.image && usedCategoryImages.has(row.image)) continue;
+                if (row.image) usedCategoryImages.add(row.image);
+                picked.push(row);
+            }
+            // Fallback only if fewer than 4 unique images exist in DB
+            for (const row of rows) {
+                if (picked.length >= 4) break;
+                if (!picked.some((p) => p.ID === row.ID)) picked.push(row);
+            }
+            return {
+                type: categoryItem.type,
+                heading: categoryItem.heading,
+                description: categoryItem.description,
+                properties: picked,
+            };
+        });
 
         // Step 4: Save the categories array in Redis cache in background (never blocks HTML render)
         redis.set(cacheKey, JSON.stringify(categories), "EX", 600).catch((cacheErr) => {
@@ -123,32 +141,14 @@ pageRouter.get("/destinations", async (req, res, next) => {
              LIMIT 12`
         );
 
-        // Step 3: Pick 1 cover photo for each destination city in parallel (eliminates 12 sequential DB round-trips)
-        const destinations = await Promise.all(
-            cityRows.map(async (row) => {
-                const [imageRows] = await db.execute(
-                    `SELECT image
-                     FROM properties
-                     WHERE city = ? AND verification_status = 'approved'
-                     ORDER BY price_per_night DESC
-                     LIMIT 1`,
-                    [row.city]
-                );
-
-                const coverImage =
-                    imageRows.length > 0 && imageRows[0].image
-                        ? imageRows[0].image
-                        : "/images/hero-villa.jpg";
-
-                return {
-                    city: row.city,
-                    state: row.state,
-                    stayCount: Number(row.stay_count || 0),
-                    minPrice: Number(row.min_price || 0).toLocaleString("en-IN"),
-                    image: coverImage,
-                };
-            })
-        );
+        // Step 3: Assign each Indian city its dedicated unique destination landmark photograph
+        const destinations = cityRows.map((row) => ({
+            city: row.city,
+            state: row.state,
+            stayCount: Number(row.stay_count || 0),
+            minPrice: Number(row.min_price || 0).toLocaleString("en-IN"),
+            image: getCityDestinationHero(row.city),
+        }));
 
         // Step 4: Save destinations in Redis cache in background (never blocks HTML render)
         redis.set(cacheKey, JSON.stringify(destinations), "EX", 600).catch((cacheErr) => {

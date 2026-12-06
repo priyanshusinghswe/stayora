@@ -1,0 +1,200 @@
+<svg class="animated" id="stayora_413_heavy_box" xmlns="http://www.w3.org/2000/svg" viewBox="0 18 486 296" role="img" aria-label="413 Payload Too Large">
+  <style>
+    #stayora_413_heavy_box .anim-text {
+      animation: s413TextFloat 2.8s ease-in-out infinite;
+    }
+    #stayora_413_heavy_box .anim-box {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: s413HeavySquish 2.2s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+    }
+    #stayora_413_heavy_box .anim-needle {
+      transform-box: fill-box;
+      transform-origin: 50% 85%;
+      animation: s413NeedlePeg 2.2s ease-in-out infinite;
+    }
+    #stayora_413_heavy_box .anim-spring {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: s413SpringSquish 2.2s ease-in-out infinite;
+    }
+    #stayora_413_heavy_box .anim-impact {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: s413ImpactPop 2.2s ease-out infinite;
+    }
+    #stayora_413_heavy_box .anim-dust-l {
+      transform-box: fill-box;
+      transform-origin: right bottom;
+      animation: s413DustL 2.2s ease-out infinite;
+    }
+    #stayora_413_heavy_box .anim-dust-r {
+      transform-box: fill-box;
+      transform-origin: left bottom;
+      animation: s413DustR 2.2s ease-out infinite;
+    }
+
+    @keyframes s413TextFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50%      { transform: translate3d(0, -6px, 0); }
+    }
+    @keyframes s413HeavySquish {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+      20%      { transform: translate3d(0, -8px, 0) scale(0.985, 1.015); }
+      42%      { transform: translate3d(0, 7px, 0) scale(1.04, 0.945); }
+      54%      { transform: translate3d(0, 3px, 0) scale(1.015, 0.98); }
+      68%      { transform: translate3d(0, 5px, 0) scale(1.025, 0.965); }
+    }
+    @keyframes s413SpringSquish {
+      0%, 100% { transform: scaleY(1); }
+      20%      { transform: scaleY(1.08); }
+      42%      { transform: scaleY(0.68); }
+      54%      { transform: scaleY(0.84); }
+      68%      { transform: scaleY(0.76); }
+    }
+    @keyframes s413NeedlePeg {
+      0%, 100% { transform: rotate(42deg); }
+      20%      { transform: rotate(22deg); }
+      42%      { transform: rotate(62deg); }
+      48%      { transform: rotate(52deg); }
+      56%      { transform: rotate(64deg); }
+      66%      { transform: rotate(55deg); }
+    }
+    @keyframes s413ImpactPop {
+      0%, 34%, 100% { opacity: 0; transform: scale(0.7); }
+      44%           { opacity: 1; transform: scale(1.12); }
+      72%           { opacity: 0.7; transform: scale(1); }
+      86%           { opacity: 0; transform: scale(1.15); }
+    }
+    @keyframes s413DustL {
+      0%, 36%, 100% { opacity: 0; transform: translate3d(6px, 0, 0) scale(0.5); }
+      48%           { opacity: 0.9; transform: translate3d(-8px, -4px, 0) scale(1.05); }
+      80%           { opacity: 0; transform: translate3d(-16px, -8px, 0) scale(1.25); }
+    }
+    @keyframes s413DustR {
+      0%, 36%, 100% { opacity: 0; transform: translate3d(-6px, 0, 0) scale(0.5); }
+      48%           { opacity: 0.9; transform: translate3d(8px, -4px, 0) scale(1.05); }
+      80%           { opacity: 0; transform: translate3d(16px, -8px, 0) scale(1.25); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #stayora_413_heavy_box * { animation: none !important; }
+    }
+  </style>
+
+  <!-- Subtle Storyset warm yellow halo behind giant heavy box -->
+  <circle cx="348" cy="158" r="112" fill="#fef9e7" />
+
+  <!-- Storyset clean floor shadow & ground line -->
+  <ellipse cx="346" cy="294" rx="118" ry="11" fill="rgb(235, 235, 235)" />
+  <line x1="34" y1="294" x2="468" y2="294" stroke="#dde2e6" stroke-width="1.6" stroke-linecap="round" />
+
+  <!-- LEFT: Heavy Industrial 3D-Extruded Yellow 413 + Cargo Badge PAYLOAD TOO LARGE -->
+  <g class="anim-text">
+    <!-- Solid 3D charcoal extrusion shadow behind 413 -->
+    <text x="128" y="176" text-anchor="middle"
+      font-family="Impact, 'Arial Black', 'Franklin Gothic Heavy', sans-serif"
+      font-size="124" font-weight="900" letter-spacing="2" fill="rgb(38, 50, 56)">413</text>
+    <!-- Crisp outlined heavy yellow 413 face -->
+    <text x="122" y="170" text-anchor="middle"
+      font-family="Impact, 'Arial Black', 'Franklin Gothic Heavy', sans-serif"
+      font-size="124" font-weight="900" letter-spacing="2"
+      fill="#f5b400" stroke="rgb(38, 50, 56)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke fill">413</text>
+
+    <!-- Matching 3D Condensed Poster Typography: PAYLOAD / TOO LARGE (zero clipping!) -->
+    <text x="124.5" y="212.5" text-anchor="middle"
+      font-family="Impact, 'Arial Black', 'Franklin Gothic Heavy', sans-serif"
+      font-size="30" font-weight="900" letter-spacing="3.5" fill="#f5b400">PAYLOAD</text>
+    <text x="122" y="210" text-anchor="middle"
+      font-family="Impact, 'Arial Black', 'Franklin Gothic Heavy', sans-serif"
+      font-size="30" font-weight="900" letter-spacing="3.5" fill="rgb(38, 50, 56)">PAYLOAD</text>
+
+    <text x="124.5" y="246.5" text-anchor="middle"
+      font-family="Impact, 'Arial Black', 'Franklin Gothic Heavy', sans-serif"
+      font-size="30" font-weight="900" letter-spacing="3" fill="rgb(38, 50, 56)">TOO LARGE</text>
+    <text x="122" y="244" text-anchor="middle"
+      font-family="Impact, 'Arial Black', 'Franklin Gothic Heavy', sans-serif"
+      font-size="30" font-weight="900" letter-spacing="3"
+      fill="#f5b400" stroke="rgb(38, 50, 56)" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke fill">TOO LARGE</text>
+  </g>
+
+  <!-- RIGHT: Giant Heavy Yellow Box crushing an Overload Scale -->
+  <g transform="translate(226, 26)">
+
+    <!-- Dust puffs shooting out on heavy squish -->
+    <g class="anim-dust-l" fill="#e5e7eb">
+      <circle cx="14" cy="258" r="7" />
+      <circle cx="4" cy="264" r="5" />
+    </g>
+    <g class="anim-dust-r" fill="#e5e7eb">
+      <circle cx="228" cy="258" r="7" />
+      <circle cx="238" cy="264" r="5" />
+    </g>
+
+    <!-- Overload Weighing Scale Base -->
+    <g>
+      <!-- Scale base body -->
+      <path d="M44 266 L54 226 H188 L198 266 Z" fill="rgb(38, 50, 56)" stroke="rgb(38, 50, 56)" stroke-width="2" stroke-linejoin="round" />
+      <!-- Scale dial gauge -->
+      <path d="M92 258 A29 29 0 0 1 150 258 Z" fill="#ffffff" />
+      <!-- Red overload arc zone on right of gauge -->
+      <path d="M134 233 A29 29 0 0 1 150 258 L121 258 Z" fill="#ef4444" opacity="0.88" />
+      <!-- Pegged overload gauge needle -->
+      <g class="anim-needle">
+        <line x1="121" y1="256" x2="121" y2="233" stroke="rgb(38, 50, 56)" stroke-width="3.2" stroke-linecap="round" />
+      </g>
+      <circle cx="121" cy="256" r="4.5" fill="rgb(38, 50, 56)" />
+      <!-- Compressing scale neck/spring -->
+      <g class="anim-spring">
+        <rect x="108" y="206" width="26" height="20" fill="rgb(69, 90, 100)" />
+        <line x1="106" y1="212" x2="136" y2="212" stroke="rgb(38, 50, 56)" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="106" y1="219" x2="136" y2="219" stroke="rgb(38, 50, 56)" stroke-width="2.5" stroke-linecap="round" />
+      </g>
+    </g>
+
+    <!-- GIANT HEAVY YELLOW BOX -->
+    <g class="anim-box">
+      <!-- Scale top plate moving with box -->
+      <rect x="34" y="198" width="174" height="10" rx="5" fill="rgb(55, 71, 79)" />
+
+      <!-- Isometric-front Giant Heavy Yellow Crate -->
+      <!-- Main front face -->
+      <rect x="24" y="42" width="154" height="156" rx="10" fill="#f5b400" stroke="rgb(38, 50, 56)" stroke-width="2.6" stroke-linejoin="round" />
+      <!-- Right 3D shaded depth panel -->
+      <path d="M178 44 L216 26 C220 24 224 27 224 32 V176 C224 180 221 183 218 185 L178 198 Z" fill="#d99b00" stroke="rgb(38, 50, 56)" stroke-width="2.6" stroke-linejoin="round" />
+      <!-- Top sunlit lid panel -->
+      <path d="M27 42 L68 22 C70 21 73 21 76 21 H214 C219 21 221 25 216 27 L178 44 H27 Z" fill="#fde047" stroke="rgb(38, 50, 56)" stroke-width="2.6" stroke-linejoin="round" />
+
+      <!-- Packing tape strip across top & down front -->
+      <path d="M98 21 L126 21 L92 43 H64 Z" fill="rgb(38, 50, 56)" opacity="0.16" />
+      <rect x="82" y="43" width="38" height="44" rx="2" fill="#fffbeb" stroke="rgb(38, 50, 56)" stroke-width="2" />
+      <!-- Downward heavy arrow inside tape -->
+      <path d="M101 52 V74 M93 67 L101 76 L109 67" fill="none" stroke="rgb(38, 50, 56)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+
+      <!-- Bold caution stripe band near bottom of crate -->
+      <rect x="26" y="164" width="150" height="18" fill="rgb(38, 50, 56)" />
+      <path d="M36 164 L48 164 L38 182 L26 182 Z M62 164 L74 164 L64 182 L52 182 Z M88 164 L100 164 L90 182 L78 182 Z M114 164 L126 164 L116 182 L104 182 Z M140 164 L152 164 L142 182 L130 182 Z M166 164 L176 164 L168 182 L156 182 Z" fill="#f5b400" />
+
+      <!-- Crisp white shipping label "MAX / 413" on front of crate -->
+      <rect x="44" y="102" width="114" height="48" rx="6" fill="#ffffff" stroke="rgb(38, 50, 56)" stroke-width="2" />
+      <text x="101" y="124" text-anchor="middle"
+        font-family="'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
+        font-size="16" font-weight="800" letter-spacing="1.4" fill="rgb(38, 50, 56)">HEAVY</text>
+      <line x1="60" y1="134" x2="142" y2="134" stroke="#d1d5db" stroke-width="3" stroke-linecap="round" />
+      <line x1="74" y1="142" x2="128" y2="142" stroke="#f5b400" stroke-width="3" stroke-linecap="round" />
+
+      <!-- Corner reinforcement brackets -->
+      <path d="M32 56 V50 H38" fill="none" stroke="rgb(38, 50, 56)" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M170 56 V50 H164" fill="none" stroke="rgb(38, 50, 56)" stroke-width="2.4" stroke-linecap="round" />
+    </g>
+
+    <!-- Impact strain lines bursting around heavy crate -->
+    <g class="anim-impact" stroke="#f5b400" stroke-width="3.4" stroke-linecap="round">
+      <line x1="10" y1="68" x2="-4" y2="60" />
+      <line x1="8" y1="92" x2="-8" y2="94" />
+      <line x1="232" y1="62" x2="246" y2="54" />
+      <line x1="234" y1="88" x2="248" y2="90" />
+    </g>
+
+  </g>
+</svg>

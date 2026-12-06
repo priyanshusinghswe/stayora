@@ -19,17 +19,18 @@
         </div>
     <% } else { %>
         <div class="destinations-grid">
-            <% for (let dest of destinations) { %>
+            <% destinations.forEach((dest, idx) => { %>
                 <a
                     href="/listings?city=<%= encodeURIComponent(dest.city) %>"
                     class="destination-card"
                 >
                     <div class="destination-img-wrap">
                         <img
-                            src="<%= dest.image %>"
+                            src="<%= optImg(dest.image, 640) %>"
                             alt="Stays in <%= dest.city %>, <%= dest.state %>"
                             class="destination-img"
-                            loading="lazy"
+                            loading="<%= idx < 6 ? 'eager' : 'lazy' %>"
+                            <%= idx < 3 ? 'fetchpriority="high"' : '' %>
                             decoding="async"
                         >
                         <span class="destination-count-pill">
@@ -49,7 +50,7 @@
                         </div>
                     </div>
                 </a>
-            <% } %>
+            <% }); %>
         </div>
     <% } %>
 

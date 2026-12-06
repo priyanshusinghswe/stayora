@@ -4,6 +4,7 @@ import redis from "../config/redis.js";
 import { isLoggedIn, isValidUuid } from "../middlewares/auth.js";
 import { getListingsCacheVersion } from "../utils/redisHelpers.js";
 import { sendHostWelcomeEmail } from "../utils/mailer.js";
+import { ALL_INDIA_PHOTOS, getCityStayPool } from "../utils/indianPhotos.js";
 
 const lists = express.Router();
 
@@ -154,7 +155,37 @@ lists.get("/", async (req, res, next) => {
             );
         }
 
-        const listings = result[0];
+        const rawListings = result[0];
+
+        // Guarantee every card on the rendered page has a unique Indian photo (never touches Cloudinary host uploads)
+        const usedOnPage = new Set();
+        let fallbackCursor = (page - 1) * 12;
+        const listings = rawListings.map((item) => {
+            const img = item.image || "";
+            if (img.includes("cloudinary.com")) {
+                usedOnPage.add(img);
+                return item;
+            }
+            if (img && !usedOnPage.has(img)) {
+                usedOnPage.add(img);
+                return item;
+            }
+            const cityPool = getCityStayPool(item.city);
+            let replacement = cityPool.find((p) => !usedOnPage.has(p));
+            if (!replacement) {
+                for (let step = 0; step < ALL_INDIA_PHOTOS.length; step++) {
+                    const cand = ALL_INDIA_PHOTOS[(fallbackCursor + step) % ALL_INDIA_PHOTOS.length];
+                    if (!usedOnPage.has(cand)) {
+                        replacement = cand;
+                        break;
+                    }
+                }
+                fallbackCursor++;
+            }
+            const finalImg = replacement || img || "/images/india/in-goa_agonda.jpg";
+            usedOnPage.add(finalImg);
+            return { ...item, image: finalImg };
+        });
 
         // Step 7: Save non-empty results in Redis in background (never blocks HTML render)
         if (listings.length > 0) {
@@ -575,9 +606,9 @@ lists.get("/:id", async (req, res, next) => {
             avgRating = (totalRating / reviews.length).toFixed(1);
         }
 
-        // Step 6: Fetch up to 4 similar approved stays ranked by relevance score
+        // Step 6: Fetch up to 4 similar approved stays ranked by relevance score with unique images
         const basePrice = Number(property.price_per_night) || 0;
-        const [similarStays] = await db.execute(
+        const [similarCandidates] = await db.execute(
             `SELECT
                  properties.ID,
                  properties.title,
@@ -605,7 +636,7 @@ lists.get("/:id", async (req, res, next) => {
                  ABS(properties.price_per_night - ?) ASC,
                  avg_rating DESC,
                  properties.ID ASC
-             LIMIT 4`,
+             LIMIT 24`,
             [
                 property.city,
                 property.PROPERTY_TYPE,
@@ -616,6 +647,62 @@ lists.get("/:id", async (req, res, next) => {
                 basePrice,
             ]
         );
+
+        const usedDetailImages = new Set(
+            [
+                property.image,
+                ...propertyImages.map((img) => img.IMAGE_URL),
+                ...roomImages.map((img) => img.IMAGE_URL),
+            ].filter(Boolean)
+        );
+        const similarStays = [];
+        for (const cand of similarCandidates) {
+            if (similarStays.length >= 4) break;
+            if (cand.image && usedDetailImages.has(cand.image)) continue;
+            if (cand.image) usedDetailImages.add(cand.image);
+            similarStays.push(cand);
+        }
+
+        // If same-city candidates exhausted all distinct photos for that city, fill remaining slots
+        // with matching property-type stays from other Indian cities so zero photos repeat on the page.
+        if (similarStays.length < 4) {
+            const [crossCityCandidates] = await db.execute(
+                `SELECT
+                     properties.ID,
+                     properties.title,
+                     properties.image,
+                     properties.city,
+                     properties.state,
+                     properties.PROPERTY_TYPE,
+                     properties.price_per_night,
+                     ROUND(COALESCE(AVG(review.RATING), 0), 1) AS avg_rating,
+                     COUNT(review.ID) AS review_count
+                 FROM properties
+                 LEFT JOIN review ON properties.ID = review.property_id
+                 WHERE properties.verification_status = 'approved'
+                   AND properties.ID != ?
+                   AND properties.city != ?
+                 GROUP BY properties.ID
+                 ORDER BY
+                     IF(properties.PROPERTY_TYPE = ?, 1, 0) DESC,
+                     ABS(properties.price_per_night - ?) ASC,
+                     avg_rating DESC
+                 LIMIT 30`,
+                [property.ID, property.city, property.PROPERTY_TYPE, basePrice]
+            );
+            for (const cand of crossCityCandidates) {
+                if (similarStays.length >= 4) break;
+                if (similarStays.some((s) => s.ID === cand.ID)) continue;
+                if (cand.image && usedDetailImages.has(cand.image)) continue;
+                if (cand.image) usedDetailImages.add(cand.image);
+                similarStays.push(cand);
+            }
+        }
+
+        for (const cand of similarCandidates) {
+            if (similarStays.length >= 4) break;
+            if (!similarStays.some((s) => s.ID === cand.ID)) similarStays.push(cand);
+        }
 
         // Step 7: Save in Redis cache for 10 minutes
         const dataToCache = {

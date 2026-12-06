@@ -15,6 +15,8 @@ import db from "./config/db.js";
 import redis from "./config/redis.js";
 import passport from "./config/passport.js";
 import { csrfProtection } from "./middlewares/csrf.js";
+import { getListingsCacheVersion } from "./utils/redisHelpers.js";
+import { HOME_EDITORIAL_PHOTOS, getCityDestinationHero } from "./utils/indianPhotos.js";
 
 import users from "./routes/authentication.js";
 import lists from "./routes/listings.js";
@@ -59,13 +61,17 @@ app.use(
     })
 );
 
-// Allow social link preview crawlers & cross-origin preview cards to render the public OG banner
-app.use("/images/og-cover.png", (req, res, next) => {
+// Allow social link preview crawlers (WhatsApp, X/Twitter, Instagram, LinkedIn) to fetch all public images
+app.use("/images", (req, res, next) => {
     res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
     next();
 });
 
-// Step 4: Serve static files (CSS, JS, images) before sessions run
+// Step 4: Serve static files (long cache for images; cache CSS/JS only in production so local edits apply immediately)
+const assetCacheOpts = process.env.NODE_ENV === "production" ? { maxAge: "7d" } : {};
+app.use("/images", express.static(path.join(__dirname, "public", "images"), { maxAge: "30d", immutable: true }));
+app.use("/css", express.static(path.join(__dirname, "public", "css"), assetCacheOpts));
+app.use("/js", express.static(path.join(__dirname, "public", "js"), assetCacheOpts));
 app.use(express.static(path.join(__dirname, "public")));
 
 // Lightweight health check & crawler rules (skips sessions & rate limiter)
@@ -108,6 +114,30 @@ app.get("/robots.txt", (req, res) => {
 // Ignore browser background probes so they never hit session or route handlers
 app.get("/favicon.ico", (req, res) => res.status(204).end());
 app.use("/.well-known", (req, res) => res.status(204).end());
+
+// Optimize Unsplash & Cloudinary URLs to fast responsive WebP/auto payloads for cards & galleries
+function optImg(rawUrl, width = 640) {
+    if (!rawUrl || typeof rawUrl !== "string") return "/images/india/goa-villa-pool.jpg";
+    const url = rawUrl.trim();
+    if (url.includes("images.unsplash.com/")) {
+        try {
+            const u = new URL(url);
+            u.searchParams.set("auto", "format");
+            u.searchParams.set("fit", "crop");
+            u.searchParams.set("fm", "webp");
+            u.searchParams.set("w", String(width));
+            u.searchParams.set("q", width >= 1000 ? "80" : "74");
+            return u.toString();
+        } catch {
+            return url;
+        }
+    }
+    if (url.includes("res.cloudinary.com/") && url.includes("/upload/") && !url.includes("/upload/f_auto")) {
+        return url.replace("/upload/", `/upload/f_auto,q_auto:good,w_${width},c_limit/`);
+    }
+    return url;
+}
+app.locals.optImg = optImg;
 
 // Initialize safe EJS layout locals early so 429/413/400 error pages never crash navbar/boilerplate
 app.use((req, res, next) => {
@@ -182,10 +212,197 @@ app.use("/admin", adminRoutes);
 app.use("/bookings", bookingRoutes);
 app.use("/", pageRoutes);
 
-// Home page route
-app.get("/", (req, res) => {
-    res.render("index", { title: "Home" });
+// Home page route (Redis-cached live stays, collections, and destinations)
+async function getHomeSavedPropertyIds(user) {
+    if (!user || !user.ID || user.ROLE === "admin") {
+        return new Set();
+    }
+    try {
+        const [rows] = await db.execute(
+            `SELECT property_id FROM wishlists WHERE USER_ID = ?`,
+            [user.ID]
+        );
+        return new Set(rows.map((r) => r.property_id));
+    } catch (err) {
+        console.error("Home wishlist lookup error:", err.message);
+        return new Set();
+    }
+}
+
+async function loadHomeData() {
+    const cacheVersion = await getListingsCacheVersion();
+    const cacheKey = `home:v${cacheVersion}:showcase`;
+
+    try {
+        const cached = await redis.get(cacheKey);
+        if (cached) {
+            return JSON.parse(cached);
+        }
+    } catch (cacheErr) {
+        console.error("Home cache read error (falling back to MySQL):", cacheErr.message);
+    }
+
+    const [propertyRes, statsRes, cityRes] = await Promise.all([
+        db.execute(
+            `SELECT properties.ID,
+                    properties.title,
+                    properties.image,
+                    properties.PROPERTY_TYPE,
+                    properties.city,
+                    properties.state,
+                    properties.price_per_night,
+                    properties.max_guests,
+                    COALESCE(ROUND(AVG(review.RATING), 2), 0) AS avg_rating,
+                    COUNT(review.ID) AS review_count
+             FROM properties
+             LEFT JOIN review ON properties.ID = review.property_id
+             WHERE properties.verification_status = 'approved'
+             GROUP BY properties.ID
+             ORDER BY review_count DESC, avg_rating DESC, properties.created_at DESC
+             LIMIT 120`
+        ),
+        db.execute(
+            `SELECT COUNT(*) AS total_stays,
+                    COUNT(DISTINCT city) AS total_cities
+             FROM properties
+             WHERE verification_status = 'approved'`
+        ),
+        db.execute(
+            `SELECT city,
+                    state,
+                    COUNT(*) AS stay_count,
+                    MIN(price_per_night) AS min_price
+             FROM properties
+             WHERE verification_status = 'approved'
+             GROUP BY city, state
+             ORDER BY stay_count DESC, city ASC
+             LIMIT 8`
+        ),
+    ]);
+
+    const candidateProperties = (propertyRes[0] || []).map((p) => ({
+        ID: p.ID,
+        title: p.title,
+        image: p.image || "/images/india/in-goa_agonda.jpg",
+        PROPERTY_TYPE: p.PROPERTY_TYPE,
+        city: p.city,
+        state: p.state,
+        price_per_night: Number(p.price_per_night || 0),
+        max_guests: Number(p.max_guests || 2),
+        avg_rating: Number(p.avg_rating || 0),
+        review_count: Number(p.review_count || 0),
+    }));
+
+    // Reserve all static editorial photos and destination hero photos first so
+    // NO image repeats anywhere across the homepage DOM (grid + carousels + destinations + collections + founder).
+    const usedImages = new Set(Object.values(HOME_EDITORIAL_PHOTOS));
+    const usedIds = new Set();
+
+    const cityRows = cityRes[0] || [];
+    const topDestinations = cityRows.slice(0, 6).map((row) => {
+        const coverImage = getCityDestinationHero(row.city);
+        usedImages.add(coverImage);
+        return {
+            city: row.city,
+            state: row.state,
+            stayCount: Number(row.stay_count || 0),
+            minPrice: Number(row.min_price || 0),
+            image: coverImage,
+        };
+    });
+
+    // Helper: pick stays with unique IDs and unique images across homepage shelves
+    const pickUnique = (pool, count, predicate = () => true) => {
+        const picked = [];
+        for (const p of pool) {
+            if (picked.length >= count) break;
+            if (!predicate(p)) continue;
+            if (usedIds.has(p.ID) || usedImages.has(p.image)) continue;
+            usedIds.add(p.ID);
+            usedImages.add(p.image);
+            picked.push(p);
+        }
+        return picked;
+    };
+
+    // Primary live filterable pool (16 lightweight stays covering categories, 100% unique images)
+    const allProperties = pickUnique(candidateProperties, 16);
+    const featuredStays = allProperties.slice(0, 8);
+
+    // Villa & Resort carousel (8 distinct stays, zero overlap with live grid)
+    const villaAndResortStays = pickUnique(
+        candidateProperties,
+        8,
+        (p) => p.PROPERTY_TYPE === "villa" || p.PROPERTY_TYPE === "resort"
+    );
+
+    // Boutique Hotels & City Residences carousel (8 distinct stays, zero overlap with grid or villa carousel)
+    const boutiqueAndUrbanStays = pickUnique(
+        candidateProperties,
+        8,
+        (p) => p.PROPERTY_TYPE === "hotel" || p.PROPERTY_TYPE === "apartment" || p.PROPERTY_TYPE === "guesthouse"
+    );
+
+    const statsRow = statsRes[0]?.[0] || {};
+    const homeData = {
+        allProperties,
+        featuredStays,
+        villaAndResortStays,
+        boutiqueAndUrbanStays,
+        topDestinations,
+        stats: {
+            totalStays: Number(statsRow.total_stays || 0),
+            totalCities: Number(statsRow.total_cities || 0),
+        },
+    };
+
+    redis.set(cacheKey, JSON.stringify(homeData), "EX", 300).catch((cacheErr) => {
+        console.error("Home cache write error:", cacheErr.message);
+    });
+
+    return homeData;
+}
+
+app.get("/", async (req, res) => {
+    try {
+        const [homeData, savedPropertyIds] = await Promise.all([
+            loadHomeData(),
+            getHomeSavedPropertyIds(req.user),
+        ]);
+        return res.render("index", {
+            title: "Home",
+            homeData,
+            savedPropertyIds,
+        });
+    } catch (err) {
+        console.error("Home route data load error (rendering fallback):", err.message);
+        return res.render("index", {
+            title: "Home",
+            homeData: {
+                allProperties: [],
+                featuredStays: [],
+                villaAndResortStays: [],
+                boutiqueAndUrbanStays: [],
+                topDestinations: [],
+                stats: { totalStays: 0, totalCities: 0 },
+            },
+            savedPropertyIds: new Set(),
+        });
+    }
 });
+
+// Dev-only error page preview route (automatically disabled in production)
+if (process.env.NODE_ENV !== "production") {
+    app.get("/dev-error/:code", (req, res) => {
+        const code = Number(req.params.code) || 500;
+        return res.status(code).render("pages/error", {
+            title: `${code} Error`,
+            statusCode: code,
+            heading: "",
+            message: "",
+        });
+    });
+}
 
 // Step 12: 404 Not Found handler (runs when no route matched)
 app.use((req, res) => {
