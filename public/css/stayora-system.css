@@ -565,11 +565,39 @@ a.admin-kpi-card:hover,
 .room-thumb-img,
 .summary-room-img,
 .host-cover-wrap,
-.host-gallery-thumb,
-.guest-booking-media {
+.host-gallery-thumb {
     border-radius: 12px !important;
     box-shadow: none !important;
     contain: layout paint;
+}
+
+.guest-booking-media {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    contain: layout paint;
+}
+
+.guest-booking-media::after {
+    background: linear-gradient(180deg, rgba(15, 13, 11, 0.14) 0%, transparent 38%) !important;
+}
+
+.guest-booking-location {
+    color: var(--us-accent) !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+}
+
+.guest-booking-price-box {
+    background-color: var(--us-tint) !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: 12px !important;
+    padding: 10px 16px !important;
+    min-width: 128px;
+}
+
+div.guest-kpi-card:hover {
+    border-color: rgba(31, 27, 22, 0.09) !important;
 }
 
 .show-page .show-host-bar,
@@ -1104,15 +1132,21 @@ a.admin-kpi-card:hover,
     color: var(--us-text-primary) !important;
 }
 
-.has-sliding-thumb > a.is-active span,
 .guest-tab span,
 .admin-tab span,
 .host-bookings-badge {
     font-family: var(--us-font-mono) !important;
     font-size: 11px !important;
-    background-color: var(--us-bg) !important;
+    background-color: rgba(31, 27, 22, 0.06) !important;
     color: var(--us-text-secondary) !important;
-    border-radius: 4px !important;
+    border-radius: 9999px !important;
+}
+
+.has-sliding-thumb > a.is-active span,
+.guest-tab.is-active span,
+.admin-tab.is-active span {
+    background-color: var(--us-accent-soft) !important;
+    color: var(--us-accent) !important;
 }
 
 /* ==========================================================================
@@ -1175,6 +1209,14 @@ a.admin-kpi-card:hover,
 .listing-type::before,
 .similar-stay-type::before {
     display: none !important;
+}
+
+.guest-status-badge {
+    border-radius: 9999px !important;
+    padding: 5px 11px !important;
+    font-weight: 500 !important;
+    text-transform: capitalize !important;
+    box-shadow: 0 2px 8px rgba(15, 14, 12, 0.12) !important;
 }
 
 .host-status-approved,

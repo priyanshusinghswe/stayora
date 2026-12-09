@@ -69,9 +69,12 @@
         } else if (_p.startsWith("/bookings")) {
             _pageStyles.push("booking.css", "show.css");
         } else if (_p.startsWith("/host")) {
+            if (_p.startsWith("/host/bookings")) {
+                _pageStyles.push("guest.css");
+            }
             _pageStyles.push("host.css", "listings.css", "show.css");
         } else if (_p.startsWith("/admin")) {
-            _pageStyles.push("admin.css", "host.css", "show.css");
+            _pageStyles.push("admin.css", "host.css", "listings.css", "show.css");
         } else if (_p.startsWith("/guest")) {
             _pageStyles.push("guest.css", "listings.css");
         } else if (_p.startsWith("/authenticate")) {

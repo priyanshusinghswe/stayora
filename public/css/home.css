@@ -34,8 +34,8 @@
 }
 
 /* Homepage Navbar Refinement:
-   - Remove redundant navbar search pill on / (hero search dock handles search)
-   - Remove animated full-width header box-shadow on scroll for zero 165Hz hitch */
+   - On desktop, the compact navbar search pill smoothly morphs into the sticky header as you scroll past the hero search dock (Airbnb-style scroll transition).
+   - Zero backdrop-filter, GPU-only transform & opacity for butter-smooth 144Hz/165Hz rendering. */
 body:has(.ab-home) {
     background-color: var(--ab-bg);
     color: var(--ab-text-primary);
@@ -49,19 +49,47 @@ body:has(.ab-home) .site-header::before {
     background: #ffffff;
     border-bottom: 1px solid rgba(31, 27, 22, 0.06);
     box-shadow: none;
-    transition: border-color 140ms var(--ab-ease);
+    transition: border-color 180ms var(--ab-ease), box-shadow 220ms var(--ab-ease);
 }
 
 body:has(.ab-home) .site-header.is-scrolled::before {
     background: #ffffff;
-    border-bottom-color: rgba(31, 27, 22, 0.11);
-    box-shadow: none;
+    border-bottom-color: rgba(31, 27, 22, 0.1);
+    box-shadow: 0 2px 14px rgba(31, 27, 22, 0.05);
 }
 
 @media (min-width: 901px) {
     body:has(.ab-home) .navbar {
         max-width: 1360px;
-        padding: 14px 32px;
+        padding: 13px 32px;
+    }
+
+    body:has(.ab-home) .site-header .nav-search {
+        display: flex;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translate3d(0, 14px, 0) scale(0.92);
+        transform-origin: center center;
+        transition:
+            opacity 210ms var(--ab-ease),
+            transform 250ms var(--ab-ease),
+            visibility 0s linear 250ms,
+            border-color 160ms var(--ab-ease),
+            box-shadow 180ms var(--ab-ease);
+    }
+
+    body:has(.ab-home).is-ab-search-compact .site-header .nav-search {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translate3d(0, 0, 0) scale(1);
+        transition:
+            opacity 240ms var(--ab-ease) 40ms,
+            transform 300ms var(--ab-ease) 15ms,
+            visibility 0s linear 0s,
+            border-color 160ms var(--ab-ease),
+            box-shadow 180ms var(--ab-ease);
     }
 }
 
@@ -160,7 +188,19 @@ body:has(.ab-home) .site-header.is-scrolled::before {
     grid-template-columns: 1fr;
     gap: 4px;
     color: var(--ab-text-primary);
-    transition: border-color 150ms var(--ab-ease);
+    transform-origin: center top;
+    transition:
+        border-color 150ms var(--ab-ease),
+        opacity 220ms var(--ab-ease),
+        transform 260ms var(--ab-ease);
+}
+
+@media (min-width: 901px) {
+    body.is-ab-search-compact .ab-search-bar {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0) scale(0.95);
+        pointer-events: none;
+    }
 }
 
 .ab-search-bar:hover {
@@ -232,6 +272,11 @@ body:has(.ab-home) .site-header.is-scrolled::before {
     font-weight: 400;
     line-height: 20px;
     color: var(--ab-text-primary);
+}
+
+.ab-search-input:focus,
+.ab-search-input:focus-visible {
+    outline: none;
 }
 
 .ab-search-input::placeholder {
@@ -348,6 +393,41 @@ body:has(.ab-home) .site-header.is-scrolled::before {
     max-height: 296px;
     overflow-y: auto;
     overscroll-behavior: contain;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(31, 27, 22, 0.15) transparent;
+}
+
+.ab-popover-grid.can-scroll-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000000 0%, #000000 calc(100% - 26px), transparent 100%);
+}
+
+.ab-popover-grid.can-scroll-top {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000000 20px, #000000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000000 20px, #000000 100%);
+}
+
+.ab-popover-grid.can-scroll-top.can-scroll-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000000 20px, #000000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000000 20px, #000000 calc(100% - 26px), transparent 100%);
+}
+
+.ab-popover-grid::-webkit-scrollbar {
+    width: 5px;
+}
+
+.ab-popover-grid::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ab-popover-grid::-webkit-scrollbar-thumb {
+    background-color: rgba(31, 27, 22, 0.14);
+    border-radius: 9999px;
+}
+
+.ab-popover-grid::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(31, 27, 22, 0.28);
 }
 
 .ab-city-opt {
@@ -1455,7 +1535,9 @@ body:has(.ab-home) .site-header.is-scrolled::before {
     .ab-col-img,
     .ab-heart-btn,
     .ab-heart-btn svg,
+    .ab-search-bar,
     .ab-search-popover,
+    body:has(.ab-home) .site-header .nav-search,
     .ab-btn,
     .ab-circle-btn,
     .ab-rail-btn {

@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     syncStickyNavOffset();
     initHeroSearch();
+    initScrollNavbarSearch();
     initCategoryRail();
     initStayCarousels();
 });
@@ -77,6 +78,24 @@ function initHeroSearch() {
 
     if (cityInput && wherePopover) {
         const cityOpts = Array.from(wherePopover.querySelectorAll(".ab-city-opt"));
+        const cityGrid = wherePopover.querySelector(".ab-popover-grid");
+        let cityMaskRaf = 0;
+
+        const syncCityMasks = () => {
+            cityMaskRaf = 0;
+            if (!cityGrid) return;
+            const maxScroll = cityGrid.scrollHeight - cityGrid.clientHeight;
+            cityGrid.classList.toggle("can-scroll-top", cityGrid.scrollTop > 6);
+            cityGrid.classList.toggle("can-scroll-bottom", maxScroll > 6 && cityGrid.scrollTop < maxScroll - 6);
+        };
+
+        const scheduleCityMasks = () => {
+            if (!cityMaskRaf) cityMaskRaf = window.requestAnimationFrame(syncCityMasks);
+        };
+
+        if (cityGrid) {
+            cityGrid.addEventListener("scroll", scheduleCityMasks, { passive: true });
+        }
 
         const filterCities = () => {
             const q = cityInput.value.trim().toLowerCase();
@@ -84,19 +103,24 @@ function initHeroSearch() {
                 const hay = opt.dataset.search || "";
                 opt.hidden = q !== "" && !hay.includes(q);
             }
+            if (cityGrid) cityGrid.scrollTop = 0;
+            scheduleCityMasks();
         };
 
         cityInput.addEventListener("focus", () => {
             filterCities();
             openPanel("where");
+            scheduleCityMasks();
         });
         cityInput.addEventListener("click", () => {
             filterCities();
             openPanel("where");
+            scheduleCityMasks();
         });
         cityInput.addEventListener("input", () => {
             filterCities();
             openPanel("where");
+            scheduleCityMasks();
         });
 
         for (const opt of cityOpts) {
@@ -166,6 +190,63 @@ function initHeroSearch() {
             closeAll();
         }
     });
+}
+
+function initScrollNavbarSearch() {
+    const searchDock = document.querySelector(".ab-search-dock");
+    if (!searchDock) return;
+
+    let rafId = 0;
+    let isCompact = false;
+    let threshold = 92;
+
+    const measureThreshold = () => {
+        const h = searchDock.offsetHeight;
+        threshold = Math.max(68, Math.round(h * 0.85));
+    };
+
+    const syncCompactState = () => {
+        rafId = 0;
+        if (window.innerWidth < 901) {
+            if (isCompact) {
+                isCompact = false;
+                document.body.classList.remove("is-ab-search-compact");
+                document.dispatchEvent(new CustomEvent("stayora:navbar-search-hide"));
+            }
+            return;
+        }
+
+        const y = window.scrollY || 0;
+        const nextCompact = isCompact ? y > Math.max(24, threshold - 24) : y > threshold;
+        if (nextCompact === isCompact) return;
+
+        isCompact = nextCompact;
+        document.body.classList.toggle("is-ab-search-compact", isCompact);
+
+        if (isCompact) {
+            document.dispatchEvent(new CustomEvent("stayora:popover-open", { detail: { source: "scroll-compact" } }));
+        } else {
+            document.dispatchEvent(new CustomEvent("stayora:navbar-search-hide"));
+        }
+    };
+
+    const onScroll = () => {
+        if (!rafId) {
+            rafId = window.requestAnimationFrame(syncCompactState);
+        }
+    };
+
+    measureThreshold();
+    syncCompactState();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener(
+        "resize",
+        () => {
+            measureThreshold();
+            onScroll();
+        },
+        { passive: true }
+    );
 }
 
 function initCategoryRail() {

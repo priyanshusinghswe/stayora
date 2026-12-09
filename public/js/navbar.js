@@ -123,127 +123,41 @@ document.addEventListener("DOMContentLoaded", () => {
     const navProfileMenu = document.getElementById("navProfileMenu");
 
     if (navProfile && navProfileTrigger && navProfileMenu) {
-        const profilePill = document.createElement("span");
-        profilePill.className = "nav-profile-liquid-pill";
-        profilePill.setAttribute("aria-hidden", "true");
-        navProfileMenu.prepend(profilePill);
-
         const profileItems = Array.from(navProfileMenu.querySelectorAll(".nav-profile-item"));
-        let activeProfileItem = null;
-        let dragStartItem = null;
-        let isProfileDragging = false;
-        let stretchTimer = null;
         let profileCloseTimer = null;
+        let profileMaskRaf = 0;
+        let profileScrollTimer = null;
+        let profileOpenedByHoverAt = 0;
 
-        const clearProfileLiquid = () => {
-            profilePill.style.opacity = "0";
-            profilePill.classList.remove("is-dragging", "is-stretching", "is-danger");
-            profileItems.forEach((item) => item.classList.remove("is-liquid-active"));
-            activeProfileItem = null;
+        const syncProfileScrollMasks = () => {
+            profileMaskRaf = 0;
+            const maxScroll = navProfileMenu.scrollHeight - navProfileMenu.clientHeight;
+            navProfileMenu.classList.toggle("can-scroll-top", navProfileMenu.scrollTop > 6);
+            navProfileMenu.classList.toggle(
+                "can-scroll-bottom",
+                maxScroll > 6 && navProfileMenu.scrollTop < maxScroll - 6
+            );
         };
 
-        const glideProfilePillTo = (target, stretch = true) => {
-            if (!target) return;
-            const menuRect = navProfileMenu.getBoundingClientRect();
-            const itemRect = target.getBoundingClientRect();
-            if (menuRect.width === 0 || itemRect.height === 0) return;
+        const scheduleProfileMasks = () => {
+            if (!profileMaskRaf) {
+                profileMaskRaf = window.requestAnimationFrame(syncProfileScrollMasks);
+            }
+        };
 
-            const top = itemRect.top - menuRect.top;
-            const left = itemRect.left - menuRect.left;
-            const isDanger = target.classList.contains("nav-profile-logout");
-            const changed = activeProfileItem && activeProfileItem !== target;
-
-            profileItems.forEach((item) => {
-                item.classList.toggle("is-liquid-active", item === target);
-            });
-            activeProfileItem = target;
-
-            profilePill.classList.toggle("is-danger", isDanger);
-            profilePill.style.width = `${itemRect.width}px`;
-            profilePill.style.height = `${itemRect.height}px`;
-            profilePill.style.opacity = "1";
-
-            if (stretch && changed) {
-                profilePill.classList.add("is-stretching");
-                profilePill.style.transform = `translate3d(${left}px, ${top}px, 0) scaleY(1.07) scaleX(0.985)`;
-                if (stretchTimer) window.clearTimeout(stretchTimer);
-                stretchTimer = window.setTimeout(() => {
-                    profilePill.classList.remove("is-stretching");
-                    profilePill.style.transform = `translate3d(${left}px, ${top}px, 0) scale(1)`;
-                    stretchTimer = null;
+        navProfileMenu.addEventListener(
+            "scroll",
+            () => {
+                scheduleProfileMasks();
+                navProfileMenu.classList.add("is-scrolling");
+                if (profileScrollTimer) window.clearTimeout(profileScrollTimer);
+                profileScrollTimer = window.setTimeout(() => {
+                    navProfileMenu.classList.remove("is-scrolling");
+                    profileScrollTimer = null;
                 }, 130);
-            } else {
-                const dragScale = isProfileDragging ? " scale(1.015)" : " scale(1)";
-                profilePill.style.transform = `translate3d(${left}px, ${top}px, 0)${dragScale}`;
-            }
-        };
-
-        profileItems.forEach((item) => {
-            item.addEventListener("pointerenter", () => glideProfilePillTo(item, true));
-            item.addEventListener("focus", () => glideProfilePillTo(item, false));
-        });
-
-        let profileMenuRect = null;
-        let profileMoveRaf = 0;
-        let profileLastEvent = null;
-
-        navProfileMenu.addEventListener("pointerenter", () => {
-            profileMenuRect = navProfileMenu.getBoundingClientRect();
-        }, { passive: true });
-
-        navProfileMenu.addEventListener("pointermove", (event) => {
-            if (!isProfileDragging) return;
-            profileLastEvent = event;
-            if (profileMoveRaf) return;
-            profileMoveRaf = window.requestAnimationFrame(() => {
-                profileMoveRaf = 0;
-                const ev = profileLastEvent;
-                if (!ev) return;
-                const hitEl = document.elementFromPoint(ev.clientX, ev.clientY);
-                const hitItem = hitEl ? hitEl.closest(".nav-profile-item") : null;
-                if (hitItem && navProfileMenu.contains(hitItem) && hitItem !== activeProfileItem) {
-                    glideProfilePillTo(hitItem, true);
-                }
-            });
-        }, { passive: true });
-
-        navProfileMenu.addEventListener("pointerdown", (event) => {
-            isProfileDragging = true;
-            dragStartItem = event.target.closest(".nav-profile-item");
-            profilePill.classList.add("is-dragging");
-            if (dragStartItem) {
-                glideProfilePillTo(dragStartItem, false);
-            }
-        });
-
-        window.addEventListener("pointerup", (event) => {
-            if (!isProfileDragging) return;
-            isProfileDragging = false;
-            profilePill.classList.remove("is-dragging");
-
-            const hitEl = document.elementFromPoint(event.clientX, event.clientY);
-            const hitItem = hitEl ? hitEl.closest(".nav-profile-item") : null;
-            const startedOn = dragStartItem;
-            dragStartItem = null;
-
-            if (hitItem && navProfileMenu.contains(hitItem) && hitItem !== startedOn) {
-                hitItem.click();
-            } else if (activeProfileItem) {
-                glideProfilePillTo(activeProfileItem, false);
-            }
-        });
-
-        navProfileMenu.addEventListener("pointerleave", () => {
-            profileMenuRect = null;
-            if (profileMoveRaf) {
-                window.cancelAnimationFrame(profileMoveRaf);
-                profileMoveRaf = 0;
-            }
-            navProfileMenu.style.setProperty("--pm-opacity", "0");
-            if (!isProfileDragging) {
-                clearProfileLiquid();
-            }
-        }, { passive: true });
+            },
+            { passive: true }
+        );
 
         const cancelProfileClose = () => {
             if (profileCloseTimer) {
@@ -258,12 +172,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.dispatchEvent(new CustomEvent("stayora:popover-open", { detail: { source: "profile" } }));
                 navProfile.classList.add("is-open");
                 navProfileTrigger.setAttribute("aria-expanded", "true");
+                scheduleProfileMasks();
             }
         };
 
         const closeProfile = () => {
             cancelProfileClose();
-            clearProfileLiquid();
             if (!navProfile.classList.contains("is-open")) return;
             navProfile.classList.remove("is-open");
             navProfileTrigger.setAttribute("aria-expanded", "false");
@@ -273,7 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
             cancelProfileClose();
             profileCloseTimer = window.setTimeout(() => {
                 closeProfile();
-            }, 140);
+            }, 160);
         };
 
         const isDesktopHover = () =>
@@ -283,6 +197,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         navProfile.addEventListener("pointerenter", () => {
             if (isDesktopHover()) {
+                if (!navProfile.classList.contains("is-open")) {
+                    profileOpenedByHoverAt = Date.now();
+                }
                 openProfile();
             }
         });
@@ -297,22 +214,62 @@ document.addEventListener("DOMContentLoaded", () => {
             event.preventDefault();
             event.stopPropagation();
             if (navProfile.classList.contains("is-open")) {
+                if (Date.now() - profileOpenedByHoverAt < 400) {
+                    profileOpenedByHoverAt = 0;
+                    return;
+                }
                 closeProfile();
             } else {
+                profileOpenedByHoverAt = 0;
                 openProfile();
             }
         });
+
+        const focusProfileItem = (idx) => {
+            if (profileItems.length === 0) return;
+            const target = profileItems[(idx + profileItems.length) % profileItems.length];
+            if (target) {
+                target.focus();
+                target.scrollIntoView({ block: "nearest", behavior: "smooth" });
+            }
+        };
 
         navProfileTrigger.addEventListener("keydown", (event) => {
             if (event.key === "ArrowDown") {
                 event.preventDefault();
                 openProfile();
-                const firstItem = navProfileMenu.querySelector(".nav-profile-item");
-                if (firstItem) firstItem.focus();
+                focusProfileItem(0);
+            } else if (event.key === "ArrowUp") {
+                event.preventDefault();
+                openProfile();
+                focusProfileItem(profileItems.length - 1);
             } else if (event.key === "Escape") {
                 closeProfile();
             }
         });
+
+        navProfileMenu.addEventListener("keydown", (event) => {
+            const currentIdx = profileItems.indexOf(document.activeElement);
+            if (event.key === "ArrowDown") {
+                event.preventDefault();
+                focusProfileItem(currentIdx + 1);
+            } else if (event.key === "ArrowUp") {
+                event.preventDefault();
+                focusProfileItem(currentIdx <= 0 ? profileItems.length - 1 : currentIdx - 1);
+            } else if (event.key === "Home") {
+                event.preventDefault();
+                focusProfileItem(0);
+            } else if (event.key === "End") {
+                event.preventDefault();
+                focusProfileItem(profileItems.length - 1);
+            } else if (event.key === "Escape") {
+                event.preventDefault();
+                closeProfile();
+                navProfileTrigger.focus();
+            }
+        });
+
+        window.addEventListener("resize", scheduleProfileMasks, { passive: true });
 
         document.addEventListener("stayora:popover-open", (event) => {
             if (event.detail && event.detail.source !== "profile") {
@@ -345,59 +302,40 @@ document.addEventListener("DOMContentLoaded", () => {
         const emptyEl = document.getElementById("navPopoverEmpty");
         const queryEl = document.getElementById("navPopoverQuery");
         let activeIndex = -1;
-        let activeSearchPillItem = null;
-        let searchPillStretchTimer = null;
+        let scrollMaskRaf = 0;
+        let scrollCalmTimer = null;
 
-        let searchLiquidPill = null;
-        if (popoverList) {
-            searchLiquidPill = document.createElement("span");
-            searchLiquidPill.className = "nav-popover-liquid-pill";
-            searchLiquidPill.setAttribute("aria-hidden", "true");
-            popoverList.prepend(searchLiquidPill);
-        }
-
-        const clearSearchLiquidPill = () => {
-            if (!searchLiquidPill) return;
-            searchLiquidPill.style.opacity = "0";
-            searchLiquidPill.classList.remove("is-stretching");
-            activeSearchPillItem = null;
+        const syncScrollMasks = () => {
+            scrollMaskRaf = 0;
+            if (!popoverList) return;
+            const maxScroll = popoverList.scrollHeight - popoverList.clientHeight;
+            const canTop = popoverList.scrollTop > 6;
+            const canBottom = maxScroll > 6 && popoverList.scrollTop < maxScroll - 6;
+            popoverList.classList.toggle("can-scroll-top", canTop);
+            popoverList.classList.toggle("can-scroll-bottom", canBottom);
+            searchPopover.classList.toggle("is-scrolled-top", canTop);
         };
 
-        const glideSearchPillTo = (target, stretch = true) => {
-            if (!searchLiquidPill || !target || target.hidden) return;
-            if (target.offsetWidth === 0 || target.offsetHeight === 0) return;
-
-            const left = target.offsetLeft;
-            const top = target.offsetTop;
-            const changed = activeSearchPillItem && activeSearchPillItem !== target;
-            activeSearchPillItem = target;
-
-            searchLiquidPill.style.width = `${target.offsetWidth}px`;
-            searchLiquidPill.style.height = `${target.offsetHeight}px`;
-            searchLiquidPill.style.opacity = "1";
-
-            if (stretch && changed) {
-                searchLiquidPill.classList.add("is-stretching");
-                searchLiquidPill.style.transform = `translate3d(${left}px, ${top}px, 0) scaleY(1.06) scaleX(0.985)`;
-                if (searchPillStretchTimer) window.clearTimeout(searchPillStretchTimer);
-                searchPillStretchTimer = window.setTimeout(() => {
-                    searchLiquidPill.classList.remove("is-stretching");
-                    searchLiquidPill.style.transform = `translate3d(${left}px, ${top}px, 0) scale(1)`;
-                    searchPillStretchTimer = null;
-                }, 130);
-            } else {
-                searchLiquidPill.style.transform = `translate3d(${left}px, ${top}px, 0) scale(1)`;
+        const scheduleScrollMasks = () => {
+            if (!scrollMaskRaf) {
+                scrollMaskRaf = window.requestAnimationFrame(syncScrollMasks);
             }
         };
 
-        // No cursor-following sheen glow on search input or popover for crisp, calm chrome
-
         if (popoverList) {
-            popoverList.addEventListener("pointerleave", () => {
-                if (activeIndex < 0) {
-                    clearSearchLiquidPill();
-                }
-            });
+            popoverList.addEventListener(
+                "scroll",
+                () => {
+                    scheduleScrollMasks();
+                    popoverList.classList.add("is-scrolling");
+                    if (scrollCalmTimer) window.clearTimeout(scrollCalmTimer);
+                    scrollCalmTimer = window.setTimeout(() => {
+                        popoverList.classList.remove("is-scrolling");
+                        scrollCalmTimer = null;
+                    }, 130);
+                },
+                { passive: true }
+            );
         }
 
         const getVisibleItems = () => items.filter((item) => !item.hidden);
@@ -410,15 +348,13 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             if (visible.length === 0 || nextIndex < 0) {
                 activeIndex = -1;
-                clearSearchLiquidPill();
                 return;
             }
             activeIndex = (nextIndex + visible.length) % visible.length;
             const current = visible[activeIndex];
             current.classList.add("is-active");
             current.setAttribute("aria-selected", "true");
-            current.scrollIntoView({ block: "nearest" });
-            glideSearchPillTo(current, true);
+            current.scrollIntoView({ block: "nearest", behavior: "smooth" });
         };
 
         const filterCities = () => {
@@ -433,7 +369,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             if (kickerEl) {
-                kickerEl.textContent = q ? "Matching Destinations" : "Popular Destinations";
+                kickerEl.textContent = q ? "Matching destinations" : "Popular destinations";
             }
             if (countEl) {
                 countEl.textContent =
@@ -444,7 +380,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 queryEl.textContent = searchInput.value.trim();
             }
 
+            if (popoverList) {
+                popoverList.scrollTop = 0;
+            }
             setActiveIndex(-1);
+            scheduleScrollMasks();
         };
 
         const openPopover = () => {
@@ -454,6 +394,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.dispatchEvent(new CustomEvent("stayora:popover-open", { detail: { source: "navbar" } }));
                 searchForm.classList.add("is-open");
                 searchInput.setAttribute("aria-expanded", "true");
+                scheduleScrollMasks();
             }
         };
 
@@ -462,12 +403,18 @@ document.addEventListener("DOMContentLoaded", () => {
             searchForm.classList.remove("is-open");
             searchInput.setAttribute("aria-expanded", "false");
             setActiveIndex(-1);
-            clearSearchLiquidPill();
         };
 
         document.addEventListener("stayora:popover-open", (event) => {
             if (event.detail && event.detail.source !== "navbar") {
                 closePopover();
+            }
+        });
+
+        document.addEventListener("stayora:navbar-search-hide", () => {
+            closePopover();
+            if (document.activeElement === searchInput) {
+                searchInput.blur();
             }
         });
 
@@ -513,8 +460,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         for (const item of items) {
-            item.addEventListener("pointerenter", () => glideSearchPillTo(item, true));
-            item.addEventListener("focus", () => glideSearchPillTo(item, false));
             item.addEventListener("click", () => {
                 searchInput.value = item.dataset.city || "";
                 closePopover();

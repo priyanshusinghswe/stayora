@@ -461,9 +461,11 @@
                 }
 
                 const left = target.offsetLeft;
+                const top = target.offsetTop;
                 const width = target.offsetWidth;
                 const height = target.offsetHeight;
 
+                thumb.style.top = `${top}px`;
                 thumb.style.width = `${width}px`;
                 thumb.style.height = `${height}px`;
                 thumb.style.transform = `translate3d(${left}px, 0, 0)`;
