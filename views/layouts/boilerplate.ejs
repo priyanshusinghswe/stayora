@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <% if (typeof googleTagId !== "undefined" && googleTagId) { %>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=<%= encodeURIComponent(googleTagId) %>"></script>
+    <script src="/js/google-tag.js<%= (typeof assetVersion !== 'undefined' && assetVersion) ? `?v=${assetVersion}` : '' %>" data-ga-id="<%= googleTagId %>"></script>
+    <% } %>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <%
@@ -45,6 +49,21 @@
     <meta name="twitter:description" content="<%= _pageDesc %>">
     <meta name="twitter:image" content="<%= _pageImg %>">
     <meta name="twitter:image:alt" content="<%= _pageTitle %>">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Stayora",
+        "url": "https://bookstayora.in",
+        "logo": "https://bookstayora.in/images/favicon.svg",
+        "email": "support@bookstayora.in",
+        "sameAs": [
+            "https://www.linkedin.com/company/bookstayora",
+            "https://www.instagram.com/bookstayora"
+        ]
+    }
+    </script>
 
     <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=4">
     <link rel="apple-touch-icon" href="/images/favicon.svg?v=4">

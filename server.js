@@ -51,9 +51,40 @@ app.use(
         contentSecurityPolicy: {
             useDefaults: true,
             directives: {
-                "img-src": ["'self'", "data:", "https://images.unsplash.com", "https://res.cloudinary.com", "https://tile.openstreetmap.org"],
+                "script-src": [
+                    "'self'",
+                    "https://www.googletagmanager.com",
+                    "https://www.google-analytics.com",
+                    "https://www.googleadservices.com",
+                    "https://googleads.g.doubleclick.net",
+                ],
+                "connect-src": [
+                    "'self'",
+                    "https://www.googletagmanager.com",
+                    "https://www.google-analytics.com",
+                    "https://*.google-analytics.com",
+                    "https://*.analytics.google.com",
+                    "https://www.googleadservices.com",
+                    "https://googleads.g.doubleclick.net",
+                    "https://stats.g.doubleclick.net",
+                ],
+                "img-src": [
+                    "'self'",
+                    "data:",
+                    "https://images.unsplash.com",
+                    "https://res.cloudinary.com",
+                    "https://tile.openstreetmap.org",
+                    "https://www.googletagmanager.com",
+                    "https://www.google-analytics.com",
+                    "https://*.google-analytics.com",
+                    "https://www.googleadservices.com",
+                    "https://googleads.g.doubleclick.net",
+                    "https://www.google.com",
+                    "https://www.google.co.in",
+                ],
                 "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
                 "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
+                "frame-src": ["'self'", "https://www.googletagmanager.com", "https://td.doubleclick.net"],
                 "frame-ancestors": ["'self'"],
                 "upgrade-insecure-requests": process.env.NODE_ENV === "production" ? [] : null,
             },
@@ -94,6 +125,7 @@ function computeAssetVersion() {
 }
 const ASSET_VERSION = computeAssetVersion();
 app.locals.assetVersion = ASSET_VERSION;
+app.locals.googleTagId = (process.env.GOOGLE_TAG_ID || (process.env.NODE_ENV === "production" ? "G-7HZXW3W9Z0" : "")).trim();
 app.get("/health", (req, res) => res.status(200).json({ status: "ok" }));
 app.get("/robots.txt", (req, res) => {
     res.type("text/plain").send(
