@@ -53,17 +53,36 @@ function clearGatewayError() {
 function showProcessing(title, sub) {
     if (processingTitle && title) processingTitle.textContent = title;
     if (processingSub && sub) processingSub.textContent = sub;
-    if (processingOverlay) processingOverlay.classList.remove("is-hidden");
+    if (processingOverlay) {
+        processingOverlay.setAttribute("aria-hidden", "false");
+        processingOverlay.classList.add("is-open");
+    }
 }
 
 function hideProcessing() {
-    if (processingOverlay) processingOverlay.classList.add("is-hidden");
+    if (processingOverlay) {
+        processingOverlay.classList.remove("is-open");
+        processingOverlay.setAttribute("aria-hidden", "true");
+    }
+}
+
+function openCancelModal() {
+    if (!cancelModal) return;
+    cancelModal.setAttribute("aria-hidden", "false");
+    cancelModal.classList.add("is-open");
+}
+
+function closeCancelModal() {
+    if (!cancelModal) return;
+    cancelModal.classList.remove("is-open");
+    cancelModal.setAttribute("aria-hidden", "true");
 }
 
 function setPayButtonLoading(loading, labelText) {
     isRazorpayBusy = loading;
     if (!payWithRazorpayBtn) return;
     payWithRazorpayBtn.disabled = loading || sessionExpired;
+    payWithRazorpayBtn.classList.toggle("is-loading", loading);
     if (payWithRazorpayLabel) {
         payWithRazorpayLabel.textContent = labelText || `Pay ₹${totalFormatted} with Razorpay`;
     }
@@ -212,6 +231,7 @@ async function startRazorpayCheckout() {
                 color: "#1b4d7e",
             },
             handler: async function (response) {
+                document.body.classList.remove("is-rzp-open");
                 showProcessing(
                     "Verifying your payment",
                     "Please keep this window open while Stayora confirms your payment and generates your voucher."
@@ -264,6 +284,7 @@ async function startRazorpayCheckout() {
             },
             modal: {
                 ondismiss: function () {
+                    document.body.classList.remove("is-rzp-open");
                     setPayButtonLoading(false);
                 },
             },
@@ -272,6 +293,7 @@ async function startRazorpayCheckout() {
         const rzp = new window.Razorpay(options);
 
         rzp.on("payment.failed", function (failEvent) {
+            document.body.classList.remove("is-rzp-open");
             const desc =
                 failEvent?.error?.description ||
                 "Payment was not completed. You can retry or switch to Pay on Arrival.";
@@ -279,9 +301,13 @@ async function startRazorpayCheckout() {
             setPayButtonLoading(false);
         });
 
-        setPayButtonLoading(true, "Waiting for Razorpay checkout...");
-        rzp.open();
+        setPayButtonLoading(true, "Opening Razorpay checkout...");
+        document.body.classList.add("is-rzp-open");
+        window.requestAnimationFrame(() => {
+            rzp.open();
+        });
     } catch {
+        document.body.classList.remove("is-rzp-open");
         showGatewayError("Network error while connecting to Stayora. Please check your connection and try again.");
         setPayButtonLoading(false);
     }
@@ -314,7 +340,10 @@ if (confirmForm) {
             return;
         }
 
-        if (confirmPoaBtn) confirmPoaBtn.disabled = true;
+        if (confirmPoaBtn) {
+            confirmPoaBtn.disabled = true;
+            confirmPoaBtn.classList.add("is-loading");
+        }
         if (payWithRazorpayBtn) payWithRazorpayBtn.disabled = true;
         showProcessing(
             "Confirming your reservation",
@@ -325,27 +354,23 @@ if (confirmForm) {
 
 // 5. Cancel Checkout Modal
 if (openCancelBtn && cancelModal) {
-    openCancelBtn.addEventListener("click", () => {
-        cancelModal.classList.remove("is-hidden");
-    });
+    openCancelBtn.addEventListener("click", openCancelModal);
 }
 
 if (stayOnCheckoutBtn && cancelModal) {
-    stayOnCheckoutBtn.addEventListener("click", () => {
-        cancelModal.classList.add("is-hidden");
-    });
+    stayOnCheckoutBtn.addEventListener("click", closeCancelModal);
 }
 
 if (cancelModal) {
     cancelModal.addEventListener("click", (event) => {
         if (event.target === cancelModal) {
-            cancelModal.classList.add("is-hidden");
+            closeCancelModal();
         }
     });
 
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !cancelModal.classList.contains("is-hidden")) {
-            cancelModal.classList.add("is-hidden");
+        if (event.key === "Escape" && cancelModal.classList.contains("is-open")) {
+            closeCancelModal();
         }
     });
 }

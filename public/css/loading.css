@@ -14,6 +14,7 @@
     flex-shrink: 0;
     color: currentColor;
     vertical-align: middle;
+    transform: translateZ(0);
 }
 
 .stayora-spinner-sm {
@@ -32,6 +33,7 @@
     position: absolute;
     inset: 0;
     opacity: 0.16;
+    will-change: opacity;
     animation: stayoraSpinnerFade 0.96s linear infinite;
 }
 
@@ -137,6 +139,7 @@
     opacity: 0;
     pointer-events: none;
     transform: translate3d(-50%, -8px, 0);
+    will-change: transform, opacity;
     transition:
         opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
         transform 260ms cubic-bezier(0.22, 1, 0.36, 1);

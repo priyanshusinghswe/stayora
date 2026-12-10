@@ -94,6 +94,7 @@ body {
     background-color: var(--st-shell-bg);
     border-bottom: 1px solid var(--st-border);
     overflow: hidden;
+    contain: layout paint;
 }
 
 /* 2. Top Utility Header Bar */
@@ -179,13 +180,16 @@ body {
 .st-timer-box {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
+    min-width: 78px;
     padding: 6px 10px;
     border-radius: 8px;
     background-color: var(--st-inset-bg);
     border: 1px solid var(--st-border);
     color: var(--st-text);
     font-weight: 500;
+    contain: layout style;
 }
 
 .st-timer-val.is-warning {
@@ -722,8 +726,35 @@ body {
 }
 
 .st-cta:disabled {
-    opacity: 0.56;
+    opacity: 0.72;
     cursor: not-allowed;
+}
+
+.st-btn-spinner {
+    display: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.34);
+    border-top-color: #ffffff;
+    flex-shrink: 0;
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.st-cta.is-loading .st-btn-spinner {
+    display: inline-block;
+    animation: stSpin 0.65s linear infinite;
+}
+
+.st-cta.is-loading .st-cta-icon {
+    display: none;
+}
+
+body.is-rzp-open .st-cta,
+body.is-rzp-open .st-cancel-btn,
+body.is-rzp-open .st-method-card {
+    transition: none !important;
 }
 
 .st-voucher-note {
@@ -829,11 +860,23 @@ body {
     position: fixed;
     inset: 0;
     z-index: 50;
-    background-color: rgba(31, 27, 22, 0.45);
+    background-color: rgba(31, 27, 22, 0.44);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms var(--st-ease), visibility 0s linear 180ms;
+    will-change: opacity;
+}
+
+.st-modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 180ms var(--st-ease), visibility 0s linear 0s;
 }
 
 .st-modal {
@@ -842,20 +885,17 @@ body {
     background-color: var(--st-shell-bg);
     border: 1px solid var(--st-border-strong);
     border-radius: 16px;
-    box-shadow: 0 24px 48px rgba(31, 27, 22, 0.16);
+    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16);
     overflow: hidden;
-    animation: stModalIn 200ms var(--st-ease) both;
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+    transition: transform 200ms var(--st-ease), opacity 180ms var(--st-ease);
+    will-change: transform, opacity;
 }
 
-@keyframes stModalIn {
-    from {
-        opacity: 0;
-        transform: translate3d(0, 8px, 0) scale(0.98);
-    }
-    to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-    }
+.st-modal-backdrop.is-open .st-modal {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
 }
 
 .st-modal-head {
@@ -950,7 +990,9 @@ body {
     border: 2.5px solid var(--st-accent-soft);
     border-top-color: var(--st-accent);
     border-radius: 50%;
-    animation: stSpin 0.75s linear infinite;
+    transform: translateZ(0);
+    will-change: transform;
+    animation: stSpin 0.68s linear infinite;
 }
 
 @keyframes stSpin {
@@ -1059,7 +1101,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .st-modal-backdrop,
     .st-modal,
+    .st-btn-spinner,
+    .st-spinner,
     .st-cta,
     .st-cancel-btn,
     .st-btn-primary-sm,

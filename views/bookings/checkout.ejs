@@ -9,6 +9,11 @@
     <meta name="theme-color" content="#ffffff">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <% if (razorpayEnabled) { %>
+        <link rel="preconnect" href="https://checkout.razorpay.com" crossorigin>
+        <link rel="preconnect" href="https://api.razorpay.com" crossorigin>
+        <link rel="dns-prefetch" href="https://lumberjack.razorpay.com">
+    <% } %>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/checkout.css<%= _v %>">
 </head>
@@ -203,7 +208,8 @@
                                         </div>
 
                                         <button type="button" id="payWithRazorpayBtn" class="st-cta">
-                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <span class="st-btn-spinner" aria-hidden="true"></span>
+                                            <svg class="st-cta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                 <rect x="4" y="11" width="16" height="10" rx="2"></rect>
                                                 <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
                                             </svg>
@@ -266,7 +272,8 @@
                                     </p>
 
                                     <button type="submit" id="confirmPoaBtn" class="st-cta st-cta-secondary">
-                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <span class="st-btn-spinner" aria-hidden="true"></span>
+                                        <svg class="st-cta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                             <path d="M9 12l2 2 4-4"></path>
                                             <circle cx="12" cy="12" r="9"></circle>
                                         </svg>
@@ -298,7 +305,7 @@
     </div>
 
     <!-- Processing Overlay Modal -->
-    <div id="processingOverlay" class="st-modal-backdrop is-hidden" role="status" aria-live="polite">
+    <div id="processingOverlay" class="st-modal-backdrop" role="status" aria-live="polite" aria-hidden="true">
         <div class="st-modal st-processing-card">
             <div class="st-spinner" aria-hidden="true"></div>
             <div id="processingTitle" class="st-processing-title">Confirming your reservation</div>
@@ -308,7 +315,7 @@
     </div>
 
     <!-- Cancel Checkout Confirmation Modal -->
-    <div id="cancelModal" class="st-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+    <div id="cancelModal" class="st-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle" aria-hidden="true">
         <div class="st-modal">
             <div class="st-modal-head">
                 <h3 id="cancelModalTitle">Cancel checkout?</h3>
