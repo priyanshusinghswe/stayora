@@ -14,27 +14,29 @@ const FONT_MONO =
 
 const TOKENS = {
     primary: "#1b4d7e",
-    primaryFocus: "#153e66",
-    primaryOnDark: "#d7bd8f",
-    ink: "#1f1b16",
-    bodyOnDark: "#fdfbf7",
-    bodyMuted: "#cfc6b8",
-    inkMuted80: "#5e554a",
-    inkMuted48: "#7b7266",
-    dividerSoft: "#efeae1",
-    hairline: "#e5dfd5",
-    canvas: "#fdfbf7",
-    canvasParchment: "#f7f4ee",
-    surfacePearl: "#efe9df",
+    primaryFocus: "#143b61",
+    primaryOnDark: "#7dd3fc",
+    ink: "#0f172a",
+    bodyOnDark: "#ffffff",
+    bodyMuted: "#cbd5e1",
+    inkMuted80: "#334155",
+    inkMuted48: "#64748b",
+    dividerSoft: "#eef2f7",
+    hairline: "#e2e8f0",
+    canvas: "#ffffff",
+    canvasParchment: "#f4f7fb",
+    surfacePearl: "#f8fafc",
     surfaceNav: "#1b4d7e",
-    surfaceTile1: "#1f1b16",
-    surfaceTileBorder: "#362f28",
-    surfaceTile2: "#26211c",
-    surfaceTile3: "#1b1713",
+    surfaceTile1: "#0f172a",
+    surfaceTileBorder: "#1e293b",
+    surfaceTile2: "#1e293b",
+    surfaceTile3: "#0f172a",
     surfaceBlack: "#1b4d7e",
-    onPrimary: "#fdfbf7",
-    onDark: "#fdfbf7",
-    goldSoft: "#ecdbb7",
+    onPrimary: "#ffffff",
+    onDark: "#ffffff",
+    goldSoft: "#e0f2fe",
+    emerald: "#059669",
+    emeraldSoft: "#ecfdf5",
 };
 
 function escapeHtml(value) {
@@ -247,7 +249,7 @@ function renderEmailLayout({
                         <td class="email-nav" height="52" style="background-color: ${TOKENS.surfaceNav}; padding: 0 32px; height: 52px;">
                             <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
                                 <tr>
-                                    <td align="left" valign="middle" style="font-family: ${FONT_DISPLAY}; font-size: 18px; font-weight: 400; line-height: 20px; letter-spacing: 0.01em; color: ${TOKENS.goldSoft};">
+                                    <td align="left" valign="middle" style="font-family: ${FONT_TEXT}; font-size: 18px; font-weight: 700; line-height: 20px; letter-spacing: -0.02em; color: #ffffff;">
                                         Stayora
                                     </td>
                                     ${safeNavStatus ? `
@@ -385,57 +387,117 @@ export const sendOtpEmail = async (toEmail, otp, refCode = "") => {
 };
 
 export const sendBookingConfirmation = async (toEmail, booking) => {
+    const shortRef = buildShortBookingRef(booking.bookingId);
     const safe = {
         bookingId: escapeHtml(booking.bookingId),
+        shortRef: escapeHtml(shortRef),
         hotelName: escapeHtml(booking.hotelName),
+        city: booking.city ? escapeHtml(booking.city) : "",
         address: booking.address ? escapeHtml(booking.address) : "",
         directionsUrl: booking.directionsUrl ? escapeHtml(booking.directionsUrl) : "",
         roomType: escapeHtml(booking.roomType),
         roomsCount: escapeHtml(booking.roomsCount || 1),
-        checkIn: escapeHtml(booking.checkIn),
-        checkOut: escapeHtml(booking.checkOut),
-        guests: escapeHtml(booking.guests),
-        totalPrice: escapeHtml(booking.totalPrice),
-        hostName: escapeHtml(booking.hostName),
-        hostEmail: escapeHtml(booking.hostEmail),
+        guests: escapeHtml(booking.guests || 1),
+        checkIn: escapeHtml(booking.checkInDisplay || booking.checkIn),
+        checkOut: escapeHtml(booking.checkOutDisplay || booking.checkOut),
+        checkInTime: escapeHtml(booking.checkInTime || "12:00 PM"),
+        checkOutTime: escapeHtml(booking.checkOutTime || "11:00 AM"),
+        totalPrice: escapeHtml(Number(booking.totalPrice || 0).toLocaleString("en-IN")),
+        hostName: escapeHtml(booking.hostName || "Stayora Host"),
+        hostEmail: escapeHtml(booking.hostEmail || getSupportEmail()),
+        policy: escapeHtml(
+            booking.cancellationPolicy || "Flexible: Free cancellation up to 24 hours before check-in."
+        ),
     };
+    const rawImg = String(booking.propertyImage || "").trim();
+    const safePropertyImg = /^https?:\/\//i.test(rawImg) ? escapeHtml(rawImg) : "";
+
+    const paymentMethodLabels = {
+        upi: "Paid via UPI",
+        card: "Paid via Card",
+        net_banking: "Paid via Net Banking",
+        wallet: "Paid via Wallet",
+        razorpay: "Paid Online",
+        cash: "Pay on Arrival (Cash)",
+    };
+    const isPaidOnline = Boolean(booking.paymentMethod && booking.paymentMethod !== "cash");
+    const paymentLabel = paymentMethodLabels[booking.paymentMethod] || "Pay on Arrival (Cash)";
+    const safePaymentId = booking.paymentId ? escapeHtml(booking.paymentId) : "";
     const supportEmail = getSupportEmail();
     const safeSupportEmail = escapeHtml(supportEmail);
+    const roomsNum = Number(booking.roomsCount || 1);
+    const guestsNum = Number(booking.guests || 1);
 
     const tilesHtml = [
         renderTile({
             bg: TOKENS.canvas,
-            padding: "48px 40px 40px",
+            padding: "36px 40px 28px",
             contentHtml: `
-                ${renderEyebrow("Booking Confirmed", false)}
-                <h1 class="email-headline" style="margin: 0 0 12px; font-family: ${FONT_DISPLAY}; font-size: 30px; font-weight: 400; line-height: 36px; letter-spacing: -0.01em; color: ${TOKENS.ink};">
-                    Your stay is confirmed.
+                <h1 class="email-headline" style="margin: 0 0 8px; font-family: ${FONT_TEXT}; font-size: 26px; font-weight: 700; line-height: 32px; letter-spacing: -0.02em; color: ${TOKENS.ink};">
+                    Your reservation is confirmed
                 </h1>
-                <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 15px; font-weight: 400; line-height: 24px; letter-spacing: 0; color: ${TOKENS.inkMuted80};">
-                    Everything is ready for your upcoming stay at <strong style="font-weight: 600; color: ${TOKENS.ink};">${safe.hotelName}</strong>.
+                <p style="margin: 0 0 22px; font-family: ${FONT_TEXT}; font-size: 15px; font-weight: 400; line-height: 23px; color: ${TOKENS.inkMuted80};">
+                    ${safe.city ? `You&rsquo;re going to <strong style="font-weight: 600; color: ${TOKENS.ink};">${safe.city}</strong>. ` : ""}Your PDF stay voucher and QR pass are attached to this email.
                 </p>
+
+                <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="border: 1px solid ${TOKENS.hairline}; border-radius: 12px; border-collapse: separate; overflow: hidden; background-color: ${TOKENS.canvasParchment};">
+                    ${safePropertyImg ? `
+                    <tr>
+                        <td style="padding: 0; line-height: 0; background-color: #dbeafe;">
+                            <img src="${safePropertyImg}" alt="${safe.hotelName}" width="520" style="display: block; width: 100%; max-height: 220px; object-fit: cover; border: 0;">
+                        </td>
+                    </tr>
+                    ` : ""}
+                    <tr>
+                        <td style="padding: 16px 20px; background-color: ${TOKENS.canvasParchment}; ${safePropertyImg ? `border-top: 1px solid ${TOKENS.hairline};` : ""}">
+                            <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td valign="middle" style="padding-right: 12px;">
+                                        <p style="margin: 0 0 4px; font-family: ${FONT_TEXT}; font-size: 16px; font-weight: 700; line-height: 22px; color: ${TOKENS.ink};">
+                                            ${safe.hotelName}
+                                        </p>
+                                        <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 13px; font-weight: 400; line-height: 18px; color: ${TOKENS.inkMuted48};">
+                                            ${safe.roomType} &middot; ${roomsNum} ${roomsNum === 1 ? "Room" : "Rooms"} &middot; ${guestsNum} ${guestsNum === 1 ? "Guest" : "Guests"}
+                                        </p>
+                                    </td>
+                                    <td align="right" valign="middle" style="white-space: nowrap;">
+                                        <span style="display: inline-block; padding: 5px 10px; border-radius: 6px; background-color: #dbeafe; font-family: ${FONT_MONO}; font-size: 12px; font-weight: 600; color: ${TOKENS.primary};">
+                                            ${safe.shortRef}
+                                        </span>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
             `,
         }),
         renderTile({
             bg: TOKENS.surfaceTile1,
-            padding: "32px 40px",
+            padding: "26px 40px",
             contentHtml: `
                 <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
                     <tr>
                         <td width="50%" style="padding-right: 20px; border-right: 1px solid ${TOKENS.surfaceTileBorder}; vertical-align: top;">
-                            <p style="margin: 0 0 6px; font-family: ${FONT_TEXT}; font-size: 12px; font-weight: 400; line-height: 16px; letter-spacing: 0.02em; color: ${TOKENS.bodyMuted};">
-                                Check-In
+                            <p style="margin: 0 0 6px; font-family: ${FONT_TEXT}; font-size: 12px; font-weight: 500; line-height: 16px; color: #94a3b8;">
+                                Check-in
                             </p>
-                            <p style="margin: 0; font-family: ${FONT_DISPLAY}; font-size: 21px; font-weight: 400; line-height: 26px; letter-spacing: 0; color: ${TOKENS.bodyOnDark}; font-variant-numeric: tabular-nums;">
+                            <p style="margin: 0 0 4px; font-family: ${FONT_TEXT}; font-size: 19px; font-weight: 700; line-height: 25px; color: ${TOKENS.bodyOnDark}; font-variant-numeric: tabular-nums;">
                                 ${safe.checkIn}
+                            </p>
+                            <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 12px; font-weight: 500; line-height: 16px; color: ${TOKENS.primaryOnDark};">
+                                After ${safe.checkInTime}
                             </p>
                         </td>
                         <td width="50%" style="padding-left: 24px; vertical-align: top;">
-                            <p style="margin: 0 0 6px; font-family: ${FONT_TEXT}; font-size: 12px; font-weight: 400; line-height: 16px; letter-spacing: 0.02em; color: ${TOKENS.bodyMuted};">
-                                Check-Out
+                            <p style="margin: 0 0 6px; font-family: ${FONT_TEXT}; font-size: 12px; font-weight: 500; line-height: 16px; color: #94a3b8;">
+                                Check-out
                             </p>
-                            <p style="margin: 0; font-family: ${FONT_DISPLAY}; font-size: 21px; font-weight: 400; line-height: 26px; letter-spacing: 0; color: ${TOKENS.bodyOnDark}; font-variant-numeric: tabular-nums;">
+                            <p style="margin: 0 0 4px; font-family: ${FONT_TEXT}; font-size: 19px; font-weight: 700; line-height: 25px; color: ${TOKENS.bodyOnDark}; font-variant-numeric: tabular-nums;">
                                 ${safe.checkOut}
+                            </p>
+                            <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 12px; font-weight: 500; line-height: 16px; color: ${TOKENS.primaryOnDark};">
+                                Before ${safe.checkOutTime}
                             </p>
                         </td>
                     </tr>
@@ -444,39 +506,48 @@ export const sendBookingConfirmation = async (toEmail, booking) => {
         }),
         renderTile({
             bg: TOKENS.canvasParchment,
-            padding: "32px 40px 40px",
+            padding: "28px 40px 36px",
             contentHtml: `
                 <div style="margin-bottom: 16px;">
                     ${renderUtilityCard({
-                        sectionTitle: "Reservation Details",
+                        sectionTitle: "Reservation & Payment",
                         rows: [
                             { label: "Booking Reference", value: `#${safe.bookingId}`, mono: true, valueWeight: "600" },
-                            { label: "Property", value: safe.hotelName },
                             safe.address ? { label: "Address", value: safe.address } : null,
-                            { label: "Room Category", value: safe.roomType },
-                            { label: "Rooms", value: safe.roomsCount },
-                            { label: "Guests", value: safe.guests },
                             {
-                                label: "Total Paid",
+                                label: "Payment Status",
+                                value: escapeHtml(paymentLabel),
+                                valueWeight: "600",
+                                valueColor: isPaidOnline ? TOKENS.emerald : TOKENS.primary,
+                            },
+                            safePaymentId ? { label: "Transaction ID", value: safePaymentId, mono: true } : null,
+                            {
+                                label: isPaidOnline ? "Total Paid" : "Amount Due at Check-in",
                                 value: `&#8377;${safe.totalPrice}`,
                                 emphasis: true,
                                 dividerTop: true,
+                                valueColor: TOKENS.primary,
                             },
                         ],
                     })}
                 </div>
-                ${renderUtilityCard({
-                    sectionTitle: "Host Contact",
-                    rows: [
-                        { label: "Host Name", value: safe.hostName },
-                        {
-                            label: "Host Email",
-                            value: `<a href="mailto:${safe.hostEmail}" style="color: ${TOKENS.primary}; text-decoration: none; font-weight: 400;">${safe.hostEmail}</a>`,
-                        },
-                    ],
-                })}
+                <div style="margin-bottom: 16px;">
+                    ${renderUtilityCard({
+                        sectionTitle: "Host Contact",
+                        rows: [
+                            { label: "Host Name", value: safe.hostName, valueWeight: "600" },
+                            {
+                                label: "Host Email",
+                                value: `<a href="mailto:${safe.hostEmail}" style="color: ${TOKENS.primary}; text-decoration: none; font-weight: 500;">${safe.hostEmail}</a>`,
+                            },
+                        ],
+                    })}
+                </div>
+                <p style="margin: 0 0 22px; font-family: ${FONT_TEXT}; font-size: 12.5px; font-weight: 400; line-height: 19px; color: ${TOKENS.inkMuted48};">
+                    <strong style="color: ${TOKENS.ink};">Cancellation policy:</strong> ${safe.policy}
+                </p>
                 ${safe.directionsUrl ? `
-                <div style="margin-top: 24px; text-align: center;">
+                <div style="text-align: center;">
                     ${renderPrimaryPill(safe.directionsUrl, "Get Directions", "center")}
                 </div>
                 ` : ""}
@@ -526,25 +597,43 @@ export const sendBookingCancellation = async (toEmail, booking) => {
         refundNote: booking.refundNote ? escapeHtml(booking.refundNote) : "",
         refundAmount: typeof booking.refundAmount === "number" ? booking.refundAmount : null,
         refundPercent: typeof booking.refundPercent === "number" ? booking.refundPercent : 0,
+        refundId: booking.refundId ? escapeHtml(booking.refundId) : "",
     };
+    const isCashPayment = !booking.paymentMethod || booking.paymentMethod === "cash";
+    const isAutoRefund = Boolean(booking.isAutoRefund);
     const supportEmail = getSupportEmail();
     const safeSupportEmail = escapeHtml(supportEmail);
 
-    const refundCopy = safe.refundNote
-        ? `${safe.refundNote}${safe.refundAmount > 0 ? ` Eligible refunds are processed back to your original payment method within <strong style="font-weight: 600; color: ${TOKENS.ink};">5-7 business days</strong>.` : ""}`
-        : `If you are eligible for a refund, it will be processed back to your original payment method within <strong style="font-weight: 600; color: ${TOKENS.ink};">5-7 business days</strong>.`;
+    let refundCopy;
+    if (isCashPayment && !isAutoRefund) {
+        refundCopy = "No online payment was charged for this Pay on Arrival reservation.";
+    } else if (safe.refundNote) {
+        refundCopy = `${safe.refundNote}${safe.refundAmount > 0 ? ` Your refund will settle back to your original payment method within <strong style="font-weight: 600; color: ${TOKENS.ink};">5-7 business days</strong>.` : ""}`;
+    } else {
+        refundCopy = `If you are eligible for a refund, it will be processed back to your original payment method within <strong style="font-weight: 600; color: ${TOKENS.ink};">5-7 business days</strong>.`;
+    }
+    if (safe.refundId) {
+        refundCopy += ` Razorpay Refund ID: <strong style="font-family: monospace; font-weight: 600; color: ${TOKENS.ink};">${safe.refundId}</strong>.`;
+    }
+
+    const headlineText = isAutoRefund
+        ? "Payment automatically refunded."
+        : "Your booking has been cancelled.";
+    const introText = isAutoRefund
+        ? `Your checkout hold for <strong style="font-weight: 600; color: ${TOKENS.ink};">${safe.hotelName}</strong> expired before payment confirmation arrived and the room was no longer available, so a full refund has been initiated automatically.`
+        : `Your reservation at <strong style="font-weight: 600; color: ${TOKENS.ink};">${safe.hotelName}</strong> has been cancelled as requested.`;
 
     const tilesHtml = [
         renderTile({
             bg: TOKENS.canvas,
             padding: "48px 40px 40px",
             contentHtml: `
-                ${renderEyebrow("Reservation Update", false)}
+                ${renderEyebrow(isAutoRefund ? "Automatic Refund" : "Reservation Update", false)}
                 <h1 class="email-headline" style="margin: 0 0 12px; font-family: ${FONT_DISPLAY}; font-size: 30px; font-weight: 400; line-height: 36px; letter-spacing: -0.01em; color: ${TOKENS.ink};">
-                    Your booking has been cancelled.
+                    ${headlineText}
                 </h1>
                 <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 15px; font-weight: 400; line-height: 24px; letter-spacing: 0; color: ${TOKENS.inkMuted80};">
-                    Your reservation at <strong style="font-weight: 600; color: ${TOKENS.ink};">${safe.hotelName}</strong> has been cancelled as requested.
+                    ${introText}
                 </p>
             `,
         }),

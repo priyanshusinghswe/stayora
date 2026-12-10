@@ -11,6 +11,7 @@ import { uploadBufferToCloudinary, destroyCloudinaryAssets } from "../utils/clou
 import { validateUploadedImages } from "../utils/imageValidation.js";
 import { atomicIncrWithExpiry, invalidatePropertyCache } from "../utils/redisHelpers.js";
 import { calculateCancellationDetails, formatDisplayDate } from "../utils/cancellationPolicy.js";
+import { ACTIVE_BOOKING_HOLD_SQL } from "../utils/razorpayService.js";
 
 const hostRouter = express.Router();
 
@@ -53,7 +54,7 @@ async function requireOwnedProperty(req, res, next) {
             return res.redirect("/host/dashboard");
         }
         const [rows] = await db.execute(
-            `SELECT * FROM properties WHERE ID = ? AND HOST_ID = ?`,
+            `SELECT * FROM properties WHERE ID = ? AND HOST_ID = ? AND deleted_at IS NULL`,
             [propertyId, req.user.ID]
         );
         if (rows.length === 0) {
@@ -89,7 +90,7 @@ async function filterValidAmenities(connection, selectedIds, category) {
 // Helper 3: Keep properties.total_rooms, max_guests, and price_per_night in sync with its rooms
 async function syncPropertyRoomStats(connection, propertyId) {
     const [rooms] = await connection.execute(
-        `SELECT TOTAL_ROOMS, CAPACITY, PRICE_PER_NIGHT FROM rooms WHERE property_id = ?`,
+        `SELECT TOTAL_ROOMS, CAPACITY, PRICE_PER_NIGHT FROM rooms WHERE property_id = ? AND deleted_at IS NULL`,
         [propertyId]
     );
 
@@ -249,7 +250,7 @@ function formatLocalSqlTimestamp(dateObj) {
 hostRouter.get("/dashboard", async (req, res, next) => {
     try {
         const [listings] = await db.execute(
-            `SELECT * FROM properties WHERE HOST_ID = ? ORDER BY created_at DESC`,
+            `SELECT * FROM properties WHERE HOST_ID = ? AND deleted_at IS NULL ORDER BY created_at DESC`,
             [req.user.ID]
         );
 
@@ -259,7 +260,7 @@ hostRouter.get("/dashboard", async (req, res, next) => {
              JOIN rooms ON bookings.ROOM_ID = rooms.ID
              JOIN properties ON rooms.property_id = properties.ID
              WHERE properties.HOST_ID = ?
-               AND bookings.STATUS IN ('pending', 'confirmed')
+               AND bookings.STATUS = 'confirmed'
                AND bookings.CHECK_OUT_DATE >= CURDATE()`,
             [req.user.ID]
         );
@@ -340,14 +341,14 @@ hostRouter.get("/bookings", async (req, res, next) => {
             filterParams.push(selectedPropertyId);
         }
 
-        // Step 6: Fetch simple KPI counts and total earned revenue (excluding cancelled bookings)
+        // Step 6: Fetch simple KPI counts and total earned revenue (confirmed/completed/cancelled only; excludes unpaid holds)
         const [upcomingCountRows] = await db.execute(
             `SELECT COUNT(*) AS total
              FROM bookings
              JOIN rooms ON bookings.ROOM_ID = rooms.ID
              JOIN properties ON rooms.property_id = properties.ID
              WHERE properties.HOST_ID = ? ${propertyFilterSql}
-               AND bookings.STATUS IN ('pending', 'confirmed')`,
+               AND bookings.STATUS = 'confirmed'`,
             filterParams
         );
 
@@ -411,9 +412,9 @@ hostRouter.get("/bookings", async (req, res, next) => {
         }
         const offset = (page - 1) * limit;
 
-        let statusCondition = "";
+        let statusCondition = "AND bookings.STATUS IN ('confirmed', 'completed', 'cancelled')";
         if (status === "upcoming") {
-            statusCondition = "AND bookings.STATUS IN ('pending', 'confirmed')";
+            statusCondition = "AND bookings.STATUS = 'confirmed'";
         } else if (status === "completed") {
             statusCondition = "AND bookings.STATUS = 'completed'";
         } else if (status === "cancelled") {
@@ -685,7 +686,7 @@ hostRouter.get("/listings/:propertyId", requireOwnedProperty, async (req, res, n
         );
 
         const [rooms] = await db.execute(
-            `SELECT * FROM rooms WHERE property_id = ? ORDER BY PRICE_PER_NIGHT ASC`,
+            `SELECT * FROM rooms WHERE property_id = ? AND deleted_at IS NULL ORDER BY PRICE_PER_NIGHT ASC`,
             [propertyId]
         );
 
@@ -693,7 +694,7 @@ hostRouter.get("/listings/:propertyId", requireOwnedProperty, async (req, res, n
             `SELECT room_images.ROOM_ID, room_images.IMAGE_URL
              FROM room_images
              JOIN rooms ON room_images.ROOM_ID = rooms.ID
-             WHERE rooms.property_id = ?`,
+             WHERE rooms.property_id = ? AND rooms.deleted_at IS NULL`,
             [propertyId]
         );
 
@@ -702,7 +703,7 @@ hostRouter.get("/listings/:propertyId", requireOwnedProperty, async (req, res, n
              FROM room_amenities
              JOIN amenities ON room_amenities.AMENITY_ID = amenities.ID
              JOIN rooms ON room_amenities.ROOM_ID = rooms.ID
-             WHERE rooms.property_id = ?
+             WHERE rooms.property_id = ? AND rooms.deleted_at IS NULL
              ORDER BY amenities.NAME ASC`,
             [propertyId]
         );
@@ -970,7 +971,7 @@ hostRouter.put(
 
             // Re-sync price/rooms/guests if rooms exist (prevents bait-and-switch base pricing)
             const [existingRooms] = await connection.execute(
-                `SELECT ID FROM rooms WHERE property_id = ? LIMIT 1`,
+                `SELECT ID FROM rooms WHERE property_id = ? AND deleted_at IS NULL LIMIT 1`,
                 [propertyId]
             );
             if (existingRooms.length > 0) {
@@ -1013,7 +1014,7 @@ hostRouter.delete("/listings/:propertyId", async (req, res, next) => {
         await connection.beginTransaction();
 
         const [propertyRows] = await connection.execute(
-            `SELECT ID, title FROM properties WHERE ID = ? AND HOST_ID = ? FOR UPDATE`,
+            `SELECT ID, title FROM properties WHERE ID = ? AND HOST_ID = ? AND deleted_at IS NULL FOR UPDATE`,
             [propertyId, req.user.ID]
         );
         if (propertyRows.length === 0) {
@@ -1023,19 +1024,19 @@ hostRouter.delete("/listings/:propertyId", async (req, res, next) => {
         }
         const propertyTitle = propertyRows[0].title;
 
-        // Lock all rooms FOR UPDATE to prevent concurrent booking TOCTOU race
+        // Lock all active rooms FOR UPDATE to prevent concurrent booking TOCTOU race
         const [rooms] = await connection.execute(
-            `SELECT ID FROM rooms WHERE property_id = ? FOR UPDATE`,
+            `SELECT ID FROM rooms WHERE property_id = ? AND deleted_at IS NULL FOR UPDATE`,
             [propertyId]
         );
 
-        // Block deletion only if any room has active upcoming/ongoing bookings (ignores long-past un-synced stays)
+        // Block deletion only if any room has active upcoming/ongoing bookings or non-expired payment holds
         for (const room of rooms) {
             const [activeRows] = await connection.execute(
                 `SELECT COUNT(*) AS activeCount
                  FROM bookings
                  WHERE ROOM_ID = ?
-                   AND STATUS IN ('pending', 'confirmed')
+                   AND ${ACTIVE_BOOKING_HOLD_SQL}
                    AND CHECK_OUT_DATE >= CURDATE()`,
                 [room.ID]
             );
@@ -1046,26 +1047,14 @@ hostRouter.delete("/listings/:propertyId", async (req, res, next) => {
             }
         }
 
-        await connection.execute(`DELETE FROM review WHERE property_id = ?`, [propertyId]);
-
-        for (const room of rooms) {
-            const [bookingRows] = await connection.execute(
-                `SELECT ID FROM bookings WHERE ROOM_ID = ?`,
-                [room.ID]
-            );
-            for (const booking of bookingRows) {
-                await connection.execute(`DELETE FROM review WHERE BOOKING_ID = ?`, [booking.ID]);
-            }
-            await connection.execute(`DELETE FROM bookings WHERE ROOM_ID = ?`, [room.ID]);
-            await connection.execute(`DELETE FROM room_images WHERE ROOM_ID = ?`, [room.ID]);
-            await connection.execute(`DELETE FROM room_amenities WHERE ROOM_ID = ?`, [room.ID]);
-        }
-
-        await connection.execute(`DELETE FROM rooms WHERE property_id = ?`, [propertyId]);
-        await connection.execute(`DELETE FROM property_images WHERE property_id = ?`, [propertyId]);
-        await connection.execute(`DELETE FROM property_amenities WHERE property_id = ?`, [propertyId]);
+        // Remove from wishlists while soft-deleting rooms & property to preserve historical bookings, payments & reviews
+        await connection.execute(`DELETE FROM wishlists WHERE property_id = ?`, [propertyId]);
         await connection.execute(
-            `DELETE FROM properties WHERE ID = ? AND HOST_ID = ?`,
+            `UPDATE rooms SET deleted_at = NOW(), TOTAL_ROOMS = 0 WHERE property_id = ? AND deleted_at IS NULL`,
+            [propertyId]
+        );
+        await connection.execute(
+            `UPDATE properties SET deleted_at = NOW(), AVAILABILITY_STATUS = 'unavailable', total_rooms = 0 WHERE ID = ? AND HOST_ID = ? AND deleted_at IS NULL`,
             [propertyId, req.user.ID]
         );
 
@@ -1094,7 +1083,7 @@ hostRouter.get("/listings/:propertyId/rooms/new", requireOwnedProperty, async (r
             `SELECT ID, NAME FROM amenities WHERE CATEGORY = 'room' ORDER BY NAME ASC`
         );
         const [countRows] = await db.execute(
-            `SELECT COUNT(*) AS roomCount FROM rooms WHERE property_id = ?`,
+            `SELECT COUNT(*) AS roomCount FROM rooms WHERE property_id = ? AND deleted_at IS NULL`,
             [property.ID]
         );
         const existingRoomsCount = Number(countRows[0]?.roomCount || 0);
@@ -1162,7 +1151,7 @@ hostRouter.post(
             await connection.beginTransaction();
 
             const [existingCountRows] = await connection.execute(
-                `SELECT COUNT(*) AS roomCount FROM rooms WHERE property_id = ?`,
+                `SELECT COUNT(*) AS roomCount FROM rooms WHERE property_id = ? AND deleted_at IS NULL`,
                 [propertyId]
             );
             const wasEmpty = Number(existingCountRows[0]?.roomCount || 0) === 0;
@@ -1230,7 +1219,7 @@ hostRouter.get("/listings/:propertyId/rooms/:roomId/edit", requireOwnedProperty,
 
         const property = req.ownedProperty;
         const [roomRows] = await db.execute(
-            `SELECT * FROM rooms WHERE ID = ? AND property_id = ?`,
+            `SELECT * FROM rooms WHERE ID = ? AND property_id = ? AND deleted_at IS NULL`,
             [roomId, propertyId]
         );
         if (roomRows.length === 0) {
@@ -1334,7 +1323,7 @@ hostRouter.put(
 
             // Lock room row FOR UPDATE to prevent reducing inventory/capacity below active bookings
             const [roomRows] = await connection.execute(
-                `SELECT ID FROM rooms WHERE ID = ? AND property_id = ? FOR UPDATE`,
+                `SELECT ID FROM rooms WHERE ID = ? AND property_id = ? AND deleted_at IS NULL FOR UPDATE`,
                 [roomId, propertyId]
             );
             if (roomRows.length === 0) {
@@ -1348,7 +1337,7 @@ hostRouter.put(
                 `SELECT CHECK_IN_DATE, CHECK_OUT_DATE, GUESTS, rooms_count
                  FROM bookings
                  WHERE ROOM_ID = ?
-                   AND STATUS IN ('pending', 'confirmed')
+                   AND ${ACTIVE_BOOKING_HOLD_SQL}
                    AND CHECK_OUT_DATE >= CURDATE()`,
                 [roomId]
             );
@@ -1441,7 +1430,7 @@ hostRouter.delete("/listings/:propertyId/rooms/:roomId", async (req, res, next) 
 
         // Use connection.execute (NOT db.execute) to avoid connection-pool deadlock
         const [propertyRows] = await connection.execute(
-            `SELECT ID FROM properties WHERE ID = ? AND HOST_ID = ?`,
+            `SELECT ID FROM properties WHERE ID = ? AND HOST_ID = ? AND deleted_at IS NULL`,
             [propertyId, req.user.ID]
         );
         if (propertyRows.length === 0) {
@@ -1452,7 +1441,7 @@ hostRouter.delete("/listings/:propertyId/rooms/:roomId", async (req, res, next) 
 
         // Lock room row FOR UPDATE to prevent concurrent booking TOCTOU race
         const [roomRows] = await connection.execute(
-            `SELECT ID, ROOM_TYPE FROM rooms WHERE ID = ? AND property_id = ? FOR UPDATE`,
+            `SELECT ID, ROOM_TYPE FROM rooms WHERE ID = ? AND property_id = ? AND deleted_at IS NULL FOR UPDATE`,
             [roomId, propertyId]
         );
         if (roomRows.length === 0) {
@@ -1466,7 +1455,7 @@ hostRouter.delete("/listings/:propertyId/rooms/:roomId", async (req, res, next) 
             `SELECT COUNT(*) AS activeCount
              FROM bookings
              WHERE ROOM_ID = ?
-               AND STATUS IN ('pending', 'confirmed')
+               AND ${ACTIVE_BOOKING_HOLD_SQL}
                AND CHECK_OUT_DATE >= CURDATE()`,
             [roomId]
         );
@@ -1476,18 +1465,10 @@ hostRouter.delete("/listings/:propertyId/rooms/:roomId", async (req, res, next) 
             return res.redirect(`/host/listings/${propertyId}`);
         }
 
-        const [bookingRows] = await connection.execute(
-            `SELECT ID FROM bookings WHERE ROOM_ID = ?`,
-            [roomId]
+        await connection.execute(
+            `UPDATE rooms SET deleted_at = NOW(), TOTAL_ROOMS = 0 WHERE ID = ? AND property_id = ? AND deleted_at IS NULL`,
+            [roomId, propertyId]
         );
-        for (const booking of bookingRows) {
-            await connection.execute(`DELETE FROM review WHERE BOOKING_ID = ?`, [booking.ID]);
-        }
-
-        await connection.execute(`DELETE FROM bookings WHERE ROOM_ID = ?`, [roomId]);
-        await connection.execute(`DELETE FROM room_images WHERE ROOM_ID = ?`, [roomId]);
-        await connection.execute(`DELETE FROM room_amenities WHERE ROOM_ID = ?`, [roomId]);
-        await connection.execute(`DELETE FROM rooms WHERE ID = ? AND property_id = ?`, [roomId, propertyId]);
 
         await syncPropertyRoomStats(connection, propertyId);
 

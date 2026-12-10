@@ -156,10 +156,10 @@ if (bookingForm) {
         if (!submitBtn) return;
 
         if (window.StayoraLoading) {
-            window.StayoraLoading.setButtonLoading(submitBtn, "Confirming...", "sm");
+            window.StayoraLoading.setButtonLoading(submitBtn, "Checking availability...", "sm");
             submitBtn.classList.add("is-loading");
-            window.StayoraLoading.showStatusPill("Verifying availability...", "Securing your stay", [
-                { delay: 1100, text: "Confirming booking...", sub: "Almost ready" },
+            window.StayoraLoading.showStatusPill("Validating availability...", "Preparing secure checkout", [
+                { delay: 1100, text: "Redirecting to checkout...", sub: "Almost ready" },
             ]);
             return;
         }
@@ -168,9 +168,9 @@ if (bookingForm) {
         submitBtn.classList.add("is-loading");
         const labelEl = submitBtn.querySelector(".booking-btn-label");
         if (labelEl) {
-            labelEl.textContent = "Confirming...";
+            labelEl.textContent = "Checking availability...";
         } else {
-            submitBtn.textContent = "Confirming...";
+            submitBtn.textContent = "Checking availability...";
         }
     });
 }

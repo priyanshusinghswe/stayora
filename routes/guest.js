@@ -1,6 +1,8 @@
 import express from "express";
 import { v4 as uuidv4 } from "uuid";
 import db from "../config/db.js";
+import redis from "../config/redis.js";
+import { isRazorpayConfigured } from "../config/razorpay.js";
 import { isLoggedIn, isGuest, isValidUuid } from "../middlewares/auth.js";
 import { sendBookingCancellation } from "../utils/mailer.js";
 import { reviewSchema } from "../utils/validator.js";
@@ -9,6 +11,10 @@ import {
     calculateCancellationDetails,
     formatDisplayDate,
 } from "../utils/cancellationPolicy.js";
+import {
+    issueRazorpayRefund,
+    reconcilePendingOrders,
+} from "../utils/razorpayService.js";
 
 const guestRouter = express.Router();
 
@@ -30,6 +36,9 @@ guestRouter.get("/dashboard", async (req, res, next) => {
     try {
         const userId = req.user.ID;
 
+        // Reconcile any pending holds for this guest (recovers payments if browser closed before verify)
+        await reconcilePendingOrders({ userId, checkActiveUserOrders: true });
+
         // Step 1: Auto-sync completed stays using consistent Node local timestamp (avoids DB/Node timezone drift)
         const nowTimestamp = formatLocalSqlTimestamp(new Date());
         await db.execute(
@@ -42,6 +51,36 @@ guestRouter.get("/dashboard", async (req, res, next) => {
                AND TIMESTAMP(bookings.CHECK_OUT_DATE, COALESCE(properties.check_out_time, '11:00:00')) <= ?`,
             [userId, nowTimestamp]
         );
+
+        // Fetch any active unpaid checkout holds so the guest can resume or release them
+        const [rawPendingHolds] = await db.execute(
+            `SELECT bookings.ID,
+                    bookings.ROOM_ID,
+                    bookings.CHECK_IN_DATE,
+                    bookings.CHECK_OUT_DATE,
+                    bookings.GUESTS,
+                    bookings.rooms_count,
+                    bookings.TOTAL_AMOUNT,
+                    TIMESTAMPDIFF(SECOND, NOW(), bookings.hold_expires_at) AS seconds_left,
+                    rooms.ROOM_TYPE,
+                    properties.title AS property_title,
+                    properties.city AS property_city,
+                    properties.state AS property_state
+             FROM bookings
+             JOIN rooms ON bookings.ROOM_ID = rooms.ID
+             JOIN properties ON rooms.property_id = properties.ID
+             WHERE bookings.USER_ID = ?
+               AND bookings.STATUS = 'pending'
+               AND bookings.hold_expires_at > NOW()
+             ORDER BY bookings.CREATED_AT DESC`,
+            [userId]
+        );
+        const pendingHolds = rawPendingHolds.map((h) => ({
+            ...h,
+            checkInDisplay: formatDisplayDate(h.CHECK_IN_DATE),
+            checkOutDisplay: formatDisplayDate(h.CHECK_OUT_DATE),
+            minutesLeft: Math.max(1, Math.ceil(Number(h.seconds_left || 0) / 60)),
+        }));
 
         // Step 2: Read optional tab filter (?status=all | upcoming | completed | cancelled)
         let status = typeof req.query.status === "string" ? req.query.status : "all";
@@ -56,9 +95,9 @@ guestRouter.get("/dashboard", async (req, res, next) => {
         }
         const limit = 10;
 
-        // Step 4: Fetch KPI summary counts
+        // Step 4: Fetch KPI summary counts (confirmed/completed/cancelled only; unpaid holds & expired excluded)
         const [upcomingCountRows] = await db.execute(
-            `SELECT COUNT(*) AS total FROM bookings WHERE USER_ID = ? AND STATUS IN ('pending', 'confirmed')`,
+            `SELECT COUNT(*) AS total FROM bookings WHERE USER_ID = ? AND STATUS = 'confirmed'`,
             [userId]
         );
         const [completedCountRows] = await db.execute(
@@ -88,9 +127,9 @@ guestRouter.get("/dashboard", async (req, res, next) => {
         }
         const offset = (page - 1) * limit;
 
-        let statusCondition = "";
+        let statusCondition = "AND bookings.STATUS IN ('confirmed', 'completed', 'cancelled')";
         if (status === "upcoming") {
-            statusCondition = "AND bookings.STATUS IN ('pending', 'confirmed')";
+            statusCondition = "AND bookings.STATUS = 'confirmed'";
         } else if (status === "completed") {
             statusCondition = "AND bookings.STATUS = 'completed'";
         } else if (status === "cancelled") {
@@ -108,6 +147,7 @@ guestRouter.get("/dashboard", async (req, res, next) => {
                     bookings.TOTAL_AMOUNT,
                     bookings.STATUS,
                     bookings.CREATED_AT,
+                    COALESCE(bookings.cancellation_policy, properties.cancellation_policy) AS cancellation_policy,
                     rooms.ROOM_TYPE,
                     rooms.PRICE_PER_NIGHT,
                     properties.ID AS property_id,
@@ -121,16 +161,27 @@ guestRouter.get("/dashboard", async (req, res, next) => {
                     properties.longitude AS property_longitude,
                     properties.check_in_time,
                     properties.check_out_time,
-                    COALESCE(bookings.cancellation_policy, properties.cancellation_policy) AS cancellation_policy,
                     users.NAME AS host_name,
                     users.EMAIL AS host_email,
                     review.ID AS review_id,
-                    review.RATING AS review_rating
+                    review.RATING AS review_rating,
+                    latest_payment.PAYMENT_METHOD AS payment_method,
+                    latest_payment.PAYMENT_STATUS AS payment_status,
+                    latest_payment.TRANSACTION_ID AS transaction_id,
+                    latest_payment.refund_id AS refund_id,
+                    latest_payment.refund_amount AS refund_amount
              FROM bookings
              JOIN rooms ON bookings.ROOM_ID = rooms.ID
              JOIN properties ON rooms.property_id = properties.ID
              JOIN users ON properties.HOST_ID = users.ID
              LEFT JOIN review ON bookings.ID = review.BOOKING_ID
+             LEFT JOIN payments latest_payment ON latest_payment.ID = (
+                 SELECT p2.ID
+                 FROM payments p2
+                 WHERE p2.BOOKING_ID = bookings.ID
+                 ORDER BY p2.CREATED_AT DESC
+                 LIMIT 1
+             )
              WHERE bookings.USER_ID = ?
                ${statusCondition}
              ORDER BY bookings.CREATED_AT DESC
@@ -178,6 +229,7 @@ guestRouter.get("/dashboard", async (req, res, next) => {
             stats,
             status,
             bookings,
+            pendingHolds,
             currentPage: page,
             totalPages,
             bookingConfirmed,
@@ -187,7 +239,7 @@ guestRouter.get("/dashboard", async (req, res, next) => {
     }
 });
 
-// 2. PATCH /guest/bookings/:bookingId/cancel -> Atomically cancel user's own upcoming booking
+// 2. PATCH /guest/bookings/:bookingId/cancel -> Atomically cancel booking & auto-refund Razorpay payments
 guestRouter.patch("/bookings/:bookingId/cancel", async (req, res, next) => {
     const bookingId = req.params.bookingId;
     if (!isValidUuid(bookingId)) {
@@ -196,13 +248,23 @@ guestRouter.patch("/bookings/:bookingId/cancel", async (req, res, next) => {
     }
 
     const userId = req.user.ID;
+    const cancelLockKey = `cancel:lock:${bookingId}`;
+    let lockAcquired = false;
     let connection;
 
     try {
+        // Prevent duplicate concurrent cancel requests from triggering two Razorpay refunds
+        const lockSet = await redis.set(cancelLockKey, "1", "EX", 30, "NX");
+        if (!lockSet) {
+            req.flash("error", "Cancellation is already in progress. Please wait a moment.");
+            return res.redirect("/guest/dashboard");
+        }
+        lockAcquired = true;
+
         connection = await db.getConnection();
         await connection.beginTransaction();
 
-        // Lock booking row FOR UPDATE and verify ownership (IDOR protection)
+        // Step 1: Lock booking & check eligibility + payment state
         const [rows] = await connection.execute(
             `SELECT bookings.ID,
                     bookings.USER_ID,
@@ -240,20 +302,103 @@ guestRouter.patch("/bookings/:bookingId/cancel", async (req, res, next) => {
             return res.redirect("/guest/dashboard");
         }
 
-        const [updateResult] = await connection.execute(
-            `UPDATE bookings
-             SET STATUS = 'cancelled'
-             WHERE ID = ? AND USER_ID = ? AND STATUS IN ('pending', 'confirmed')`,
-            [bookingId, userId]
+        const [paymentRows] = await connection.execute(
+            `SELECT ID, PAYMENT_METHOD, PAYMENT_STATUS, TRANSACTION_ID, razorpay_order_id
+             FROM payments
+             WHERE BOOKING_ID = ?
+             ORDER BY CREATED_AT DESC
+             LIMIT 1
+             FOR UPDATE`,
+            [bookingId]
+        );
+        const payment = paymentRows[0] || null;
+
+        const isOnlineCaptured = Boolean(
+            payment &&
+                payment.PAYMENT_STATUS === "success" &&
+                payment.PAYMENT_METHOD !== "cash" &&
+                String(payment.TRANSACTION_ID || "").startsWith("pay_")
         );
 
-        if (updateResult.affectedRows === 0) {
-            await connection.rollback();
-            req.flash("error", "This booking has already been cancelled or completed.");
-            return res.redirect("/guest/dashboard");
-        }
+        let refundResult = null;
 
-        await connection.commit();
+        if (isOnlineCaptured && cancellation.refundAmount > 0) {
+            if (!isRazorpayConfigured()) {
+                await connection.rollback();
+                req.flash("error", "Online refund service is temporarily unavailable. Please try again shortly.");
+                return res.redirect("/guest/dashboard");
+            }
+
+            // Release DB lock BEFORE calling Razorpay Refund API
+            await connection.commit();
+            connection.release();
+            connection = null;
+
+            try {
+                refundResult = await issueRazorpayRefund({
+                    paymentId: payment.TRANSACTION_ID,
+                    bookingId: booking.ID,
+                    orderId: payment.razorpay_order_id || "",
+                    amountInr: cancellation.refundAmount,
+                    reason: "guest_cancellation",
+                });
+            } catch (rzpRefundErr) {
+                console.error("Razorpay cancellation refund failed:", rzpRefundErr);
+                req.flash("error", "Unable to initiate Razorpay refund right now. Your booking was not cancelled—please try again.");
+                return res.redirect("/guest/dashboard");
+            }
+
+            // Re-acquire short lock to finalize booking cancellation + refund record
+            connection = await db.getConnection();
+            await connection.beginTransaction();
+
+            const [updateResult] = await connection.execute(
+                `UPDATE bookings
+                 SET STATUS = 'cancelled'
+                 WHERE ID = ? AND USER_ID = ? AND STATUS IN ('pending', 'confirmed')`,
+                [bookingId, userId]
+            );
+
+            if (updateResult.affectedRows === 0) {
+                await connection.rollback();
+                req.flash("error", "This booking has already been cancelled or completed.");
+                return res.redirect("/guest/dashboard");
+            }
+
+            await connection.execute(
+                `UPDATE payments
+                 SET PAYMENT_STATUS = 'refunded',
+                     refund_id = ?,
+                     refund_amount = ?,
+                     refunded_at = NOW()
+                 WHERE ID = ?`,
+                [refundResult.refundId, refundResult.amountInr, payment.ID]
+            );
+
+            await connection.commit();
+        } else {
+            const [updateResult] = await connection.execute(
+                `UPDATE bookings
+                 SET STATUS = 'cancelled'
+                 WHERE ID = ? AND USER_ID = ? AND STATUS IN ('pending', 'confirmed')`,
+                [bookingId, userId]
+            );
+
+            if (updateResult.affectedRows === 0) {
+                await connection.rollback();
+                req.flash("error", "This booking has already been cancelled or completed.");
+                return res.redirect("/guest/dashboard");
+            }
+
+            if (payment && payment.PAYMENT_STATUS === "pending") {
+                await connection.execute(
+                    `UPDATE payments SET PAYMENT_STATUS = 'failed' WHERE ID = ?`,
+                    [payment.ID]
+                );
+            }
+
+            await connection.commit();
+        }
 
         sendBookingCancellation(req.user.EMAIL, {
             bookingId: booking.ID,
@@ -266,14 +411,21 @@ guestRouter.patch("/bookings/:bookingId/cancel", async (req, res, next) => {
             refundPercent: cancellation.refundPercent,
             refundAmount: cancellation.refundAmount,
             refundNote: cancellation.refundNote,
+            refundId: refundResult?.refundId || "",
+            paymentMethod: payment?.PAYMENT_METHOD || "cash",
         }).catch((emailErr) => {
             console.error("Booking cancellation email error:", emailErr);
         });
 
-        if (cancellation.refundAmount > 0) {
+        if (refundResult) {
             req.flash(
                 "success",
-                `Booking at "${booking.property_title}" has been cancelled. Eligible refund: ₹${cancellation.refundAmount} (${cancellation.refundPercent}%). A confirmation email has been sent.`
+                `Booking at "${booking.property_title}" cancelled. Razorpay refund of ₹${cancellation.refundAmount.toLocaleString("en-IN")} (${cancellation.refundPercent}%) initiated (Ref: ${refundResult.refundId}).`
+            );
+        } else if (!isOnlineCaptured) {
+            req.flash(
+                "success",
+                `Booking at "${booking.property_title}" has been cancelled. No online charge was collected. A confirmation email has been sent.`
             );
         } else {
             req.flash(
@@ -295,6 +447,9 @@ guestRouter.patch("/bookings/:bookingId/cancel", async (req, res, next) => {
     } finally {
         if (connection) {
             connection.release();
+        }
+        if (lockAcquired) {
+            redis.del(cancelLockKey).catch(() => {});
         }
     }
 });
@@ -429,6 +584,7 @@ guestRouter.get("/wishlist", async (req, res, next) => {
              LEFT JOIN review ON properties.ID = review.property_id
              WHERE wishlists.USER_ID = ?
                AND properties.verification_status = 'approved'
+               AND properties.deleted_at IS NULL
              GROUP BY properties.ID, wishlists.CREATED_AT
              ORDER BY wishlists.CREATED_AT DESC`,
             [userId]
@@ -467,7 +623,7 @@ guestRouter.post("/wishlist/:propertyId/toggle", wishlistRateLimiter, async (req
         }
 
         const [propRows] = await db.execute(
-            `SELECT ID FROM properties WHERE ID = ? AND verification_status = 'approved'`,
+            `SELECT ID FROM properties WHERE ID = ? AND verification_status = 'approved' AND deleted_at IS NULL`,
             [propertyId]
         );
 

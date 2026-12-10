@@ -23,7 +23,16 @@
         </defs>
     </svg>
 
-    <div class="st-page">
+    <div
+        id="checkoutApp"
+        class="st-page"
+        data-token="<%= checkout.token %>"
+        data-csrf="<%= csrfToken %>"
+        data-property-title="<%= checkout.propertyTitle %>"
+        data-room-type="<%= checkout.roomType %>"
+        data-total-formatted="<%= formattedTotal %>"
+        data-razorpay-enabled="<%= razorpayEnabled ? '1' : '0' %>"
+    >
         <div class="st-shell">
 
             <!-- Top Utility Header -->
@@ -38,7 +47,7 @@
                 </div>
 
                 <div class="st-top-meta">
-                    <div class="st-timer-box tabular" title="Session hold timer">
+                    <div class="st-timer-box tabular" title="Room hold timer">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="9"></circle>
                             <polyline points="12 7 12 12 15.5 14"></polyline>
@@ -70,6 +79,8 @@
                 Your checkout session has expired. Please return to the booking page and select your dates again.
             </div>
 
+            <div id="gatewayErrorBanner" class="st-alert is-hidden" role="alert"></div>
+
             <!-- Horizontal 44 / 56 Split Gateway -->
             <main class="st-split">
 
@@ -78,9 +89,14 @@
                     <div class="st-pay-label mono">Pay Stayora (INR)</div>
                     <div class="st-price tabular">&#8377;<%= formattedTotal %></div>
 
-                    <div class="st-due-bar">
-                        <span class="st-due-pill is-zero tabular">Due online: &#8377;0.00</span>
-                        <span class="st-due-pill tabular">At check-in: &#8377;<%= formattedTotal %></span>
+                    <div class="st-due-bar" id="dueSummaryBar">
+                        <% if (razorpayEnabled) { %>
+                            <span id="dueOnlinePill" class="st-due-pill is-accent tabular">Due now: &#8377;<%= formattedTotal %></span>
+                            <span id="dueArrivalPill" class="st-due-pill is-zero tabular">At check-in: &#8377;0.00</span>
+                        <% } else { %>
+                            <span id="dueOnlinePill" class="st-due-pill is-zero tabular">Due online: &#8377;0.00</span>
+                            <span id="dueArrivalPill" class="st-due-pill tabular">At check-in: &#8377;<%= formattedTotal %></span>
+                        <% } %>
                     </div>
 
                     <div class="st-stay-block">
@@ -132,102 +148,136 @@
                     </div>
                 </aside>
 
-                <!-- RIGHT PANE: Payment Terminal -->
+                <!-- RIGHT PANE: Dual-Option Payment Terminal -->
                 <section class="st-right" aria-label="Payment method">
                     <div>
                         <div class="st-section-head">
-                            <h1>Payment method</h1>
+                            <h1>Choose how to pay</h1>
                             <span class="st-guest-line"><%= currentUser.NAME %> &middot; <span class="mono"><%= currentUser.EMAIL %></span></span>
                         </div>
 
-                        <!-- Active Method: Pay on Arrival -->
-                        <form
-                            id="checkoutConfirmForm"
-                            action="/bookings/checkout/<%= checkout.token %>/confirm"
-                            method="POST"
-                            class="st-poa-card"
-                        >
-                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                            <input type="hidden" name="paymentMethod" value="cash">
-
-                            <div class="st-poa-top">
-                                <div class="st-radio-wrap">
+                        <div class="st-methods-stack">
+                            <!-- Option 1: Pay Online with Razorpay -->
+                            <div
+                                id="methodCardRazorpay"
+                                class="st-method-card <%= razorpayEnabled ? 'is-selected' : 'is-unavailable' %>"
+                                data-method="razorpay"
+                            >
+                                <button
+                                    type="button"
+                                    id="selectRazorpayBtn"
+                                    class="st-method-trigger"
+                                    aria-expanded="<%= razorpayEnabled ? 'true' : 'false' %>"
+                                    <%= razorpayEnabled ? '' : 'disabled' %>
+                                >
                                     <span class="st-radio" aria-hidden="true"></span>
-                                    <div>
-                                        <div class="st-poa-title">Pay on arrival</div>
-                                        <div class="st-poa-sub">Settle directly at the property front desk on check-in</div>
-                                    </div>
-                                </div>
-                                <span class="st-badge-active mono">Active</span>
-                            </div>
-
-                            <div class="st-specs-grid">
-                                <div class="st-spec">
-                                    <div class="st-spec-k mono">Charged now</div>
-                                    <div class="st-spec-v is-green tabular">&#8377;0.00</div>
-                                </div>
-                                <div class="st-spec">
-                                    <div class="st-spec-k mono">Due at front desk</div>
-                                    <div class="st-spec-v tabular">&#8377;<%= formattedTotal %> (Cash / UPI / Card)</div>
-                                </div>
-                            </div>
-
-                            <label class="st-agree">
-                                <input id="poaAgreement" type="checkbox" name="agreeTerms" value="on" checked>
-                                <span>
-                                    I agree to pay <strong>&#8377;<%= formattedTotal %></strong> at <strong><%= checkout.propertyTitle %></strong> on arrival and accept Stayora's cancellation policy.
-                                </span>
-                            </label>
-
-                            <p id="agreementError" class="st-inline-error is-hidden">
-                                Please confirm the Pay on Arrival agreement before completing your booking.
-                            </p>
-
-                            <button type="submit" id="confirmPoaBtn" class="st-cta">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="4" y="11" width="16" height="10" rx="2"></rect>
-                                    <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
-                                </svg>
-                                <span>Confirm booking &middot; Pay &#8377;<%= formattedTotal %> on arrival</span>
-                            </button>
-
-                            <div class="st-voucher-note">
-                                Instant confirmation voucher will be emailed to <span class="mono"><%= currentUser.EMAIL %></span>
-                            </div>
-                        </form>
-
-                        <!-- Disabled Online Payment Methods -->
-                        <div class="st-upcoming-wrap">
-                            <div class="st-upcoming-label mono">
-                                <span>Online methods</span>
-                                <span>Coming soon</span>
-                            </div>
-
-                            <div class="st-disabled-grid">
-                                <button type="button" disabled aria-disabled="true" class="st-disabled-tile">
-                                    <div class="st-dt-top">
-                                        <span class="st-dt-name">UPI</span>
-                                        <span class="st-soon mono">Soon</span>
-                                    </div>
-                                    <div class="st-dt-sub">GPay, PhonePe, Paytm</div>
+                                    <span class="st-method-head-text">
+                                        <span class="st-poa-title">Pay online with Razorpay</span>
+                                        <span class="st-poa-sub">UPI (GPay, PhonePe, Paytm), Cards, Net Banking &amp; Wallets</span>
+                                    </span>
+                                    <% if (razorpayEnabled) { %>
+                                        <span class="st-badge-active mono">Instant</span>
+                                    <% } else { %>
+                                        <span class="st-soon mono">Unavailable</span>
+                                    <% } %>
                                 </button>
 
-                                <button type="button" disabled aria-disabled="true" class="st-disabled-tile">
-                                    <div class="st-dt-top">
-                                        <span class="st-dt-name">Cards</span>
-                                        <span class="st-soon mono">Soon</span>
+                                <% if (razorpayEnabled) { %>
+                                    <div id="razorpayPanel" class="st-method-body">
+                                        <div class="st-rzp-rails" aria-label="Supported payment rails">
+                                            <span class="st-rail-pill">UPI</span>
+                                            <span class="st-rail-pill">Cards</span>
+                                            <span class="st-rail-pill">Net Banking</span>
+                                            <span class="st-rail-pill">Wallets</span>
+                                        </div>
+
+                                        <div class="st-specs-grid">
+                                            <div class="st-spec">
+                                                <div class="st-spec-k mono">Charged now</div>
+                                                <div class="st-spec-v tabular">&#8377;<%= formattedTotal %></div>
+                                            </div>
+                                            <div class="st-spec">
+                                                <div class="st-spec-k mono">Room hold</div>
+                                                <div class="st-spec-v is-green">Reserved 10 mins during checkout</div>
+                                            </div>
+                                        </div>
+
+                                        <button type="button" id="payWithRazorpayBtn" class="st-cta">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                                                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                                            </svg>
+                                            <span id="payWithRazorpayLabel">Pay &#8377;<%= formattedTotal %> with Razorpay</span>
+                                        </button>
+
+                                        <div class="st-voucher-note">
+                                            Opens secure Razorpay checkout overlay &middot; Instant PDF voucher &amp; QR on completion
+                                        </div>
                                     </div>
-                                    <div class="st-dt-sub">Visa, Mastercard, RuPay</div>
+                                <% } %>
+                            </div>
+
+                            <!-- Option 2: Pay on Arrival -->
+                            <form
+                                id="checkoutConfirmForm"
+                                action="/bookings/checkout/<%= checkout.token %>/confirm"
+                                method="POST"
+                                class="st-method-card <%= razorpayEnabled ? '' : 'is-selected' %>"
+                                data-method="cash"
+                            >
+                                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                <input type="hidden" name="paymentMethod" value="cash">
+
+                                <button
+                                    type="button"
+                                    id="selectPoaBtn"
+                                    class="st-method-trigger"
+                                    aria-expanded="<%= razorpayEnabled ? 'false' : 'true' %>"
+                                >
+                                    <span class="st-radio" aria-hidden="true"></span>
+                                    <span class="st-method-head-text">
+                                        <span class="st-poa-title">Pay on arrival</span>
+                                        <span class="st-poa-sub">Settle directly at the property front desk on check-in</span>
+                                    </span>
+                                    <span class="st-badge-neutral mono">At property</span>
                                 </button>
 
-                                <button type="button" disabled aria-disabled="true" class="st-disabled-tile">
-                                    <div class="st-dt-top">
-                                        <span class="st-dt-name">Net banking</span>
-                                        <span class="st-soon mono">Soon</span>
+                                <div id="poaPanel" class="st-method-body <%= razorpayEnabled ? 'is-hidden' : '' %>">
+                                    <div class="st-specs-grid">
+                                        <div class="st-spec">
+                                            <div class="st-spec-k mono">Charged now</div>
+                                            <div class="st-spec-v is-green tabular">&#8377;0.00</div>
+                                        </div>
+                                        <div class="st-spec">
+                                            <div class="st-spec-k mono">Due at front desk</div>
+                                            <div class="st-spec-v tabular">&#8377;<%= formattedTotal %> (Cash / UPI / Card)</div>
+                                        </div>
                                     </div>
-                                    <div class="st-dt-sub">HDFC, SBI, ICICI +40</div>
-                                </button>
-                            </div>
+
+                                    <label class="st-agree">
+                                        <input id="poaAgreement" type="checkbox" name="agreeTerms" value="on" checked>
+                                        <span>
+                                            I agree to pay <strong>&#8377;<%= formattedTotal %></strong> at <strong><%= checkout.propertyTitle %></strong> on arrival and accept Stayora's cancellation policy.
+                                        </span>
+                                    </label>
+
+                                    <p id="agreementError" class="st-inline-error is-hidden">
+                                        Please confirm the Pay on Arrival agreement before completing your booking.
+                                    </p>
+
+                                    <button type="submit" id="confirmPoaBtn" class="st-cta st-cta-secondary">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M9 12l2 2 4-4"></path>
+                                            <circle cx="12" cy="12" r="9"></circle>
+                                        </svg>
+                                        <span>Confirm booking &middot; Pay &#8377;<%= formattedTotal %> on arrival</span>
+                                    </button>
+
+                                    <div class="st-voucher-note">
+                                        Instant confirmation voucher will be emailed to <span class="mono"><%= currentUser.EMAIL %></span>
+                                    </div>
+                                </div>
+                            </form>
                         </div>
                     </div>
 
@@ -237,7 +287,7 @@
                                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                                 <polyline points="9 12 11.2 14.2 15.5 9.8"></polyline>
                             </svg>
-                            Stayora Checkout &middot; PCI-DSS Ready
+                            Stayora Checkout &middot; Powered by Razorpay &middot; 256-bit Encrypted
                         </span>
                         <span class="mono">support@bookstayora.in</span>
                     </footer>
@@ -251,8 +301,8 @@
     <div id="processingOverlay" class="st-modal-backdrop is-hidden" role="status" aria-live="polite">
         <div class="st-modal st-processing-card">
             <div class="st-spinner" aria-hidden="true"></div>
-            <div class="st-processing-title">Confirming your reservation</div>
-            <p class="st-processing-sub">Please keep this window open while Stayora confirms your reservation.</p>
+            <div id="processingTitle" class="st-processing-title">Confirming your reservation</div>
+            <p id="processingSub" class="st-processing-sub">Please keep this window open while Stayora completes your reservation.</p>
             <div class="st-processing-order mono">Order #<%= checkout.orderId %></div>
         </div>
     </div>
@@ -265,7 +315,7 @@
             </div>
             <div class="st-modal-body">
                 <p>
-                    Your checkout hold for <strong><%= checkout.roomType %></strong> will be cleared and you will return to the booking details page.
+                    Your checkout hold for <strong><%= checkout.roomType %></strong> will be released immediately and you will return to the booking details page.
                 </p>
                 <div class="st-modal-actions">
                     <button type="button" id="stayOnCheckoutBtn" class="st-btn-primary-sm">Continue checkout</button>
@@ -278,6 +328,9 @@
         </div>
     </div>
 
+    <% if (razorpayEnabled) { %>
+        <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+    <% } %>
     <script src="/js/checkout.js<%= _v %>" defer></script>
 </body>
 </html>

@@ -294,6 +294,12 @@ body {
     color: var(--st-green);
 }
 
+.st-due-pill.is-accent {
+    background-color: var(--st-accent-soft);
+    border-color: var(--st-accent-border);
+    color: var(--st-accent);
+}
+
 .st-stay-block {
     padding: 16px 0;
     border-top: 1px solid var(--st-border);
@@ -440,6 +446,128 @@ body {
     line-height: 20px;
     color: var(--st-text-muted);
     word-break: break-word;
+}
+
+/* Dual Payment Method Cards */
+.st-methods-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.st-method-card {
+    border-radius: 12px;
+    border: 1px solid var(--st-border-strong);
+    background-color: var(--st-card-bg);
+    transition: border-color 160ms var(--st-ease);
+    overflow: hidden;
+}
+
+.st-method-card.is-selected {
+    border-color: var(--st-accent-border);
+    box-shadow: 0 1px 3px rgba(27, 77, 126, 0.08);
+}
+
+.st-method-card.is-unavailable {
+    opacity: 0.65;
+    background-color: var(--st-inset-bg);
+}
+
+.st-method-trigger {
+    width: 100%;
+    padding: 16px 18px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-family: var(--st-font-ui);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.st-method-trigger:disabled {
+    cursor: not-allowed;
+}
+
+.st-method-head-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.st-method-card .st-radio {
+    position: relative;
+    margin-top: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--st-border-strong);
+    background-color: #ffffff;
+    flex-shrink: 0;
+    transition: border-color 140ms var(--st-ease);
+}
+
+.st-method-card .st-radio::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background-color: var(--st-accent);
+    opacity: 0;
+    transform: scale(0.4);
+    transition: transform 140ms var(--st-ease), opacity 140ms var(--st-ease);
+}
+
+.st-method-card.is-selected .st-radio {
+    border-color: var(--st-accent);
+}
+
+.st-method-card.is-selected .st-radio::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.st-method-body {
+    padding: 0 18px 18px;
+}
+
+.st-rzp-rails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.st-rail-pill {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: var(--st-inset-bg);
+    border: 1px solid var(--st-border);
+    color: var(--st-text-body);
+}
+
+.st-badge-neutral {
+    font-size: 12px;
+    line-height: 16px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background-color: var(--st-raised-bg);
+    color: var(--st-text-muted);
+    border: 1px solid var(--st-border);
+    flex-shrink: 0;
+}
+
+.st-cta-secondary {
+    background-color: var(--st-text);
+}
+
+.st-cta-secondary:hover:not(:disabled) {
+    background-color: #342e27;
 }
 
 /* Active Pay on Arrival Card */

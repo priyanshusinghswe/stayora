@@ -53,15 +53,22 @@
     --us-shadow-float: 0 8px 24px rgba(31, 27, 22, 0.08);
 }
 
-html {
+html,
+body {
+    overflow-x: clip;
     text-rendering: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-    background-color: #ecdbb7;
-    color: #171512;
+    background-color: #dbeafe;
+    color: #0f172a;
+}
+
+.listing-card:nth-child(n+9) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 340px;
 }
 
 /* ==========================================================================

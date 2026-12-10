@@ -5,6 +5,7 @@ import { isLoggedIn, isAdmin, isValidUuid } from "../middlewares/auth.js";
 import { rejectPropertySchema, hostVerifySchema } from "../utils/validator.js";
 import { sendPropertyApprovedEmail, sendPropertyRejectedEmail } from "../utils/mailer.js";
 import { invalidatePropertyCache } from "../utils/redisHelpers.js";
+import { ACTIVE_BOOKING_HOLD_SQL } from "../utils/razorpayService.js";
 
 const adminRouter = express.Router();
 
@@ -26,16 +27,16 @@ adminRouter.get("/dashboard", async (req, res, next) => {
         const limit = 12;
 
         const [pendingCountRows] = await db.execute(
-            `SELECT COUNT(*) AS total FROM properties WHERE verification_status = 'pending'`
+            `SELECT COUNT(*) AS total FROM properties WHERE verification_status = 'pending' AND deleted_at IS NULL`
         );
         const [approvedCountRows] = await db.execute(
-            `SELECT COUNT(*) AS total FROM properties WHERE verification_status = 'approved'`
+            `SELECT COUNT(*) AS total FROM properties WHERE verification_status = 'approved' AND deleted_at IS NULL`
         );
         const [rejectedCountRows] = await db.execute(
-            `SELECT COUNT(*) AS total FROM properties WHERE verification_status = 'rejected'`
+            `SELECT COUNT(*) AS total FROM properties WHERE verification_status = 'rejected' AND deleted_at IS NULL`
         );
         const [bookingsCountRows] = await db.execute(
-            `SELECT COUNT(*) AS total FROM bookings`
+            `SELECT COUNT(*) AS total FROM bookings WHERE STATUS IN ('confirmed', 'completed', 'cancelled')`
         );
 
         const stats = {
@@ -74,6 +75,7 @@ adminRouter.get("/dashboard", async (req, res, next) => {
                         users.EMAIL AS host_email
                  FROM properties
                  JOIN users ON properties.HOST_ID = users.ID
+                 WHERE properties.deleted_at IS NULL
                  ORDER BY properties.created_at DESC
                  LIMIT ? OFFSET ?`,
                 [String(limit), String(offset)]
@@ -96,6 +98,7 @@ adminRouter.get("/dashboard", async (req, res, next) => {
                  FROM properties
                  JOIN users ON properties.HOST_ID = users.ID
                  WHERE properties.verification_status = ?
+                   AND properties.deleted_at IS NULL
                  ORDER BY properties.created_at DESC
                  LIMIT ? OFFSET ?`,
                 [status, String(limit), String(offset)]
@@ -126,7 +129,7 @@ adminRouter.get("/listings/:propertyId", async (req, res, next) => {
         }
 
         const [propertyRows] = await db.execute(
-            `SELECT * FROM properties WHERE ID = ?`,
+            `SELECT * FROM properties WHERE ID = ? AND deleted_at IS NULL`,
             [propertyId]
         );
         if (propertyRows.length === 0) {
@@ -156,7 +159,7 @@ adminRouter.get("/listings/:propertyId", async (req, res, next) => {
         );
 
         const [rooms] = await db.execute(
-            `SELECT * FROM rooms WHERE property_id = ? ORDER BY PRICE_PER_NIGHT ASC`,
+            `SELECT * FROM rooms WHERE property_id = ? AND deleted_at IS NULL ORDER BY PRICE_PER_NIGHT ASC`,
             [propertyId]
         );
 
@@ -164,7 +167,7 @@ adminRouter.get("/listings/:propertyId", async (req, res, next) => {
             `SELECT room_images.ROOM_ID, room_images.IMAGE_URL
              FROM room_images
              JOIN rooms ON room_images.ROOM_ID = rooms.ID
-             WHERE rooms.property_id = ?`,
+             WHERE rooms.property_id = ? AND rooms.deleted_at IS NULL`,
             [propertyId]
         );
 
@@ -173,7 +176,7 @@ adminRouter.get("/listings/:propertyId", async (req, res, next) => {
              FROM room_amenities
              JOIN amenities ON room_amenities.AMENITY_ID = amenities.ID
              JOIN rooms ON room_amenities.ROOM_ID = rooms.ID
-             WHERE rooms.property_id = ?
+             WHERE rooms.property_id = ? AND rooms.deleted_at IS NULL
              ORDER BY amenities.NAME ASC`,
             [propertyId]
         );
@@ -206,7 +209,7 @@ adminRouter.patch("/listings/:propertyId/approve", async (req, res, next) => {
         }
 
         const [propertyRows] = await db.execute(
-            `SELECT ID, title, city, state, HOST_ID FROM properties WHERE ID = ?`,
+            `SELECT ID, title, city, state, HOST_ID FROM properties WHERE ID = ? AND deleted_at IS NULL`,
             [propertyId]
         );
         if (propertyRows.length === 0) {
@@ -217,7 +220,7 @@ adminRouter.patch("/listings/:propertyId/approve", async (req, res, next) => {
 
         // Require at least 1 bookable room before approving
         const [roomCountRows] = await db.execute(
-            `SELECT COUNT(*) AS roomCount FROM rooms WHERE property_id = ? AND TOTAL_ROOMS > 0`,
+            `SELECT COUNT(*) AS roomCount FROM rooms WHERE property_id = ? AND deleted_at IS NULL AND TOTAL_ROOMS > 0`,
             [propertyId]
         );
         if (Number(roomCountRows[0].roomCount) === 0) {
@@ -275,7 +278,7 @@ adminRouter.patch("/listings/:propertyId/reject", async (req, res, next) => {
         }
 
         const [propertyRows] = await db.execute(
-            `SELECT ID, title, city, state, HOST_ID FROM properties WHERE ID = ?`,
+            `SELECT ID, title, city, state, HOST_ID FROM properties WHERE ID = ? AND deleted_at IS NULL`,
             [propertyId]
         );
         if (propertyRows.length === 0) {
@@ -290,7 +293,7 @@ adminRouter.patch("/listings/:propertyId/reject", async (req, res, next) => {
              FROM bookings
              JOIN rooms ON bookings.ROOM_ID = rooms.ID
              WHERE rooms.property_id = ?
-               AND bookings.STATUS IN ('pending', 'confirmed')
+               AND ${ACTIVE_BOOKING_HOLD_SQL}
                AND bookings.CHECK_OUT_DATE >= CURDATE()`,
             [propertyId]
         );
@@ -367,7 +370,7 @@ adminRouter.patch("/hosts/:hostId/verify", async (req, res, next) => {
         const host = hostRows[0];
 
         const [hostProperties] = await db.execute(
-            `SELECT ID FROM properties WHERE HOST_ID = ?`,
+            `SELECT ID FROM properties WHERE HOST_ID = ? AND deleted_at IS NULL`,
             [hostId]
         );
         if (hostProperties.length > 0) {

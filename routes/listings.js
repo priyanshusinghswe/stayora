@@ -5,6 +5,7 @@ import redis from "../config/redis.js";
 import { isLoggedIn, isValidUuid } from "../middlewares/auth.js";
 import { getListingsCacheVersion } from "../utils/redisHelpers.js";
 import { sendHostWelcomeEmail } from "../utils/mailer.js";
+import { ACTIVE_BOOKING_HOLD_SQL } from "../utils/razorpayService.js";
 import {
     ALL_INDIA_PHOTOS,
     ALL_ROOM_INTERIOR_PHOTOS,
@@ -123,7 +124,7 @@ lists.get("/", async (req, res, next) => {
         }
 
         // Step 4: Build SQL WHERE conditions safely using ? placeholders
-        let condition = "WHERE properties.verification_status = 'approved'";
+        let condition = "WHERE properties.verification_status = 'approved' AND properties.deleted_at IS NULL";
         const values = [];
 
         if (city) {
@@ -282,7 +283,7 @@ lists.get("/map-states", async (req, res) => {
                 AVG(CASE WHEN latitude IS NOT NULL AND longitude IS NOT NULL AND NOT (latitude = 0 AND longitude = 0) THEN latitude END) AS avg_lat,
                 AVG(CASE WHEN latitude IS NOT NULL AND longitude IS NOT NULL AND NOT (latitude = 0 AND longitude = 0) THEN longitude END) AS avg_lng
              FROM properties
-             WHERE verification_status = 'approved'
+             WHERE verification_status = 'approved' AND deleted_at IS NULL
                AND state IS NOT NULL
                AND TRIM(state) <> ''
              GROUP BY TRIM(state)
@@ -358,7 +359,7 @@ lists.get("/map-state-stays", async (req, res) => {
                 AVG(CASE WHEN latitude IS NOT NULL AND longitude IS NOT NULL AND NOT (latitude = 0 AND longitude = 0) THEN latitude END) AS avg_lat,
                 AVG(CASE WHEN latitude IS NOT NULL AND longitude IS NOT NULL AND NOT (latitude = 0 AND longitude = 0) THEN longitude END) AS avg_lng
              FROM properties
-             WHERE verification_status = 'approved'
+             WHERE verification_status = 'approved' AND deleted_at IS NULL
                AND TRIM(state) = ?
                AND city IS NOT NULL
                AND TRIM(city) <> ''
@@ -385,8 +386,8 @@ lists.get("/map-state-stays", async (req, res) => {
 
         if (shouldLoadStays && totalInState > 0) {
             const whereClause = city
-                ? `WHERE verification_status = 'approved' AND TRIM(state) = ? AND TRIM(city) = ?`
-                : `WHERE verification_status = 'approved' AND TRIM(state) = ?`;
+                ? `WHERE verification_status = 'approved' AND deleted_at IS NULL AND TRIM(state) = ? AND TRIM(city) = ?`
+                : `WHERE verification_status = 'approved' AND deleted_at IS NULL AND TRIM(state) = ?`;
             const params = city ? [state, city] : [state];
 
             const [stayRows] = await db.execute(
@@ -556,13 +557,13 @@ lists.get("/:id/availability", async (req, res) => {
         }
         const earliestCheckIn = formatLocalDate(earliestDate);
 
-        // Fetch upcoming active bookings for all rooms of this property (dates & room counts only)
+        // Fetch upcoming active bookings & non-expired payment holds for all rooms of this property
         const [bookingRows] = await db.execute(
             `SELECT bookings.ROOM_ID, bookings.CHECK_IN_DATE, bookings.CHECK_OUT_DATE, bookings.rooms_count
              FROM bookings
              JOIN rooms ON bookings.ROOM_ID = rooms.ID
-             WHERE rooms.property_id = ?
-               AND bookings.STATUS IN ('pending', 'confirmed')
+             WHERE rooms.property_id = ? AND rooms.deleted_at IS NULL
+               AND ${ACTIVE_BOOKING_HOLD_SQL}
                AND bookings.CHECK_OUT_DATE > ?`,
             [propertyId, todayStr]
         );
@@ -689,7 +690,7 @@ lists.get("/:id", async (req, res, next) => {
         const propertyAmenities = amenitiesResult[0];
 
         const roomsResult = await db.execute(
-            `SELECT * FROM rooms WHERE property_id = ? ORDER BY PRICE_PER_NIGHT ASC`,
+            `SELECT * FROM rooms WHERE property_id = ? AND deleted_at IS NULL ORDER BY PRICE_PER_NIGHT ASC`,
             [propertyId]
         );
         const rooms = roomsResult[0];
@@ -698,7 +699,7 @@ lists.get("/:id", async (req, res, next) => {
             `SELECT room_images.ROOM_ID, room_images.IMAGE_URL
              FROM room_images
              JOIN rooms ON room_images.ROOM_ID = rooms.ID
-             WHERE rooms.property_id = ?`,
+             WHERE rooms.property_id = ? AND rooms.deleted_at IS NULL`,
             [propertyId]
         );
         const roomImages = roomImagesResult[0];
@@ -708,7 +709,7 @@ lists.get("/:id", async (req, res, next) => {
              FROM room_amenities
              JOIN amenities ON room_amenities.AMENITY_ID = amenities.ID
              JOIN rooms ON room_amenities.ROOM_ID = rooms.ID
-             WHERE rooms.property_id = ?`,
+             WHERE rooms.property_id = ? AND rooms.deleted_at IS NULL`,
             [propertyId]
         );
         const roomAmenities = roomAmenitiesResult[0];
@@ -825,7 +826,7 @@ lists.get("/:id", async (req, res, next) => {
                  ) AS relevance_score
              FROM properties
              LEFT JOIN review ON properties.ID = review.property_id
-             WHERE properties.verification_status = 'approved'
+             WHERE properties.verification_status = 'approved' AND properties.deleted_at IS NULL
                AND properties.ID != ?
              GROUP BY properties.ID
              ORDER BY
@@ -876,7 +877,7 @@ lists.get("/:id", async (req, res, next) => {
                      COUNT(review.ID) AS review_count
                  FROM properties
                  LEFT JOIN review ON properties.ID = review.property_id
-                 WHERE properties.verification_status = 'approved'
+                 WHERE properties.verification_status = 'approved' AND properties.deleted_at IS NULL
                    AND properties.ID != ?
                    AND properties.city != ?
                  GROUP BY properties.ID

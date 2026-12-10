@@ -1,20 +1,23 @@
-// Generates an A4 Booking Confirmation PDF in memory (zero temp disk writes)
-// featuring Stayora's Ivory Letterhead design and an offline-scannable verification QR code.
+// Generates a modern single-page A4 Booking Voucher PDF in memory (zero temp disk writes)
+// featuring Stayora's Cool Coastal Blue & Crisp White Pass design + offline QR code.
 
 import PDFDocument from "pdfkit";
 import QRCode from "qrcode";
 
 const COLORS = {
-    paper: "#fcfbf8",
     white: "#ffffff",
-    ink: "#191714",
-    inkSecondary: "#575148",
-    inkMuted: "#787166",
-    bronze: "#92723c",
-    bronzeRule: "#b89a64",
-    hairline: "#dbd7cf",
-    hairlineLight: "#ebe7df",
-    positive: "#15803d",
+    coolSurface: "#f4f7fb",
+    coolSurfaceAlt: "#f8fafc",
+    ink: "#0f172a",
+    inkSecondary: "#334155",
+    inkMuted: "#64748b",
+    brand: "#1b4d7e",
+    brandTint: "#e0f2fe",
+    brandSky: "#bae6fd",
+    border: "#e2e8f0",
+    borderSoft: "#edf2f7",
+    emerald: "#059669",
+    emeraldTint: "#ecfdf5",
 };
 
 const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -46,7 +49,7 @@ function parseIsoDateParts(dateStr) {
     const weekday = WEEKDAYS_SHORT[dt.getUTCDay()] || "";
     return {
         dayMonth: `${day} ${month}`,
-        weekdayYear: `${weekday} ${year}`,
+        weekdayYear: `${weekday}, ${year}`,
         full: `${day} ${month} ${year}`,
     };
 }
@@ -83,7 +86,7 @@ function cleanPolicyCopy(policy) {
         .replace(/\s+-\s+/g, ": ")
         .trim();
     const ended = /[.!?]$/.test(raw) ? raw : `${raw}.`;
-    return `${ended} This policy was locked at the time of booking.`;
+    return `${ended} Locked at the time of booking.`;
 }
 
 function sanitizePdfText(value, fallback = "-") {
@@ -92,6 +95,23 @@ function sanitizePdfText(value, fallback = "-") {
         .replace(/\s+/g, " ")
         .trim();
     return str || fallback;
+}
+
+function formatPdfPaymentSummary(paymentMethod) {
+    switch (paymentMethod) {
+        case "upi":
+            return { isPaid: true, pillText: "Paid Online · UPI", qrLabel: "Paid online", totalLabel: "Total Paid (INR)" };
+        case "card":
+            return { isPaid: true, pillText: "Paid Online · Card", qrLabel: "Paid online", totalLabel: "Total Paid (INR)" };
+        case "net_banking":
+            return { isPaid: true, pillText: "Paid Online · Net Banking", qrLabel: "Paid online", totalLabel: "Total Paid (INR)" };
+        case "wallet":
+            return { isPaid: true, pillText: "Paid Online · Wallet", qrLabel: "Paid online", totalLabel: "Total Paid (INR)" };
+        case "razorpay":
+            return { isPaid: true, pillText: "Paid Online · Razorpay", qrLabel: "Paid online", totalLabel: "Total Paid (INR)" };
+        default:
+            return { isPaid: false, pillText: "Pay at Property", qrLabel: "Pay at property", totalLabel: "Total Due (INR)" };
+    }
 }
 
 function buildVerificationQrText(info) {
@@ -105,7 +125,7 @@ function buildVerificationQrText(info) {
         `Check-in: ${info.checkIn.full} (${info.checkInTime})`,
         `Check-out: ${info.checkOut.full} (${info.checkOutTime})`,
         `Stay: ${info.nightsLabel}`,
-        `Total: ${info.totalFormatted} (Pay at property)`,
+        `Total: ${info.totalFormatted} (${info.qrPaymentLabel})`,
     ];
     return lines.join("\n");
 }
@@ -127,7 +147,7 @@ function drawBrandMark(doc, x, y, width, color) {
     doc.restore();
 }
 
-function drawKeyValueRow(doc, { x, y, width, label, value, valueFont = "Helvetica", valueColor = COLORS.ink, divider = true, labelRatio = 0.40 }) {
+function drawKeyValueRow(doc, { x, y, width, label, value, valueFont = "Helvetica", valueColor = COLORS.ink, divider = true, labelRatio = 0.42 }) {
     const labelWidth = Math.round(width * labelRatio);
     const valueWidth = width - labelWidth - 8;
 
@@ -145,7 +165,7 @@ function drawKeyValueRow(doc, { x, y, width, label, value, valueFont = "Helvetic
             .moveTo(x, rowBottom)
             .lineTo(x + width, rowBottom)
             .lineWidth(0.5)
-            .strokeColor(COLORS.hairlineLight)
+            .strokeColor(COLORS.borderSoft)
             .stroke()
             .restore();
     }
@@ -153,7 +173,7 @@ function drawKeyValueRow(doc, { x, y, width, label, value, valueFont = "Helvetic
 }
 
 /**
- * Builds a single-page A4 Booking Confirmation PDF as a Buffer.
+ * Builds a single-page modern A4 Stay Voucher PDF as a Buffer.
  * @param {object} booking
  * @returns {Promise<Buffer>}
  */
@@ -175,6 +195,8 @@ export async function generateBookingConfirmationPdf(booking) {
     const hostEmail = sanitizePdfText(booking.hostEmail, process.env.SUPPORT_EMAIL || "support@bookstayora.in");
     const supportEmail = sanitizePdfText(process.env.SUPPORT_EMAIL, "support@bookstayora.in");
     const orderRef = sanitizePdfText(booking.orderRef, shortRef);
+    const paymentId = sanitizePdfText(booking.paymentId, "");
+    const paymentMeta = formatPdfPaymentSummary(booking.paymentMethod);
     const issuedOn = sanitizePdfText(booking.issuedOn, formatTodayDisplay());
     const policyCopy = cleanPolicyCopy(booking.cancellationPolicy);
 
@@ -198,7 +220,7 @@ export async function generateBookingConfirmationPdf(booking) {
     const guestsLabel = `${guestsCount} ${guestsCount === 1 ? "Guest" : "Guests"}`;
     const typeLabel = formatPropertyTypeLabel(booking.propertyType);
     const cityLabel = sanitizePdfText(booking.city, "");
-    const eyebrow = cityLabel ? `${typeLabel}, ${cityLabel}` : typeLabel;
+    const locationBadge = cityLabel ? `${typeLabel} in ${cityLabel}` : typeLabel;
 
     const qrText = buildVerificationQrText({
         shortRef,
@@ -213,6 +235,7 @@ export async function generateBookingConfirmationPdf(booking) {
         checkOutTime,
         nightsLabel,
         totalFormatted,
+        qrPaymentLabel: paymentMeta.qrLabel,
     });
 
     const qrBuffer = await QRCode.toBuffer(qrText, {
@@ -228,11 +251,11 @@ export async function generateBookingConfirmationPdf(booking) {
     return await new Promise((resolve, reject) => {
         const doc = new PDFDocument({
             size: "A4",
-            margin: 44,
+            margins: { top: 32, bottom: 24, left: 36, right: 36 },
             info: {
-                Title: `Stayora Booking Confirmation - ${shortRef}`,
+                Title: `Stayora Stay Voucher - ${shortRef}`,
                 Author: "Stayora",
-                Subject: `Booking Confirmation for ${hotelName}`,
+                Subject: `Stay Voucher for ${hotelName}`,
                 Creator: "Stayora",
             },
         });
@@ -244,273 +267,271 @@ export async function generateBookingConfirmationPdf(booking) {
 
         const pageW = doc.page.width;
         const pageH = doc.page.height;
-        const left = 44;
-        const right = pageW - 44;
+        const left = 36;
+        const right = pageW - 36;
         const contentW = right - left;
 
-        // Warm Ivory Stationery Background
-        doc.rect(0, 0, pageW, pageH).fill(COLORS.paper);
+        // Crisp pure white canvas
+        doc.rect(0, 0, pageW, pageH).fill(COLORS.white);
 
-        // 1. Stationery Letterhead
-        let y = 40;
-        drawBrandMark(doc, left, y + 1, 30, COLORS.ink);
+        // 1. Modern Coastal Blue Header Banner
+        let y = 32;
+        const headerH = 68;
+        doc.roundedRect(left, y, contentW, headerH, 10).fill(COLORS.brand);
 
-        doc.font("Times-Roman").fontSize(22).fillColor(COLORS.ink);
-        doc.text("Stayora", left + 38, y - 1, { lineBreak: false });
+        drawBrandMark(doc, left + 18, y + 19, 28, COLORS.white);
+        doc.font("Helvetica-Bold").fontSize(17).fillColor(COLORS.white);
+        doc.text("Stayora", left + 54, y + 17, { lineBreak: false });
+        doc.font("Helvetica").fontSize(8.5).fillColor(COLORS.brandSky);
+        doc.text("bookstayora.in", left + 54, y + 38, { lineBreak: false });
 
-        doc.font("Helvetica").fontSize(8.5).fillColor(COLORS.inkMuted);
-        doc.text("bookstayora.in", left + 39, y + 23, { lineBreak: false });
+        // Status pill + Reference on right of banner
+        const pillText = "Confirmed";
+        doc.font("Helvetica-Bold").fontSize(8);
+        const pillW = doc.widthOfString(pillText) + 22;
+        const pillX = right - 18 - pillW;
+        const pillY = y + 14;
+        doc.roundedRect(pillX, pillY, pillW, 18, 9).fill(COLORS.emeraldTint);
+        doc.circle(pillX + 9, pillY + 9, 2.5).fill(COLORS.emerald);
+        doc.fillColor(COLORS.emerald).text(pillText, pillX + 15, pillY + 5, { lineBreak: false });
 
-        // Right-aligned confirmation title + status
-        doc.font("Times-Roman").fontSize(15).fillColor(COLORS.ink);
-        doc.text("Booking Confirmation", left, y + 2, { width: contentW, align: "right" });
+        doc.font("Courier-Bold").fontSize(9.5).fillColor(COLORS.white);
+        doc.text(`Ref: ${shortRef}`, left, y + 40, { width: contentW - 18, align: "right" });
 
-        const refText = `Ref: ${shortRef}`;
-        doc.font("Courier").fontSize(8.5);
-        const refW = doc.widthOfString(refText);
+        // 2. Hero Stay & Check-in/out Timeline Panel
+        y += headerH + 16;
+        const heroTop = y;
+        const heroPad = 18;
+        const heroLeftW = 248;
+        const heroRightX = left + heroLeftW + 20;
+        const heroRightW = right - heroRightX - heroPad;
+
+        // Measure left text height first so background card wraps neatly
+        let measureLeftY = heroTop + heroPad;
         doc.font("Helvetica-Bold").fontSize(8.5);
-        const confW = doc.widthOfString("Confirmed");
-        const pipeW = doc.widthOfString("  |  ");
-        const statusStartX = right - refW - pipeW - confW - 10;
-        const statusY = y + 23;
+        measureLeftY += 20;
+        doc.font("Helvetica-Bold").fontSize(17);
+        measureLeftY += doc.heightOfString(hotelName, { width: heroLeftW - heroPad }) + 6;
+        if (address) {
+            doc.font("Helvetica").fontSize(8.5);
+            measureLeftY += doc.heightOfString(address, { width: heroLeftW - heroPad }) + 8;
+        }
+        measureLeftY += 34;
 
-        doc.circle(statusStartX + 3, statusY + 4, 2.5).fill(COLORS.positive);
-        doc.font("Helvetica-Bold").fontSize(8.5).fillColor(COLORS.positive);
-        doc.text("Confirmed", statusStartX + 10, statusY, { lineBreak: false });
-        doc.font("Helvetica").fontSize(8.5).fillColor("#c5bfb4");
-        doc.text("  |  ", statusStartX + 10 + confW, statusY, { lineBreak: false });
-        doc.font("Courier").fontSize(8.5).fillColor(COLORS.ink);
-        doc.text(refText, right - refW, statusY, { lineBreak: false });
+        const heroH = Math.max(128, measureLeftY - heroTop + 12);
+        doc.roundedRect(left, heroTop, contentW, heroH, 10)
+            .fillAndStroke(COLORS.coolSurface, COLORS.border);
 
-        // Engraved Double Stationery Rule
-        y += 48;
-        doc.moveTo(left, y).lineTo(right, y).lineWidth(1.4).strokeColor(COLORS.ink).stroke();
-        doc.moveTo(left, y + 3.5).lineTo(right, y + 3.5).lineWidth(0.75).strokeColor(COLORS.bronzeRule).stroke();
+        let leftY = heroTop + heroPad;
+        doc.font("Helvetica-Bold").fontSize(8);
+        const catW = doc.widthOfString(locationBadge) + 14;
+        doc.roundedRect(left + heroPad, leftY, catW, 16, 4).fill(COLORS.brandTint);
+        doc.fillColor(COLORS.brand).text(locationBadge, left + heroPad + 7, leftY + 4.5, { lineBreak: false });
+        leftY += 22;
 
-        // 2. Property Title & Editorial Stay Dates Block
-        y += 24;
-        const heroLeftW = 278;
-        const heroRightX = left + heroLeftW + 24;
-        const heroRightW = right - heroRightX;
-
-        let leftY = y;
-        doc.font("Helvetica-Bold").fontSize(8.5).fillColor(COLORS.bronze);
-        doc.text(eyebrow, left, leftY, { width: heroLeftW });
-        leftY += 15;
-
-        doc.font("Times-Roman").fontSize(22).fillColor(COLORS.ink);
-        doc.text(hotelName, left, leftY, { width: heroLeftW, lineGap: 2 });
-        leftY = doc.y + 6;
+        doc.font("Helvetica-Bold").fontSize(16.5).fillColor(COLORS.ink);
+        doc.text(hotelName, left + heroPad, leftY, { width: heroLeftW - heroPad, lineGap: 1.5 });
+        leftY = doc.y + 5;
 
         if (address) {
-            doc.font("Helvetica").fontSize(9.5).fillColor(COLORS.inkSecondary);
-            doc.text(address, left, leftY, { width: heroLeftW, lineGap: 2 });
-            leftY = doc.y + 8;
+            doc.font("Helvetica").fontSize(8.5).fillColor(COLORS.inkMuted);
+            doc.text(address, left + heroPad, leftY, { width: heroLeftW - heroPad, lineGap: 1.5 });
+            leftY = doc.y + 7;
         }
 
-        doc.font("Helvetica-Bold").fontSize(9).fillColor(COLORS.ink);
-        doc.text(roomType, left, leftY, { width: heroLeftW });
-        leftY = doc.y + 3;
+        doc.font("Helvetica-Bold").fontSize(9).fillColor(COLORS.inkSecondary);
+        doc.text(`${roomType}  ·  ${roomsLabel}, ${guestsLabel}`, left + heroPad, leftY, { width: heroLeftW - heroPad });
 
-        doc.font("Helvetica").fontSize(8.5).fillColor(COLORS.inkMuted);
-        doc.text(`${roomsLabel}, ${guestsLabel}`, left, leftY, { width: heroLeftW });
-        leftY = doc.y;
+        // Right sub-cards: Header row (Stay dates + Nights pill) above non-overlapping Check-in & Check-out cards
+        const rightTopY = heroTop + 16;
+        doc.font("Helvetica-Bold").fontSize(8).fillColor(COLORS.inkMuted);
+        doc.text("Stay dates", heroRightX, rightTopY + 3, { lineBreak: false });
 
-        // Right column: Check-in / Check-out / Duration
-        let rightY = y;
-        const halfDateW = Math.floor((heroRightW - 14) / 2);
-        const col2X = heroRightX + halfDateW + 14;
+        doc.font("Helvetica-Bold").fontSize(7.5);
+        const nightsBadgeW = doc.widthOfString(nightsLabel) + 16;
+        const nightsBadgeX = heroRightX + heroRightW - nightsBadgeW;
+        doc.roundedRect(nightsBadgeX, rightTopY, nightsBadgeW, 16, 8)
+            .fill(COLORS.brandTint);
+        doc.fillColor(COLORS.brand).text(nightsLabel, nightsBadgeX, rightTopY + 4.5, {
+            width: nightsBadgeW,
+            align: "center",
+            lineBreak: false,
+        });
 
-        doc.font("Helvetica").fontSize(8.5).fillColor(COLORS.inkMuted);
-        doc.text("Check-in", heroRightX, rightY, { width: halfDateW });
-        doc.text("Check-out", col2X, rightY, { width: halfDateW });
+        const cardGap = 12;
+        const dateCardW = Math.floor((heroRightW - cardGap) / 2);
+        const dateCardY = rightTopY + 24;
+        const dateCardH = heroH - (dateCardY - heroTop) - 16;
+        const c1X = heroRightX;
+        const c2X = heroRightX + dateCardW + cardGap;
 
-        doc.font("Times-Roman").fontSize(19).fillColor(COLORS.ink);
-        doc.text(checkIn.dayMonth, heroRightX, rightY + 13, { width: halfDateW });
-        doc.text(checkOut.dayMonth, col2X, rightY + 13, { width: halfDateW });
+        doc.roundedRect(c1X, dateCardY, dateCardW, dateCardH, 8)
+            .fillAndStroke(COLORS.white, COLORS.border);
+        doc.roundedRect(c2X, dateCardY, dateCardW, dateCardH, 8)
+            .fillAndStroke(COLORS.white, COLORS.border);
 
-        doc.font("Helvetica").fontSize(8).fillColor(COLORS.inkSecondary);
-        doc.text(`${checkIn.weekdayYear}`, heroRightX, rightY + 37, { width: halfDateW });
-        doc.text(`After ${checkInTime}`, heroRightX, rightY + 49, { width: halfDateW });
+        doc.font("Helvetica").fontSize(7.5).fillColor(COLORS.inkMuted);
+        doc.text("Check-in", c1X + 10, dateCardY + 10, { width: dateCardW - 20 });
+        doc.text("Check-out", c2X + 10, dateCardY + 10, { width: dateCardW - 20 });
 
-        doc.text(`${checkOut.weekdayYear}`, col2X, rightY + 37, { width: halfDateW });
-        doc.text(`Before ${checkOutTime}`, col2X, rightY + 49, { width: halfDateW });
+        doc.font("Helvetica-Bold").fontSize(14).fillColor(COLORS.ink);
+        doc.text(checkIn.dayMonth, c1X + 10, dateCardY + 22, { width: dateCardW - 20 });
+        doc.text(checkOut.dayMonth, c2X + 10, dateCardY + 22, { width: dateCardW - 20 });
 
-        // Subtle inner vertical divider between Check-in and Check-out
-        doc.moveTo(heroRightX + halfDateW + 5, rightY + 2)
-            .lineTo(heroRightX + halfDateW + 5, rightY + 60)
-            .lineWidth(0.5)
-            .strokeColor(COLORS.hairline)
-            .stroke();
+        doc.font("Helvetica").fontSize(7.5).fillColor(COLORS.inkSecondary);
+        doc.text(checkIn.weekdayYear, c1X + 10, dateCardY + 41, { width: dateCardW - 20 });
+        doc.text(checkOut.weekdayYear, c2X + 10, dateCardY + 41, { width: dateCardW - 20 });
 
-        rightY += 70;
-        doc.moveTo(heroRightX, rightY).lineTo(right, rightY).lineWidth(0.5).strokeColor(COLORS.hairline).stroke();
-        rightY += 9;
+        doc.font("Helvetica").fontSize(7.5).fillColor(COLORS.inkMuted);
+        doc.text(`After ${checkInTime}`, c1X + 10, dateCardY + 53, { width: dateCardW - 20 });
+        doc.text(`Before ${checkOutTime}`, c2X + 10, dateCardY + 53, { width: dateCardW - 20 });
 
-        doc.font("Helvetica").fontSize(8.5).fillColor(COLORS.inkMuted);
-        doc.text("Stay Duration", heroRightX, rightY, { width: 85, lineBreak: false });
-        doc.font("Courier-Bold").fontSize(8.5).fillColor(COLORS.ink);
-        doc.text(`${nightsLabel}, ${roomsLabel}`, heroRightX, rightY, { width: heroRightW, align: "right" });
-        rightY += 14;
-
-        const heroBottom = Math.max(leftY, rightY) + 18;
-        // Vertical divider separating Property block & Dates block
-        doc.moveTo(left + heroLeftW + 12, y)
-            .lineTo(left + heroLeftW + 12, heroBottom - 16)
-            .lineWidth(0.6)
-            .strokeColor(COLORS.hairline)
-            .stroke();
-
-        doc.moveTo(left, heroBottom).lineTo(right, heroBottom).lineWidth(0.75).strokeColor(COLORS.hairline).stroke();
-
-        // 3. Two-Column Print Ledger: Reservation Details | Price Breakdown
-        y = heroBottom + 20;
-        const colGap = 28;
+        // 3. Two Side-by-Side Modern Bento Cards: Guest & Host | Payment Summary
+        y = heroTop + heroH + 16;
+        const colGap = 16;
         const colW = Math.floor((contentW - colGap) / 2);
         const rightColX = left + colW + colGap;
+        const cardInnerPad = 16;
+        const innerW = colW - cardInnerPad * 2;
 
-        // Left: Reservation Details
-        let ledgerLeftY = y;
-        doc.font("Helvetica-Bold").fontSize(9).fillColor(COLORS.bronze);
-        doc.text("Reservation Details", left, ledgerLeftY);
-        ledgerLeftY += 18;
+        // Pre-compute heights to keep both bento cards visually aligned
+        const bentoH = paymentId ? 212 : 188;
+        doc.roundedRect(left, y, colW, bentoH, 10).fillAndStroke(COLORS.white, COLORS.border);
+        doc.roundedRect(rightColX, y, colW, bentoH, 10).fillAndStroke(COLORS.white, COLORS.border);
 
-        ledgerLeftY = drawKeyValueRow(doc, {
-            x: left, y: ledgerLeftY, width: colW,
+        // Card Headers
+        doc.roundedRect(left, y, colW, 32, 10).fill(COLORS.coolSurfaceAlt);
+        doc.rect(left, y + 22, colW, 10).fill(COLORS.coolSurfaceAlt);
+        doc.moveTo(left, y + 32).lineTo(left + colW, y + 32).lineWidth(0.6).strokeColor(COLORS.border).stroke();
+
+        doc.roundedRect(rightColX, y, colW, 32, 10).fill(COLORS.coolSurfaceAlt);
+        doc.rect(rightColX, y + 22, colW, 10).fill(COLORS.coolSurfaceAlt);
+        doc.moveTo(rightColX, y + 32).lineTo(rightColX + colW, y + 32).lineWidth(0.6).strokeColor(COLORS.border).stroke();
+
+        doc.font("Helvetica-Bold").fontSize(9).fillColor(COLORS.ink);
+        doc.text("Guest & Host Details", left + cardInnerPad, y + 11, { lineBreak: false });
+        doc.text("Payment Summary", rightColX + cardInnerPad, y + 11, { lineBreak: false });
+
+        // Payment badge on right card header
+        doc.font("Helvetica-Bold").fontSize(7.5);
+        const pmBadgeW = doc.widthOfString(paymentMeta.pillText) + 14;
+        const pmBadgeX = rightColX + colW - cardInnerPad - pmBadgeW;
+        doc.roundedRect(pmBadgeX, y + 8, pmBadgeW, 16, 8)
+            .fill(paymentMeta.isPaid ? COLORS.emeraldTint : COLORS.brandTint);
+        doc.fillColor(paymentMeta.isPaid ? COLORS.emerald : COLORS.brand)
+            .text(paymentMeta.pillText, pmBadgeX, y + 12.5, { width: pmBadgeW, align: "center", lineBreak: false });
+
+        // Left Card Rows
+        let ly = y + 44;
+        ly = drawKeyValueRow(doc, {
+            x: left + cardInnerPad, y: ly, width: innerW,
             label: "Guest Name", value: guestName, valueFont: "Helvetica-Bold",
         });
-        ledgerLeftY = drawKeyValueRow(doc, {
-            x: left, y: ledgerLeftY, width: colW,
+        ly = drawKeyValueRow(doc, {
+            x: left + cardInnerPad, y: ly, width: innerW,
             label: "Guest Email", value: guestEmail, valueFont: "Courier",
         });
-        ledgerLeftY = drawKeyValueRow(doc, {
-            x: left, y: ledgerLeftY, width: colW,
+        ly = drawKeyValueRow(doc, {
+            x: left + cardInnerPad, y: ly, width: innerW,
             label: "Host Name", value: hostName, valueFont: "Helvetica-Bold",
         });
-        ledgerLeftY = drawKeyValueRow(doc, {
-            x: left, y: ledgerLeftY, width: colW,
-            label: "Host Contact", value: hostEmail, valueFont: "Courier",
+        ly = drawKeyValueRow(doc, {
+            x: left + cardInnerPad, y: ly, width: innerW,
+            label: "Host Email", value: hostEmail, valueFont: "Courier",
         });
-        ledgerLeftY = drawKeyValueRow(doc, {
-            x: left, y: ledgerLeftY, width: colW,
-            label: "Booking Date", value: issuedOn, valueFont: "Courier", divider: false,
+        drawKeyValueRow(doc, {
+            x: left + cardInnerPad, y: ly, width: innerW,
+            label: "Issued On", value: issuedOn, valueFont: "Courier", divider: false,
         });
 
-        // Right: Price Breakdown
-        let ledgerRightY = y;
-        doc.font("Helvetica-Bold").fontSize(9).fillColor(COLORS.bronze);
-        doc.text("Price Breakdown", rightColX, ledgerRightY, { width: 110, lineBreak: false });
-        doc.font("Helvetica").fontSize(8).fillColor(COLORS.inkMuted);
-        doc.text("Pay at property (Cash)", rightColX, ledgerRightY + 0.5, { width: colW, align: "right" });
-        ledgerRightY += 18;
-
+        // Right Card Rows
+        let ry = y + 44;
         const rateLine = `${formatInrWhole(derivedRate)} x ${nights} ${nights === 1 ? "night" : "nights"} x ${roomsCount} ${roomsCount === 1 ? "room" : "rooms"}`;
-        ledgerRightY = drawKeyValueRow(doc, {
-            x: rightColX, y: ledgerRightY, width: colW,
+        ry = drawKeyValueRow(doc, {
+            x: rightColX + cardInnerPad, y: ry, width: innerW,
             label: rateLine, value: totalFormatted, valueFont: "Courier", labelRatio: 0.62,
         });
-        ledgerRightY = drawKeyValueRow(doc, {
-            x: rightColX, y: ledgerRightY, width: colW,
-            label: "Stayora Platform Fee", value: "INR 0", valueFont: "Courier", valueColor: COLORS.positive, labelRatio: 0.62,
+        ry = drawKeyValueRow(doc, {
+            x: rightColX + cardInnerPad, y: ry, width: innerW,
+            label: "Stayora Platform Fee", value: "INR 0", valueFont: "Courier", valueColor: COLORS.emerald, labelRatio: 0.62,
         });
-        ledgerRightY = drawKeyValueRow(doc, {
-            x: rightColX, y: ledgerRightY, width: colW,
-            label: "Order Reference", value: orderRef, valueFont: "Courier", valueColor: COLORS.inkSecondary, divider: false, labelRatio: 0.44,
+        ry = drawKeyValueRow(doc, {
+            x: rightColX + cardInnerPad, y: ry, width: innerW,
+            label: "Order Reference", value: orderRef, valueFont: "Courier", valueColor: COLORS.inkSecondary, divider: Boolean(paymentId), labelRatio: 0.44,
         });
-
-        // Formal Double-Underlined Accounting Total
-        ledgerRightY += 4;
-        doc.moveTo(rightColX, ledgerRightY).lineTo(rightColX + colW, ledgerRightY).lineWidth(1.2).strokeColor(COLORS.ink).stroke();
-        ledgerRightY += 10;
-
-        doc.font("Helvetica-Bold").fontSize(10).fillColor(COLORS.ink);
-        doc.text("Total Payable (INR)", rightColX, ledgerRightY + 2, { width: 120, lineBreak: false });
-        doc.font("Courier-Bold").fontSize(14).fillColor(COLORS.ink);
-        doc.text(totalFormatted, rightColX, ledgerRightY, { width: colW, align: "right" });
-
-        ledgerRightY += 22;
-        doc.moveTo(rightColX, ledgerRightY).lineTo(rightColX + colW, ledgerRightY).lineWidth(0.75).strokeColor(COLORS.ink).stroke();
-        doc.moveTo(rightColX, ledgerRightY + 2.5).lineTo(rightColX + colW, ledgerRightY + 2.5).lineWidth(0.75).strokeColor(COLORS.ink).stroke();
-
-        const ledgerBottom = Math.max(ledgerLeftY, ledgerRightY + 6) + 16;
-        doc.moveTo(left, ledgerBottom).lineTo(right, ledgerBottom).lineWidth(0.75).strokeColor(COLORS.hairline).stroke();
-
-        // 4. Cancellation Policy & Important Information
-        y = ledgerBottom + 18;
-        let infoLeftY = y;
-        doc.font("Helvetica-Bold").fontSize(9).fillColor(COLORS.ink);
-        doc.text("Cancellation Policy", left, infoLeftY, { width: colW });
-        infoLeftY += 14;
-        doc.font("Helvetica").fontSize(8.5).fillColor(COLORS.inkSecondary);
-        doc.text(policyCopy, left, infoLeftY, { width: colW, lineGap: 3 });
-        infoLeftY = doc.y;
-
-        let infoRightY = y;
-        doc.font("Helvetica-Bold").fontSize(9).fillColor(COLORS.ink);
-        doc.text("Important Information", rightColX, infoRightY, { width: colW });
-        infoRightY += 14;
-        doc.font("Helvetica").fontSize(8.5).fillColor(COLORS.inkSecondary);
-
-        const bullets = [
-            "Carry a valid government-issued photo ID for all guests at check-in.",
-            "Early check-in or late check-out is subject to property availability.",
-            `For support, email ${supportEmail}.`,
-        ];
-        for (const bullet of bullets) {
-            doc.circle(rightColX + 3, infoRightY + 4, 1.5).fill(COLORS.inkSecondary);
-            doc.text(bullet, rightColX + 10, infoRightY, { width: colW - 10, lineGap: 2 });
-            infoRightY = doc.y + 4;
+        if (paymentId) {
+            drawKeyValueRow(doc, {
+                x: rightColX + cardInnerPad, y: ry, width: innerW,
+                label: "Transaction ID", value: paymentId, valueFont: "Courier", valueColor: COLORS.inkSecondary, divider: false, labelRatio: 0.44,
+            });
         }
 
-        const infoBottom = Math.max(infoLeftY, infoRightY) + 16;
-        doc.moveTo(left, infoBottom).lineTo(right, infoBottom).lineWidth(0.75).strokeColor(COLORS.hairline).stroke();
+        // Highlighted Total Bar pinned cleanly at bottom of Right Card
+        const totalBarH = 34;
+        const totalBarY = y + bentoH - totalBarH;
+        doc.roundedRect(rightColX, totalBarY, colW, totalBarH, 10)
+            .fill(COLORS.coolSurface);
+        doc.rect(rightColX, totalBarY, colW, 10).fill(COLORS.coolSurface);
+        doc.moveTo(rightColX, totalBarY).lineTo(rightColX + colW, totalBarY).lineWidth(0.75).strokeColor(COLORS.border).stroke();
 
-        // 5. Quick Check-in Verification QR Code Block
-        y = infoBottom + 20;
-        const qrBoxSize = 112;
-        const qrImgSize = 90;
-        const qrBoxX = right - qrBoxSize;
-        const qrTextW = qrBoxX - left - 24;
+        doc.font("Helvetica-Bold").fontSize(9.5).fillColor(COLORS.ink);
+        doc.text(paymentMeta.totalLabel, rightColX + cardInnerPad, totalBarY + 11, { width: 120, lineBreak: false });
+        doc.font("Courier-Bold").fontSize(13).fillColor(COLORS.brand);
+        doc.text(totalFormatted, rightColX + cardInnerPad, totalBarY + 9.5, { width: innerW, align: "right" });
 
-        doc.font("Helvetica-Bold").fontSize(10).fillColor(COLORS.ink);
-        doc.text("Quick Check-in QR Code", left, y + 10, { width: qrTextW });
+        // 4. Bottom Section: Policy + Notes (Left) & Quick Check-in QR Pass (Right)
+        y = y + bentoH + 18;
+        const passH = 148;
+        const qrPanelW = 198;
+        const notesW = contentW - qrPanelW - 16;
 
+        // Left: Cancellation Policy & Check-in Guidelines
+        doc.roundedRect(left, y, notesW, passH, 10).fillAndStroke(COLORS.white, COLORS.border);
+        let ny = y + 16;
+        doc.font("Helvetica-Bold").fontSize(9).fillColor(COLORS.ink);
+        doc.text("Cancellation Policy", left + 16, ny, { width: notesW - 32 });
+        ny += 14;
         doc.font("Helvetica").fontSize(8.5).fillColor(COLORS.inkSecondary);
-        doc.text(
-            "Scan this QR code at reception with any smartphone camera to view confirmed booking details including reference ID, guest name, stay dates, and room count.",
-            left,
-            y + 26,
-            { width: qrTextW, lineGap: 3 }
-        );
+        doc.text(policyCopy, left + 16, ny, { width: notesW - 32, lineGap: 2.5 });
+        ny = doc.y + 12;
 
-        doc.font("Courier").fontSize(8).fillColor(COLORS.inkMuted);
-        doc.text(`Booking ID: ${bookingId}`, left, doc.y + 10, { width: qrTextW });
-
-        // Crisp QR Code Plaque
-        const plaqueH = qrImgSize + 28;
-        doc.roundedRect(qrBoxX, y, qrBoxSize, plaqueH, 4)
-            .fillAndStroke(COLORS.white, COLORS.hairline);
-
-        doc.image(qrBuffer, qrBoxX + (qrBoxSize - qrImgSize) / 2, y + 8, {
-            width: qrImgSize,
-            height: qrImgSize,
-        });
-
-        doc.font("Courier-Bold").fontSize(8.5).fillColor(COLORS.ink);
-        doc.text(shortRef, qrBoxX, y + qrImgSize + 13, { width: qrBoxSize, align: "center" });
-
-        // 6. Quiet Document Colophon Footer (always stays on page 1)
-        const footerY = Math.min(Math.max(y + plaqueH + 22, pageH - 68), pageH - 62);
-        doc.moveTo(left, footerY).lineTo(right, footerY).lineWidth(0.5).strokeColor(COLORS.hairline).stroke();
-
+        doc.font("Helvetica-Bold").fontSize(9).fillColor(COLORS.ink);
+        doc.text("Check-in Guidelines", left + 16, ny, { width: notesW - 32 });
+        ny += 14;
         doc.font("Helvetica").fontSize(8).fillColor(COLORS.inkMuted);
-        doc.text(
-            "This is a computer-generated booking confirmation. No signature required.",
-            left,
-            footerY + 10,
-            { width: contentW - 100, lineBreak: false }
-        );
-        doc.font("Courier").fontSize(8).fillColor(COLORS.inkSecondary);
+        const bullets = [
+            "Carry a valid government photo ID for all guests at check-in.",
+            "Early check-in or late check-out is subject to availability.",
+            `Need help? Contact ${supportEmail}`,
+        ];
+        for (const bullet of bullets) {
+            doc.circle(left + 19, ny + 3.5, 1.4).fill(COLORS.brand);
+            doc.text(bullet, left + 26, ny, { width: notesW - 42, lineGap: 1.5 });
+            ny = doc.y + 3;
+        }
+
+        // Right: Modern QR Pass Card
+        const qrX = right - qrPanelW;
+        doc.roundedRect(qrX, y, qrPanelW, passH, 10).fillAndStroke(COLORS.coolSurface, COLORS.border);
+
+        const qrSize = 86;
+        const qrFrameX = qrX + (qrPanelW - (qrSize + 14)) / 2;
+        const qrFrameY = y + 14;
+        doc.roundedRect(qrFrameX, qrFrameY, qrSize + 14, qrSize + 14, 8)
+            .fillAndStroke(COLORS.white, COLORS.border);
+        doc.image(qrBuffer, qrFrameX + 7, qrFrameY + 7, { width: qrSize, height: qrSize });
+
+        doc.font("Helvetica-Bold").fontSize(8.5).fillColor(COLORS.ink);
+        doc.text("Quick Check-in QR Pass", qrX + 12, qrFrameY + qrSize + 20, { width: qrPanelW - 24, align: "center" });
+        doc.font("Courier").fontSize(7.5).fillColor(COLORS.inkMuted);
+        doc.text(bookingId, qrX + 12, qrFrameY + qrSize + 33, { width: qrPanelW - 24, align: "center" });
+
+        // 5. Clean Minimal Footer
+        const footerY = pageH - 56;
+        doc.moveTo(left, footerY).lineTo(right, footerY).lineWidth(0.5).strokeColor(COLORS.border).stroke();
+        doc.font("Helvetica").fontSize(8).fillColor(COLORS.inkMuted);
+        doc.text("Stayora Verified Stay Voucher", left, footerY + 10, { width: contentW / 2, lineBreak: false });
+        doc.font("Courier").fontSize(8).fillColor(COLORS.brand);
         doc.text("bookstayora.in", left, footerY + 10, { width: contentW, align: "right", lineBreak: false });
 
         doc.end();

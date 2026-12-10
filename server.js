@@ -25,6 +25,11 @@ import guestRoutes from "./routes/guest.js";
 import adminRoutes from "./routes/admin.js";
 import bookingRoutes from "./routes/booking.js";
 import pageRoutes from "./routes/pages.js";
+import webhookRoutes from "./routes/webhook.js";
+import {
+    startReconciliationScheduler,
+    stopReconciliationScheduler,
+} from "./utils/razorpayService.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -47,12 +52,15 @@ app.set("layout", "layouts/boilerplate.ejs");
 // "Origin: null" on same-site POST form submissions and fail Origin === Host CSRF checks.
 app.use(
     helmet({
+        crossOriginOpenerPolicy: { policy: "same-origin-allow-popups" },
         referrerPolicy: { policy: "strict-origin-when-cross-origin" },
         contentSecurityPolicy: {
             useDefaults: true,
             directives: {
                 "script-src": [
                     "'self'",
+                    "https://checkout.razorpay.com",
+                    "https://*.razorpay.com",
                     "https://www.googletagmanager.com",
                     "https://www.google-analytics.com",
                     "https://www.googleadservices.com",
@@ -60,6 +68,10 @@ app.use(
                 ],
                 "connect-src": [
                     "'self'",
+                    "https://api.razorpay.com",
+                    "https://lumberjack.razorpay.com",
+                    "https://checkout.razorpay.com",
+                    "https://*.razorpay.com",
                     "https://www.googletagmanager.com",
                     "https://www.google-analytics.com",
                     "https://*.google-analytics.com",
@@ -71,6 +83,8 @@ app.use(
                 "img-src": [
                     "'self'",
                     "data:",
+                    "https://cdn.razorpay.com",
+                    "https://*.razorpay.com",
                     "https://images.unsplash.com",
                     "https://res.cloudinary.com",
                     "https://tile.openstreetmap.org",
@@ -84,7 +98,15 @@ app.use(
                 ],
                 "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
                 "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
-                "frame-src": ["'self'", "https://www.googletagmanager.com", "https://td.doubleclick.net"],
+                "frame-src": [
+                    "'self'",
+                    "https://api.razorpay.com",
+                    "https://checkout.razorpay.com",
+                    "https://*.razorpay.com",
+                    "https://www.googletagmanager.com",
+                    "https://td.doubleclick.net",
+                ],
+                "form-action": ["'self'", "https://api.razorpay.com", "https://*.razorpay.com"],
                 "frame-ancestors": ["'self'"],
                 "upgrade-insecure-requests": process.env.NODE_ENV === "production" ? [] : null,
             },
@@ -200,6 +222,10 @@ const globalLimiter = rateLimit({
 });
 app.use(globalLimiter);
 
+// Step 5B: Razorpay server-to-server webhooks (must be BEFORE express.json() & csrfProtection
+// so raw request body is preserved for X-Razorpay-Signature HMAC verification)
+app.use("/webhooks", webhookRoutes);
+
 // Step 6: Parse form data & JSON (limit size to 100kb to prevent large payload DoS)
 app.use(express.urlencoded({ extended: true, limit: "100kb" }));
 app.use(express.json({ limit: "100kb" }));
@@ -289,6 +315,7 @@ async function loadHomeData() {
              FROM properties
              LEFT JOIN review ON properties.ID = review.property_id
              WHERE properties.verification_status = 'approved'
+               AND properties.deleted_at IS NULL
              GROUP BY properties.ID
              ORDER BY review_count DESC, avg_rating DESC, properties.created_at DESC
              LIMIT 120`
@@ -297,7 +324,8 @@ async function loadHomeData() {
             `SELECT COUNT(*) AS total_stays,
                     COUNT(DISTINCT city) AS total_cities
              FROM properties
-             WHERE verification_status = 'approved'`
+             WHERE verification_status = 'approved'
+               AND deleted_at IS NULL`
         ),
         db.execute(
             `SELECT city,
@@ -306,6 +334,7 @@ async function loadHomeData() {
                     MIN(price_per_night) AS min_price
              FROM properties
              WHERE verification_status = 'approved'
+               AND deleted_at IS NULL
              GROUP BY city, state
              ORDER BY stay_count DESC, city ASC
              LIMIT 8`
@@ -478,6 +507,7 @@ app.use((err, req, res, next) => {
 const PORT = Number(process.env.PORT) || 8080;
 const server = app.listen(PORT, () => {
     console.log(`Server is listening on port ${PORT}`);
+    startReconciliationScheduler();
 });
 
 // Graceful shutdown for Docker / Azure zero-downtime redeploys
@@ -486,6 +516,7 @@ async function shutdown(signal) {
     if (isShuttingDown) return;
     isShuttingDown = true;
     console.log(`${signal} received. Closing Stayora gracefully...`);
+    stopReconciliationScheduler();
 
     const forceTimer = setTimeout(() => {
         console.error("Forced shutdown after timeout.");

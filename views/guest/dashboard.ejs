@@ -51,6 +51,31 @@
         </div>
     </nav>
 
+    <% if (typeof pendingHolds !== "undefined" && pendingHolds.length > 0) { %>
+        <div class="guest-holds-stack" aria-label="Incomplete payments">
+            <% for (const hold of pendingHolds) { %>
+                <div class="guest-hold-banner">
+                    <div class="guest-hold-copy">
+                        <span class="guest-hold-badge">Payment pending &middot; ~<%= hold.minutesLeft %> min left</span>
+                        <h2 class="guest-hold-title"><%= hold.property_title %> &mdash; <%= hold.ROOM_TYPE %></h2>
+                        <p class="guest-hold-meta">
+                            <%= hold.checkInDisplay %> &rarr; <%= hold.checkOutDisplay %> &middot;
+                            <%= hold.rooms_count %> <%= hold.rooms_count === 1 ? "Room" : "Rooms" %> &middot;
+                            &#8377;<%= Number(hold.TOTAL_AMOUNT).toLocaleString("en-IN") %>
+                        </p>
+                    </div>
+                    <div class="guest-hold-actions">
+                        <a href="/bookings/resume/<%= hold.ID %>" class="guest-hold-resume-btn">Complete payment</a>
+                        <form action="/bookings/hold/<%= hold.ID %>/release" method="POST">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <button type="submit" class="guest-hold-release-btn">Release hold</button>
+                        </form>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    <% } %>
+
     <% if (bookings.length === 0) { %>
         <div class="guest-empty">
             <h2>No bookings in this tab</h2>
@@ -112,6 +137,21 @@
                                 <span class="guest-meta-value guest-ref">#<%= booking.ID.slice(0, 8).toUpperCase() %></span>
                             </div>
                         </div>
+
+                        <% if (booking.payment_method) { %>
+                            <p class="guest-policy-line">
+                                <strong>Payment:</strong>
+                                <% if (booking.payment_method === "cash") { %>
+                                    Pay on Arrival (&#8377;<%= booking.TOTAL_AMOUNT %>)
+                                <% } else if (booking.payment_status === "refunded") { %>
+                                    Paid online &middot; Refunded &#8377;<%= Number(booking.refund_amount || booking.TOTAL_AMOUNT).toLocaleString("en-IN") %><% if (booking.refund_id) { %> (<%= booking.refund_id %>)<% } %>
+                                <% } else if (booking.payment_status === "success") { %>
+                                    Paid online via <%= booking.payment_method === "net_banking" ? "Net Banking" : booking.payment_method.toUpperCase() %><% if (booking.transaction_id) { %> &middot; <%= booking.transaction_id %><% } %>
+                                <% } else { %>
+                                    <%= booking.payment_status %>
+                                <% } %>
+                            </p>
+                        <% } %>
 
                         <p class="guest-policy-line">
                             <strong>Policy:</strong> <%= booking.cancellation.policyText %>
@@ -322,16 +362,27 @@
 </div>
 
 <% if (typeof bookingConfirmed !== "undefined" && bookingConfirmed) { %>
+<%
+    const _pmRaw = String(bookingConfirmed.paymentMethod || "").toLowerCase();
+    const _isOnlinePaid = Boolean(_pmRaw && _pmRaw !== "cash");
+    const _pmBadgeLabel =
+        _pmRaw === "upi" ? "Paid via UPI" :
+        _pmRaw === "card" ? "Paid via Card" :
+        _pmRaw === "net_banking" || _pmRaw === "netbanking" ? "Paid via Net Banking" :
+        _pmRaw === "wallet" ? "Paid via Wallet" :
+        _isOnlinePaid ? "Paid via Razorpay" :
+        "Pay on Arrival";
+%>
 <div
     id="bookingConfirmedModal"
-    class="stayora-modal-backdrop guest-cancel-backdrop guest-confirmed-backdrop"
+    class="stayora-modal-backdrop guest-confirmed-backdrop"
     role="dialog"
     aria-modal="true"
     aria-labelledby="confirmedModalTitle"
     aria-describedby="confirmedModalSubtitle"
     hidden
 >
-    <div class="stayora-modal guest-cancel-modal guest-confirmed-modal">
+    <div class="stayora-modal guest-confirmed-modal">
         <div class="guest-cancel-grabber" aria-hidden="true"></div>
 
         <button
@@ -340,7 +391,7 @@
             class="guest-modal-close-btn"
             aria-label="Close booking confirmation dialog"
         >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
@@ -349,59 +400,84 @@
         <div class="guest-confirmed-stage" aria-hidden="true">
             <span class="guest-confirmed-ripple guest-confirmed-ripple-1"></span>
             <span class="guest-confirmed-ripple guest-confirmed-ripple-2"></span>
-            <svg class="guest-confirmed-ring-svg" viewBox="0 0 64 64" fill="none">
-                <circle class="guest-confirmed-ring-track" cx="32" cy="32" r="29" stroke-width="2"></circle>
-                <circle class="guest-confirmed-ring-arc" cx="32" cy="32" r="29" stroke-width="2.2" stroke-linecap="round"></circle>
+            <span class="guest-confetti-dot guest-confetti-1"></span>
+            <span class="guest-confetti-dot guest-confetti-2"></span>
+            <span class="guest-confetti-dot guest-confetti-3"></span>
+            <span class="guest-confetti-dot guest-confetti-4"></span>
+            <span class="guest-confetti-dot guest-confetti-5"></span>
+            <span class="guest-confetti-dot guest-confetti-6"></span>
+            <span class="guest-confetti-dot guest-confetti-7"></span>
+            <span class="guest-confetti-dot guest-confetti-8"></span>
+            <svg class="guest-confirmed-ring-svg" viewBox="0 0 76 76" fill="none">
+                <circle class="guest-confirmed-ring-track" cx="38" cy="38" r="34" stroke-width="2.5"></circle>
+                <circle class="guest-confirmed-ring-arc" cx="38" cy="38" r="34" stroke-width="3" stroke-linecap="round"></circle>
             </svg>
             <div class="guest-confirmed-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline class="guest-confirmed-check" points="5 12.5 10 17.5 19 7.5"></polyline>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline class="guest-confirmed-check" points="5 12.8 9.8 17.5 19.2 7.5"></polyline>
                 </svg>
             </div>
         </div>
 
-        <h2 id="confirmedModalTitle" class="guest-cancel-title">Booking confirmed.</h2>
-        <p id="confirmedModalSubtitle" class="guest-cancel-subtitle">
-            A confirmation email has been sent to <strong class="guest-confirmed-email"><%= bookingConfirmed.email %></strong>.
+        <div class="guest-confirmed-pill-row">
+            <span class="guest-confirmed-status-pill <%= _isOnlinePaid ? 'is-paid' : 'is-poa' %>">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                <%= _pmBadgeLabel %>
+            </span>
+        </div>
+
+        <h2 id="confirmedModalTitle" class="guest-confirmed-title">Reservation confirmed</h2>
+        <p id="confirmedModalSubtitle" class="guest-confirmed-subtitle">
+            Your stay pass and PDF voucher have been sent to <strong class="guest-confirmed-email"><%= bookingConfirmed.email %></strong>
         </p>
 
-        <div class="guest-cancel-summary-card guest-confirmed-card">
-            <div class="guest-cancel-summary-row">
-                <span class="guest-modal-policy-label">Your Stay</span>
-                <p class="guest-cancel-stay-name"><%= bookingConfirmed.hotelName %></p>
-                <p class="guest-cancel-stay-meta">
-                    <%= bookingConfirmed.roomType %> &middot;
-                    <%= bookingConfirmed.roomsCount %> <%= bookingConfirmed.roomsCount === 1 ? "Room" : "Rooms" %> &middot;
-                    <%= bookingConfirmed.nights %> <%= bookingConfirmed.nights === 1 ? "Night" : "Nights" %> &middot;
-                    <%= bookingConfirmed.guests %> <%= bookingConfirmed.guests === 1 ? "Guest" : "Guests" %>
-                </p>
+        <div class="guest-confirmed-pass">
+            <div class="guest-confirmed-pass-head">
+                <p class="guest-confirmed-stay-title"><%= bookingConfirmed.hotelName %></p>
+                <div class="guest-confirmed-chips">
+                    <span class="guest-confirmed-chip"><%= bookingConfirmed.roomType %></span>
+                    <span class="guest-confirmed-chip"><%= bookingConfirmed.roomsCount %> <%= bookingConfirmed.roomsCount === 1 ? "Room" : "Rooms" %></span>
+                    <span class="guest-confirmed-chip"><%= bookingConfirmed.guests %> <%= bookingConfirmed.guests === 1 ? "Guest" : "Guests" %></span>
+                </div>
             </div>
 
-            <div class="guest-confirmed-dates-grid">
+            <div class="guest-confirmed-timeline">
                 <div class="guest-confirmed-date-cell">
-                    <span class="guest-modal-policy-label">Check-In</span>
+                    <span class="guest-confirmed-field-label">Check-in</span>
                     <p class="guest-confirmed-date-val"><%= bookingConfirmed.checkIn %></p>
                 </div>
-                <div class="guest-confirmed-date-cell">
-                    <span class="guest-modal-policy-label">Check-Out</span>
+                <div class="guest-confirmed-nights-bridge" aria-hidden="true">
+                    <span class="guest-confirmed-nights-pill"><%= bookingConfirmed.nights %> <%= bookingConfirmed.nights === 1 ? "night" : "nights" %></span>
+                </div>
+                <div class="guest-confirmed-date-cell is-right">
+                    <span class="guest-confirmed-field-label">Check-out</span>
                     <p class="guest-confirmed-date-val"><%= bookingConfirmed.checkOut %></p>
                 </div>
             </div>
 
+            <div class="guest-confirmed-tear" aria-hidden="true">
+                <span class="guest-confirmed-notch is-left"></span>
+                <span class="guest-confirmed-dash"></span>
+                <span class="guest-confirmed-notch is-right"></span>
+            </div>
+
             <div class="guest-confirmed-total-row">
                 <div>
-                    <span class="guest-modal-policy-label">Booking Ref</span>
+                    <span class="guest-confirmed-field-label">Booking ref</span>
                     <span class="guest-confirmed-ref">#<%= bookingConfirmed.bookingRef %></span>
                 </div>
                 <div class="guest-confirmed-total-right">
-                    <span class="guest-modal-policy-label">Total Paid</span>
+                    <span class="guest-confirmed-field-label"><%= _isOnlinePaid ? "Total paid" : "Due at property" %></span>
                     <span class="guest-confirmed-price">&#8377;<%= bookingConfirmed.totalAmount %></span>
                 </div>
             </div>
         </div>
 
         <button type="button" id="confirmedModalDoneBtn" class="guest-confirmed-btn-done">
-            Done
+            View my trips
         </button>
     </div>
 </div>

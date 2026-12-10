@@ -49,7 +49,7 @@ body:has(.ab-home) .site-header::before {
     background: #ffffff;
     border-bottom: 1px solid rgba(31, 27, 22, 0.06);
     box-shadow: none;
-    transition: border-color 180ms var(--ab-ease), box-shadow 220ms var(--ab-ease);
+    transition: border-color 180ms var(--ab-ease);
 }
 
 body:has(.ab-home) .site-header.is-scrolled::before {
@@ -75,8 +75,7 @@ body:has(.ab-home) .site-header.is-scrolled::before {
             opacity 210ms var(--ab-ease),
             transform 250ms var(--ab-ease),
             visibility 0s linear 250ms,
-            border-color 160ms var(--ab-ease),
-            box-shadow 180ms var(--ab-ease);
+            border-color 160ms var(--ab-ease);
     }
 
     body:has(.ab-home).is-ab-search-compact .site-header .nav-search {
@@ -88,8 +87,7 @@ body:has(.ab-home) .site-header.is-scrolled::before {
             opacity 240ms var(--ab-ease) 40ms,
             transform 300ms var(--ab-ease) 15ms,
             visibility 0s linear 0s,
-            border-color 160ms var(--ab-ease),
-            box-shadow 180ms var(--ab-ease);
+            border-color 160ms var(--ab-ease);
     }
 }
 

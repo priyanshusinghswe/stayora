@@ -60,7 +60,7 @@ pageRouter.get("/categories", async (req, res, next) => {
                 const [rows] = await db.execute(
                     `SELECT ID, title, image, city, state, price_per_night, PROPERTY_TYPE
                      FROM properties
-                     WHERE PROPERTY_TYPE = ? AND verification_status = 'approved'
+                     WHERE PROPERTY_TYPE = ? AND verification_status = 'approved' AND deleted_at IS NULL
                      ORDER BY price_per_night ASC
                      LIMIT 28`,
                     [categoryItem.type]
@@ -135,7 +135,7 @@ pageRouter.get("/destinations", async (req, res, next) => {
                     COUNT(*) AS stay_count,
                     MIN(price_per_night) AS min_price
              FROM properties
-             WHERE verification_status = 'approved'
+             WHERE verification_status = 'approved' AND deleted_at IS NULL
              GROUP BY city, state
              ORDER BY stay_count DESC, city ASC
              LIMIT 12`
@@ -229,7 +229,7 @@ pageRouter.get("/sitemap.xml", async (req, res, next) => {
         const [rows] = await db.execute(
             `SELECT ID, updated_at
              FROM properties
-             WHERE verification_status = 'approved'
+             WHERE verification_status = 'approved' AND deleted_at IS NULL
              ORDER BY updated_at DESC
              LIMIT 1000`
         );

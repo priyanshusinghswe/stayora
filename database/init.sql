@@ -58,6 +58,8 @@ CREATE TABLE properties (
   rejection_reason TEXT,
   verification_doc_url VARCHAR(500),
   walkthrough_video_url VARCHAR(500),
+  deleted_at TIMESTAMP NULL,
+  INDEX idx_properties_active (deleted_at, verification_status),
   FOREIGN KEY (HOST_ID) REFERENCES users(ID),
   FOREIGN KEY (verified_by_admin_user_id) REFERENCES users(ID) ON DELETE SET NULL
 );
@@ -90,6 +92,8 @@ CREATE TABLE rooms (
   TOTAL_ROOMS INT NOT NULL,
   PRICE_PER_NIGHT DECIMAL(10, 2) NOT NULL,
   CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  deleted_at TIMESTAMP NULL,
+  INDEX idx_rooms_active (property_id, deleted_at),
   FOREIGN KEY (property_id) REFERENCES properties(ID) ON DELETE CASCADE
 );
 
@@ -121,9 +125,12 @@ CREATE TABLE bookings (
   GUESTS INT NOT NULL,
   rooms_count INT NOT NULL DEFAULT 1,
   TOTAL_AMOUNT DECIMAL(10, 2) NOT NULL,
-  STATUS ENUM('pending', 'confirmed', 'cancelled', 'completed') DEFAULT 'pending',
+  STATUS ENUM('pending', 'confirmed', 'cancelled', 'completed', 'expired') DEFAULT 'pending',
+  hold_expires_at TIMESTAMP NULL,
   CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   cancellation_policy TEXT,
+  INDEX idx_bookings_room_status_dates (ROOM_ID, STATUS, CHECK_IN_DATE, CHECK_OUT_DATE),
+  INDEX idx_bookings_pending_hold (STATUS, hold_expires_at),
   FOREIGN KEY (USER_ID) REFERENCES users(ID),
   FOREIGN KEY (ROOM_ID) REFERENCES rooms(ID)
 );
@@ -136,6 +143,11 @@ CREATE TABLE payments (
   PAYMENT_METHOD ENUM('upi', 'card', 'net_banking', 'wallet', 'cash'),
   PAYMENT_STATUS ENUM('pending', 'success', 'failed', 'refunded') DEFAULT 'pending',
   TRANSACTION_ID VARCHAR(255) UNIQUE,
+  razorpay_order_id VARCHAR(100) UNIQUE,
+  razorpay_signature VARCHAR(255),
+  refund_id VARCHAR(100),
+  refund_amount DECIMAL(10, 2),
+  refunded_at TIMESTAMP NULL,
   CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (BOOKING_ID) REFERENCES bookings(ID)
 );

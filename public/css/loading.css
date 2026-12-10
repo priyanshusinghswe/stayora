@@ -190,13 +190,13 @@
     display: none;
 }
 
-/* 4. Warm Limestone Skeleton Cards (Matches Live Listing Cards 1:1) */
+/* 4. GPU-Composited Skeleton Cards (Matches Live Listing Cards 1:1) */
 @keyframes stayoraSkeletonSheen {
     0% {
-        background-position: 200% 0;
+        transform: translate3d(-100%, 0, 0);
     }
     100% {
-        background-position: -200% 0;
+        transform: translate3d(100%, 0, 0);
     }
 }
 
@@ -212,14 +212,24 @@
 }
 
 .stayora-skeleton-block {
+    position: relative;
+    overflow: hidden;
+    background-color: #f1f5f9;
+}
+
+.stayora-skeleton-block::after {
+    content: "";
+    position: absolute;
+    inset: 0;
     background: linear-gradient(
         105deg,
-        #f4f4f2 28%,
-        #fafaf9 48%,
-        #f4f4f2 68%
+        transparent 25%,
+        rgba(255, 255, 255, 0.72) 50%,
+        transparent 75%
     );
-    background-size: 240% 100%;
-    animation: stayoraSkeletonSheen 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    transform: translate3d(-100%, 0, 0);
+    animation: stayoraSkeletonSheen 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    will-change: transform;
 }
 
 .listing-skeleton-card {
