@@ -324,8 +324,9 @@ document.addEventListener("DOMContentLoaded", () => {
         let confirmedCloseTimer = null;
 
         function closeConfirmedModal() {
-            if (confirmedModal.hidden) return;
+            if (!confirmedModal.classList.contains("is-open")) return;
             confirmedModal.classList.remove("is-open");
+            confirmedModal.setAttribute("aria-hidden", "true");
 
             confirmedCloseTimer = window.setTimeout(() => {
                 confirmedCloseTimer = null;
@@ -333,17 +334,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     confirmedModal.hidden = true;
                     unlockBodyScroll();
                 }
-            }, 230);
+            }, 180);
         }
 
         if (confirmedCloseTimer) {
             window.clearTimeout(confirmedCloseTimer);
         }
-        confirmedModal.hidden = false;
         lockBodyScroll();
-        void confirmedModal.offsetWidth;
 
         window.requestAnimationFrame(() => {
+            confirmedModal.setAttribute("aria-hidden", "false");
             confirmedModal.classList.add("is-open");
             if (confirmedDoneBtn) {
                 confirmedDoneBtn.focus({ preventScroll: true });
@@ -364,7 +364,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         document.addEventListener("keydown", (event) => {
-            if (confirmedModal.hidden) return;
+            if (!confirmedModal.classList.contains("is-open")) return;
 
             if (event.key === "Escape") {
                 closeConfirmedModal();

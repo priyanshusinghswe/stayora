@@ -94,11 +94,16 @@ if (timerEl) {
 
     function renderTimer() {
         const safeSeconds = Math.max(0, remainingSeconds);
-        const mins = String(Math.floor(safeSeconds / 60)).padStart(2, "0");
-        const secs = String(safeSeconds % 60).padStart(2, "0");
-        timerEl.textContent = `${mins}:${secs}`;
+
+        // Skip background DOM writes while Razorpay's cross-origin modal is active
+        if (!document.body.classList.contains("is-rzp-open") || safeSeconds <= 0) {
+            const mins = String(Math.floor(safeSeconds / 60)).padStart(2, "0");
+            const secs = String(safeSeconds % 60).padStart(2, "0");
+            timerEl.textContent = `${mins}:${secs}`;
+        }
 
         if (safeSeconds <= 0) {
+            document.body.classList.remove("is-rzp-open");
             sessionExpired = true;
             timerEl.classList.remove("is-warning");
             timerEl.classList.add("is-expired");
@@ -285,6 +290,7 @@ async function startRazorpayCheckout() {
             modal: {
                 ondismiss: function () {
                     document.body.classList.remove("is-rzp-open");
+                    if (typeof renderTimer === "function") renderTimer();
                     setPayButtonLoading(false);
                 },
             },
@@ -294,6 +300,7 @@ async function startRazorpayCheckout() {
 
         rzp.on("payment.failed", function (failEvent) {
             document.body.classList.remove("is-rzp-open");
+            if (typeof renderTimer === "function") renderTimer();
             const desc =
                 failEvent?.error?.description ||
                 "Payment was not completed. You can retry or switch to Pay on Arrival.";

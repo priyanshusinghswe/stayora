@@ -1118,75 +1118,29 @@ body.stayora-modal-open {
     .guest-confirmed-modal,
     .guest-confirmed-btn-done,
     .guest-confirmed-icon,
-    .guest-confirmed-check,
-    .guest-confirmed-ripple,
-    .guest-confirmed-ring-arc,
-    .guest-confirmed-pill-row,
-    .guest-confirmed-title,
-    .guest-confirmed-subtitle,
-    .guest-confirmed-pass {
+    .guest-confirmed-halo {
         transition: none !important;
         animation: none !important;
     }
 
-    .guest-confirmed-ripple,
-    .guest-confetti-dot {
+    .guest-confirmed-halo {
         display: none !important;
     }
 
-    .guest-confirmed-ring-arc,
-    .guest-confirmed-check {
-        stroke-dashoffset: 0 !important;
-    }
-
-    .guest-confirmed-icon,
-    .guest-confirmed-pill-row,
-    .guest-confirmed-title,
-    .guest-confirmed-subtitle,
-    .guest-confirmed-pass,
-    .guest-confirmed-btn-done {
+    .guest-confirmed-icon {
         opacity: 1 !important;
         transform: none !important;
     }
 }
 
-@keyframes stayoraConfirmedWaveOuter {
+@keyframes stayoraConfirmedHalo {
     0% {
-        transform: scale(0.82);
-        opacity: 0.45;
-    }
-    70% {
-        opacity: 0.14;
+        transform: scale3d(0.86, 0.86, 1);
+        opacity: 0.42;
     }
     100% {
-        transform: scale(2.05);
+        transform: scale3d(1.52, 1.52, 1);
         opacity: 0;
-    }
-}
-
-@keyframes stayoraConfirmedWaveInner {
-    0% {
-        transform: scale(0.88);
-        opacity: 0.5;
-    }
-    100% {
-        transform: scale(1.62);
-        opacity: 0;
-    }
-}
-
-@keyframes stayoraConfettiBurst {
-    0% {
-        opacity: 0;
-        transform: translate3d(0, 0, 0) scale(0.4);
-    }
-    24% {
-        opacity: 1;
-        transform: translate3d(calc(var(--cx) * 0.55), calc(var(--cy) * 0.55), 0) scale(1);
-    }
-    100% {
-        opacity: 0;
-        transform: translate3d(var(--cx), var(--cy), 0) scale(0.65);
     }
 }
 
@@ -1206,9 +1160,17 @@ body.stayora-modal-open {
     --gc-emerald-border: #a7f3d0;
     --gc-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-    background-color: rgba(15, 23, 42, 0.56);
+    background-color: rgba(15, 23, 42, 0.54);
     padding: 20px;
-    transition: opacity 0.22s var(--gc-ease);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.16s var(--gc-ease), visibility 0s linear 0.16s;
+}
+
+.guest-confirmed-backdrop.is-open {
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.16s var(--gc-ease), visibility 0s linear 0s;
 }
 
 .guest-confirmed-modal {
@@ -1219,16 +1181,14 @@ body.stayora-modal-open {
     border-radius: 24px;
     background-color: var(--gc-surface);
     border: 1px solid var(--gc-border);
-    box-shadow:
-        0 28px 64px -16px rgba(15, 23, 42, 0.26),
-        0 8px 24px -8px rgba(15, 23, 42, 0.1);
+    box-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.22);
     text-align: center;
-    will-change: transform, opacity;
-    transform: translate3d(0, 18px, 0) scale(0.96);
+    contain: layout paint;
+    transform: translate3d(0, 10px, 0) scale(0.985);
     opacity: 0;
     transition:
-        transform 0.42s var(--gc-ease),
-        opacity 0.28s ease;
+        transform 0.22s var(--gc-ease),
+        opacity 0.18s ease;
 }
 
 .guest-confirmed-backdrop.is-open .guest-confirmed-modal {
@@ -1238,77 +1198,27 @@ body.stayora-modal-open {
 
 .guest-confirmed-stage {
     position: relative;
-    width: 76px;
-    height: 76px;
-    margin: 0 auto 16px;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 14px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.guest-confirmed-ripple {
+.guest-confirmed-halo {
     position: absolute;
-    inset: 6px;
+    inset: 4px;
     border-radius: 50%;
-    border: 1.5px solid rgba(16, 185, 129, 0.5);
-    background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0) 70%);
+    border: 2px solid var(--gc-emerald);
     opacity: 0;
     pointer-events: none;
-    transform: scale(0.84);
+    transform: scale3d(0.86, 0.86, 1);
+    will-change: transform, opacity;
 }
 
-.guest-confirmed-backdrop.is-open .guest-confirmed-ripple-1 {
-    animation: stayoraConfirmedWaveOuter 1.15s var(--gc-ease) 0.22s forwards;
-}
-
-.guest-confirmed-backdrop.is-open .guest-confirmed-ripple-2 {
-    animation: stayoraConfirmedWaveInner 0.9s var(--gc-ease) 0.36s forwards;
-}
-
-.guest-confetti-dot {
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.guest-confetti-1 { --cx: -44px; --cy: -34px; background-color: #10b981; }
-.guest-confetti-2 { --cx: 46px; --cy: -32px; background-color: #0284c7; }
-.guest-confetti-3 { --cx: 54px; --cy: 4px; background-color: #10b981; border-radius: 2px; }
-.guest-confetti-4 { --cx: -54px; --cy: 6px; background-color: #0ea5e9; border-radius: 2px; }
-.guest-confetti-5 { --cx: -36px; --cy: 38px; background-color: #34d399; }
-.guest-confetti-6 { --cx: 38px; --cy: 36px; background-color: #1b4d7e; }
-.guest-confetti-7 { --cx: 0px; --cy: -52px; background-color: #0284c7; border-radius: 2px; }
-.guest-confetti-8 { --cx: 18px; --cy: -48px; background-color: #10b981; }
-
-.guest-confirmed-backdrop.is-open .guest-confetti-dot {
-    animation: stayoraConfettiBurst 0.95s var(--gc-ease) 0.28s forwards;
-}
-
-.guest-confirmed-ring-svg {
-    position: absolute;
-    inset: 0;
-    width: 76px;
-    height: 76px;
-    transform: rotate(-90deg);
-    pointer-events: none;
-}
-
-.guest-confirmed-ring-track {
-    stroke: #e2e8f0;
-}
-
-.guest-confirmed-ring-arc {
-    stroke: var(--gc-emerald);
-    stroke-dasharray: 214;
-    stroke-dashoffset: 214;
-    transition: stroke-dashoffset 0.62s var(--gc-ease) 0.08s;
-}
-
-.guest-confirmed-backdrop.is-open .guest-confirmed-ring-arc {
-    stroke-dashoffset: 0;
+.guest-confirmed-backdrop.is-open .guest-confirmed-halo {
+    animation: stayoraConfirmedHalo 0.72s var(--gc-ease) 0.08s forwards;
 }
 
 .guest-confirmed-icon {
@@ -1322,16 +1232,16 @@ body.stayora-modal-open {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10px 24px -6px rgba(5, 150, 105, 0.42);
-    transform: scale(0.65);
+    box-shadow: 0 8px 18px -6px rgba(5, 150, 105, 0.36);
+    transform: scale3d(0.84, 0.84, 1);
     opacity: 0;
     transition:
-        transform 0.5s var(--gc-ease) 0.1s,
-        opacity 0.28s ease 0.08s;
+        transform 0.24s var(--gc-ease) 0.04s,
+        opacity 0.18s ease 0.04s;
 }
 
 .guest-confirmed-backdrop.is-open .guest-confirmed-icon {
-    transform: scale(1);
+    transform: scale3d(1, 1, 1);
     opacity: 1;
 }
 
@@ -1340,28 +1250,8 @@ body.stayora-modal-open {
     height: 26px;
 }
 
-.guest-confirmed-check {
-    stroke-dasharray: 28;
-    stroke-dashoffset: 28;
-    transition: stroke-dashoffset 0.42s var(--gc-ease) 0.28s;
-}
-
-.guest-confirmed-backdrop.is-open .guest-confirmed-check {
-    stroke-dashoffset: 0;
-}
-
-.guest-confirmed-pill-row,
-.guest-confirmed-title,
-.guest-confirmed-subtitle,
-.guest-confirmed-pass,
-.guest-confirmed-btn-done {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
-}
-
 .guest-confirmed-pill-row {
     margin-bottom: 12px;
-    transition: opacity 0.34s ease 0.18s, transform 0.42s var(--gc-ease) 0.18s;
 }
 
 .guest-confirmed-status-pill {
@@ -1396,7 +1286,6 @@ body.stayora-modal-open {
     letter-spacing: -0.02em;
     color: var(--gc-ink);
     overflow-wrap: break-word;
-    transition: opacity 0.36s ease 0.24s, transform 0.44s var(--gc-ease) 0.24s;
 }
 
 .guest-confirmed-subtitle {
@@ -1405,7 +1294,6 @@ body.stayora-modal-open {
     font-size: 13.5px;
     line-height: 1.5;
     color: var(--gc-ink-muted);
-    transition: opacity 0.36s ease 0.3s, transform 0.44s var(--gc-ease) 0.3s;
 }
 
 .guest-confirmed-email {
@@ -1421,16 +1309,6 @@ body.stayora-modal-open {
     margin-bottom: 20px;
     text-align: left;
     overflow: hidden;
-    transition: opacity 0.4s ease 0.36s, transform 0.48s var(--gc-ease) 0.36s;
-}
-
-.guest-confirmed-backdrop.is-open .guest-confirmed-pill-row,
-.guest-confirmed-backdrop.is-open .guest-confirmed-title,
-.guest-confirmed-backdrop.is-open .guest-confirmed-subtitle,
-.guest-confirmed-backdrop.is-open .guest-confirmed-pass,
-.guest-confirmed-backdrop.is-open .guest-confirmed-btn-done {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
 }
 
 .guest-confirmed-pass-head {
@@ -1588,11 +1466,10 @@ body.stayora-modal-open {
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 8px 20px -6px rgba(27, 77, 126, 0.42);
+    box-shadow: 0 6px 16px -6px rgba(27, 77, 126, 0.36);
     transition:
-        opacity 0.4s ease 0.42s,
-        background-color 0.16s ease,
-        transform 0.46s var(--gc-ease) 0.42s;
+        background-color 0.14s ease,
+        transform 0.12s ease;
 }
 
 .guest-confirmed-btn-done:hover {
@@ -1600,9 +1477,7 @@ body.stayora-modal-open {
 }
 
 .guest-confirmed-btn-done:active {
-    transform: scale(0.98);
-    transition-duration: 0.1s;
-    transition-delay: 0s;
+    transform: scale(0.985);
 }
 
 .guest-confirmed-btn-done:focus-visible {

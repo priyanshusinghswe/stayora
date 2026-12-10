@@ -416,7 +416,7 @@
                 (event.submitter && event.submitter.tagName === "BUTTON" ? event.submitter : null) ||
                 form.querySelector('button[type="submit"]:not(:disabled)');
 
-            if (!submitBtn || submitBtn.classList.contains("is-stayora-loading")) return;
+            if (!submitBtn || submitBtn.classList.contains("is-stayora-loading") || submitBtn.classList.contains("is-loading")) return;
             if (submitBtn.classList.contains("nav-search-btn")) return;
 
             const config = resolveFormLoadingConfig(form, submitBtn);

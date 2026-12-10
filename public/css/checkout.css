@@ -755,6 +755,15 @@ body.is-rzp-open .st-cta,
 body.is-rzp-open .st-cancel-btn,
 body.is-rzp-open .st-method-card {
     transition: none !important;
+    box-shadow: none !important;
+}
+
+body.is-rzp-open .st-btn-spinner {
+    animation: none !important;
+}
+
+body.is-rzp-open .st-shell {
+    box-shadow: none !important;
 }
 
 .st-voucher-note {
@@ -868,15 +877,14 @@ body.is-rzp-open .st-method-card {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 180ms var(--st-ease), visibility 0s linear 180ms;
-    will-change: opacity;
+    transition: opacity 160ms var(--st-ease), visibility 0s linear 160ms;
 }
 
 .st-modal-backdrop.is-open {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transition: opacity 180ms var(--st-ease), visibility 0s linear 0s;
+    transition: opacity 160ms var(--st-ease), visibility 0s linear 0s;
 }
 
 .st-modal {
@@ -885,12 +893,12 @@ body.is-rzp-open .st-method-card {
     background-color: var(--st-shell-bg);
     border: 1px solid var(--st-border-strong);
     border-radius: 16px;
-    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
     overflow: hidden;
+    contain: layout paint;
     opacity: 0;
     transform: translate3d(0, 8px, 0) scale(0.985);
-    transition: transform 200ms var(--st-ease), opacity 180ms var(--st-ease);
-    will-change: transform, opacity;
+    transition: transform 180ms var(--st-ease), opacity 160ms var(--st-ease);
 }
 
 .st-modal-backdrop.is-open .st-modal {

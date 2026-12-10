@@ -380,7 +380,7 @@
     aria-modal="true"
     aria-labelledby="confirmedModalTitle"
     aria-describedby="confirmedModalSubtitle"
-    hidden
+    aria-hidden="true"
 >
     <div class="stayora-modal guest-confirmed-modal">
         <div class="guest-cancel-grabber" aria-hidden="true"></div>
@@ -398,23 +398,10 @@
         </button>
 
         <div class="guest-confirmed-stage" aria-hidden="true">
-            <span class="guest-confirmed-ripple guest-confirmed-ripple-1"></span>
-            <span class="guest-confirmed-ripple guest-confirmed-ripple-2"></span>
-            <span class="guest-confetti-dot guest-confetti-1"></span>
-            <span class="guest-confetti-dot guest-confetti-2"></span>
-            <span class="guest-confetti-dot guest-confetti-3"></span>
-            <span class="guest-confetti-dot guest-confetti-4"></span>
-            <span class="guest-confetti-dot guest-confetti-5"></span>
-            <span class="guest-confetti-dot guest-confetti-6"></span>
-            <span class="guest-confetti-dot guest-confetti-7"></span>
-            <span class="guest-confetti-dot guest-confetti-8"></span>
-            <svg class="guest-confirmed-ring-svg" viewBox="0 0 76 76" fill="none">
-                <circle class="guest-confirmed-ring-track" cx="38" cy="38" r="34" stroke-width="2.5"></circle>
-                <circle class="guest-confirmed-ring-arc" cx="38" cy="38" r="34" stroke-width="3" stroke-linecap="round"></circle>
-            </svg>
+            <span class="guest-confirmed-halo"></span>
             <div class="guest-confirmed-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline class="guest-confirmed-check" points="5 12.8 9.8 17.5 19.2 7.5"></polyline>
+                    <polyline points="5 12.8 9.8 17.5 19.2 7.5"></polyline>
                 </svg>
             </div>
         </div>

@@ -457,32 +457,13 @@ body:has(.booking-page) {
     border-radius: 50%;
     border: 2px solid rgba(255, 255, 255, 0.35);
     border-top-color: #ffffff;
+    transform: translateZ(0);
+    will-change: transform;
     animation: bookingBtnSpin 0.65s linear infinite;
 }
 
 .booking-submit-btn.is-loading .booking-btn-spinner {
     display: inline-block;
-}
-
-.booking-submit-btn.is-loading::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        105deg,
-        transparent 25%,
-        rgba(255, 255, 255, 0.28) 50%,
-        transparent 75%
-    );
-    transform: translateX(-100%);
-    animation: bookingBtnSheen 1.25s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)) infinite;
-    pointer-events: none;
-}
-
-@keyframes bookingBtnSheen {
-    to {
-        transform: translateX(100%);
-    }
 }
 
 @keyframes bookingBtnSpin {

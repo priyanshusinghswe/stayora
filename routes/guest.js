@@ -36,8 +36,10 @@ guestRouter.get("/dashboard", async (req, res, next) => {
     try {
         const userId = req.user.ID;
 
-        // Reconcile any pending holds for this guest (recovers payments if browser closed before verify)
-        await reconcilePendingOrders({ userId, checkActiveUserOrders: true });
+        // Reconcile pending holds only on normal dashboard loads; skip blocking right after fresh booking confirmation
+        if (!req.session.bookingConfirmed) {
+            await reconcilePendingOrders({ userId, checkActiveUserOrders: true });
+        }
 
         // Step 1: Auto-sync completed stays using consistent Node local timestamp (avoids DB/Node timezone drift)
         const nowTimestamp = formatLocalSqlTimestamp(new Date());
@@ -95,19 +97,16 @@ guestRouter.get("/dashboard", async (req, res, next) => {
         }
         const limit = 10;
 
-        // Step 4: Fetch KPI summary counts (confirmed/completed/cancelled only; unpaid holds & expired excluded)
-        const [upcomingCountRows] = await db.execute(
-            `SELECT COUNT(*) AS total FROM bookings WHERE USER_ID = ? AND STATUS = 'confirmed'`,
-            [userId]
-        );
-        const [completedCountRows] = await db.execute(
-            `SELECT COUNT(*) AS total FROM bookings WHERE USER_ID = ? AND STATUS = 'completed'`,
-            [userId]
-        );
-        const [cancelledCountRows] = await db.execute(
-            `SELECT COUNT(*) AS total FROM bookings WHERE USER_ID = ? AND STATUS = 'cancelled'`,
-            [userId]
-        );
+        // Step 4: Fetch KPI summary counts in parallel (confirmed/completed/cancelled only; unpaid holds & expired excluded)
+        const [
+            [upcomingCountRows],
+            [completedCountRows],
+            [cancelledCountRows],
+        ] = await Promise.all([
+            db.execute(`SELECT COUNT(*) AS total FROM bookings WHERE USER_ID = ? AND STATUS = 'confirmed'`, [userId]),
+            db.execute(`SELECT COUNT(*) AS total FROM bookings WHERE USER_ID = ? AND STATUS = 'completed'`, [userId]),
+            db.execute(`SELECT COUNT(*) AS total FROM bookings WHERE USER_ID = ? AND STATUS = 'cancelled'`, [userId]),
+        ]);
 
         const stats = {
             upcoming: Number(upcomingCountRows[0].total),

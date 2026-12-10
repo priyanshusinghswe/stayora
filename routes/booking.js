@@ -909,7 +909,11 @@ bookingRouter.post("/payment/verify", async (req, res, next) => {
             });
         }
 
-        const paymentMethod = await fetchRazorpayPaymentMethod(String(razorpayPaymentId));
+        // Cap payment-method lookup so a slow Razorpay API call never stalls redirect after capture; webhook/sync reconciles if timed out
+        const paymentMethod = await Promise.race([
+            fetchRazorpayPaymentMethod(String(razorpayPaymentId)),
+            new Promise((resolve) => setTimeout(() => resolve(null), 450)),
+        ]);
 
         const result = await confirmRazorpayPayment({
             razorpayOrderId: String(razorpayOrderId),
