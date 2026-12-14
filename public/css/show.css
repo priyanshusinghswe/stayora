@@ -8,7 +8,7 @@ html {
 }
 
 body:has(.show-page) {
-    background-color: #fafaf9;
+    background-color: #ffffff;
 }
 
 .show-page {
@@ -17,7 +17,7 @@ body:has(.show-page) {
     margin: 0 auto;
     padding: 24px 16px 88px;
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: #1f1b16;
+    color: #09090b;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -32,8 +32,8 @@ body:has(.show-page) {
     font-size: 13.5px;
     font-weight: 500;
     color: #4a433a;
-    background-color: #f4f4f2;
-    border: 1px solid rgba(31, 27, 22, 0.12);
+    background-color: #f4f4f5;
+    border: 1px solid rgba(9, 9, 11, 0.12);
     padding: 7px 14px;
     border-radius: 8px;
     text-decoration: none;
@@ -87,7 +87,7 @@ body:has(.show-page) {
     letter-spacing: -0.024em;
     line-height: 1.08;
     text-wrap: balance;
-    color: #1f1b16;
+    color: #09090b;
     margin: 0;
 }
 
@@ -99,9 +99,9 @@ body:has(.show-page) {
     font-weight: 500;
     text-transform: capitalize;
     letter-spacing: 0.01em;
-    color: #1b4d7e;
-    background-color: rgba(27, 77, 126, 0.08);
-    border: 1px solid rgba(27, 77, 126, 0.18);
+    color: #09090b;
+    background-color: rgba(9, 9, 11, 0.08);
+    border: 1px solid rgba(9, 9, 11, 0.18);
     padding: 4px 10px;
     border-radius: 6px;
 }
@@ -112,7 +112,7 @@ body:has(.show-page) {
     align-items: center;
     gap: 10px;
     font-size: 14.5px;
-    color: #1f1b16;
+    color: #09090b;
 }
 
 .show-rating-summary {
@@ -120,22 +120,22 @@ body:has(.show-page) {
     align-items: center;
     gap: 5px;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     padding: 5px 12px;
     border-radius: 8px;
     font-variant-numeric: tabular-nums;
 }
 
 .meta-muted {
-    color: #7b7266;
+    color: #71717a;
 }
 
 .meta-dot {
-    color: rgba(31, 27, 22, 0.28);
+    color: rgba(9, 9, 11, 0.28);
 }
 
 .show-location-text {
-    color: #5e554a;
+    color: #52525b;
     font-weight: 500;
 }
 
@@ -146,7 +146,7 @@ body:has(.show-page) {
 }
 
 .star-empty {
-    color: rgba(31, 27, 22, 0.2);
+    color: rgba(9, 9, 11, 0.2);
     font-size: 14.5px;
     line-height: 1;
 }
@@ -162,9 +162,9 @@ body:has(.show-page) {
     gap: 10px;
     padding: 10px;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 18px;
-    box-shadow: 0 2px 10px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 2px 10px rgba(9, 9, 11, 0.04);
     overflow: hidden;
     margin-bottom: 28px;
 }
@@ -176,7 +176,7 @@ body:has(.show-page) {
     min-height: 0;
     min-width: 0;
     border-radius: 12px;
-    background-color: #f4f4f2;
+    background-color: #f4f4f5;
     overflow: hidden;
     cursor: zoom-in;
 }
@@ -196,7 +196,7 @@ body:has(.show-page) {
     min-height: 0;
     min-width: 0;
     border-radius: 10px;
-    background-color: #f4f4f2;
+    background-color: #f4f4f5;
     overflow: hidden;
     cursor: zoom-in;
 }
@@ -228,7 +228,7 @@ body:has(.show-page) {
 .gallery-view-all-btn svg {
     width: 14px;
     height: 14px;
-    color: #d7bd8f;
+    color: #ffffff;
 }
 
 .gallery-view-all-btn:active {
@@ -293,10 +293,10 @@ body:has(.show-page) {
 .show-host-bar,
 .show-section {
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 16px;
     padding: 24px 20px;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
     scroll-margin-top: 88px;
 }
 
@@ -337,7 +337,7 @@ body:has(.show-page) {
     display: block;
     object-fit: cover;
     object-position: center 20%;
-    background-color: #f4f4f2;
+    background-color: #f4f4f5;
 }
 
 .host-avatar-fallback {
@@ -359,10 +359,10 @@ body:has(.show-page) {
     width: 22px;
     height: 22px;
     border-radius: 9999px;
-    background-color: #1b4d7e;
+    background-color: #09090b;
     color: #ffffff;
     border: 2.5px solid #ffffff;
-    box-shadow: 0 2px 8px rgba(27, 77, 126, 0.32);
+    box-shadow: 0 2px 8px rgba(9, 9, 11, 0.32);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -387,7 +387,7 @@ body:has(.show-page) {
     font-weight: 400;
     letter-spacing: -0.015em;
     margin: 0;
-    color: #1f1b16;
+    color: #09090b;
 }
 
 .verified-badge {
@@ -407,7 +407,7 @@ body:has(.show-page) {
 .host-submeta {
     margin: 0;
     font-size: 14px;
-    color: #5e554a;
+    color: #52525b;
 }
 
 .section-heading {
@@ -415,7 +415,7 @@ body:has(.show-page) {
     font-size: clamp(22px, 2.6vw, 26px);
     font-weight: 400;
     letter-spacing: -0.016em;
-    color: #1f1b16;
+    color: #09090b;
     margin: 0 0 16px;
     line-height: 1.2;
 }
@@ -437,9 +437,9 @@ body:has(.show-page) {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 500;
-    color: #5e554a;
-    background-color: #f4f4f2;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    color: #52525b;
+    background-color: #f4f4f5;
+    border: 1px solid rgba(9, 9, 11, 0.1);
     padding: 5px 12px;
     border-radius: 6px;
 }
@@ -453,7 +453,7 @@ body:has(.show-page) {
 
 .empty-muted {
     font-size: 14.5px;
-    color: #7b7266;
+    color: #71717a;
     margin: 0;
 }
 
@@ -472,9 +472,9 @@ body:has(.show-page) {
     gap: 10px;
     font-size: 14px;
     font-weight: 500;
-    color: #1f1b16;
-    background-color: #fafaf9;
-    border: 1px solid rgba(31, 27, 22, 0.08);
+    color: #09090b;
+    background-color: #ffffff;
+    border: 1px solid rgba(9, 9, 11, 0.08);
     padding: 10px 13px;
     border-radius: 10px;
     transition:
@@ -490,8 +490,8 @@ body:has(.show-page) {
     width: 22px;
     height: 22px;
     border-radius: 6px;
-    background-color: rgba(27, 77, 126, 0.1);
-    color: #1b4d7e;
+    background-color: rgba(9, 9, 11, 0.1);
+    color: #09090b;
     font-size: 11px;
     font-weight: 700;
     flex-shrink: 0;
@@ -507,8 +507,8 @@ body:has(.show-page) {
 }
 
 .policy-card {
-    background-color: #fafaf9;
-    border: 1px solid rgba(31, 27, 22, 0.08);
+    background-color: #ffffff;
+    border: 1px solid rgba(9, 9, 11, 0.08);
     border-radius: 12px;
     padding: 15px 16px;
     display: flex;
@@ -520,23 +520,23 @@ body:has(.show-page) {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 11.5px;
     font-weight: 500;
-    color: #7b7266;
+    color: #71717a;
 }
 
 .policy-value {
     font-size: 14.5px;
     font-weight: 600;
     line-height: 1.45;
-    color: #1f1b16;
+    color: #09090b;
 }
 
 /* Sticky Booking Summary Card */
 .show-page .booking-summary-card {
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.12);
+    border: 1px solid rgba(9, 9, 11, 0.12);
     border-radius: 16px;
     padding: 24px;
-    box-shadow: 0 2px 10px rgba(31, 27, 22, 0.05);
+    box-shadow: 0 2px 10px rgba(9, 9, 11, 0.05);
 }
 
 @media (min-width: 992px) {
@@ -559,7 +559,7 @@ body:has(.show-page) {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 11.5px;
     font-weight: 500;
-    color: #7b7266;
+    color: #71717a;
     margin-bottom: 4px;
 }
 
@@ -569,7 +569,7 @@ body:has(.show-page) {
     font-weight: 400;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
-    color: #1f1b16;
+    color: #09090b;
     line-height: 1.08;
 }
 
@@ -577,7 +577,7 @@ body:has(.show-page) {
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14px;
     font-weight: 400;
-    color: #5e554a;
+    color: #52525b;
 }
 
 .summary-rating-pill {
@@ -587,9 +587,9 @@ body:has(.show-page) {
     font-size: 13.5px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: #1f1b16;
-    background-color: #fafaf9;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    color: #09090b;
+    background-color: #ffffff;
+    border: 1px solid rgba(9, 9, 11, 0.1);
     padding: 6px 11px;
     border-radius: 8px;
 }
@@ -647,8 +647,8 @@ body:has(.show-page) {
 }
 
 .summary-facts {
-    border-top: 1px solid rgba(31, 27, 22, 0.09);
-    border-bottom: 1px solid rgba(31, 27, 22, 0.09);
+    border-top: 1px solid rgba(9, 9, 11, 0.09);
+    border-bottom: 1px solid rgba(9, 9, 11, 0.09);
     padding: 15px 0;
     margin-bottom: 20px;
     display: flex;
@@ -664,12 +664,12 @@ body:has(.show-page) {
 }
 
 .fact-label {
-    color: #7b7266;
+    color: #71717a;
 }
 
 .fact-val {
     font-weight: 600;
-    color: #1f1b16;
+    color: #09090b;
     text-align: right;
 }
 
@@ -679,8 +679,8 @@ body:has(.show-page) {
     justify-content: center;
     width: 100%;
     min-height: 46px;
-    background-color: #1b4d7e;
-    border: 1px solid #1b4d7e;
+    background-color: #09090b;
+    border: 1px solid #09090b;
     color: #ffffff;
     font-size: 15px;
     font-weight: 500;
@@ -701,7 +701,7 @@ body:has(.show-page) {
     margin: 12px 0 0;
     font-size: 12.5px;
     text-align: center;
-    color: #7b7266;
+    color: #71717a;
 }
 
 /* ==========================================================================
@@ -718,8 +718,8 @@ body:has(.show-page) {
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
-    background-color: #fafaf9;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    background-color: #ffffff;
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 14px;
     padding: 16px;
     contain: layout style paint;
@@ -741,7 +741,7 @@ body:has(.show-page) {
     height: 215px;
     border-radius: 10px;
     overflow: hidden;
-    background-color: #f4f4f2;
+    background-color: #f4f4f5;
 }
 
 .room-main-img {
@@ -749,7 +749,7 @@ body:has(.show-page) {
     height: 100%;
     object-fit: cover;
     display: block;
-    background-color: #f4f4f2;
+    background-color: #f4f4f5;
     cursor: zoom-in;
     transform: translate3d(0, 0, 0) scale(1);
     transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
@@ -766,7 +766,7 @@ body:has(.show-page) {
     height: 68px;
     border-radius: 8px;
     overflow: hidden;
-    background-color: #f4f4f2;
+    background-color: #f4f4f5;
 }
 
 .room-thumb-img {
@@ -774,7 +774,7 @@ body:has(.show-page) {
     height: 100%;
     object-fit: cover;
     display: block;
-    background-color: #f4f4f2;
+    background-color: #f4f4f5;
     cursor: zoom-in;
     transform: translate3d(0, 0, 0) scale(1);
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -801,24 +801,24 @@ body:has(.show-page) {
     font-size: 22px;
     font-weight: 400;
     letter-spacing: -0.014em;
-    color: #1f1b16;
+    color: #09090b;
     margin: 0 0 4px;
 }
 
 .room-meta {
     margin: 0;
     font-size: 13.5px;
-    color: #5e554a;
+    color: #52525b;
 }
 
 .room-meta strong {
-    color: #1f1b16;
+    color: #09090b;
 }
 
 .room-price-box {
     text-align: right;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 10px;
     padding: 8px 14px;
 }
@@ -829,14 +829,14 @@ body:has(.show-page) {
     font-size: 24px;
     font-weight: 400;
     font-variant-numeric: tabular-nums;
-    color: #1f1b16;
+    color: #09090b;
     line-height: 1.15;
 }
 
 .room-per-night {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 11px;
-    color: #7b7266;
+    color: #71717a;
 }
 
 .room-description {
@@ -856,8 +856,8 @@ body:has(.show-page) {
     font-size: 12.5px;
     font-weight: 500;
     color: #4a433a;
-    background-color: #f4f4f2;
-    border: 1px solid rgba(31, 27, 22, 0.08);
+    background-color: #f4f4f5;
+    border: 1px solid rgba(9, 9, 11, 0.08);
     padding: 4px 10px;
     border-radius: 6px;
 }
@@ -866,7 +866,7 @@ body:has(.show-page) {
     display: flex;
     justify-content: flex-end;
     padding-top: 12px;
-    border-top: 1px solid rgba(31, 27, 22, 0.08);
+    border-top: 1px solid rgba(9, 9, 11, 0.08);
 }
 
 .room-book-btn {
@@ -874,8 +874,8 @@ body:has(.show-page) {
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    background-color: #1b4d7e;
-    border: 1px solid #1b4d7e;
+    background-color: #09090b;
+    border: 1px solid #09090b;
     color: #ffffff;
     font-size: 14.5px;
     font-weight: 500;
@@ -893,9 +893,9 @@ body:has(.show-page) {
 }
 
 .room-book-disabled {
-    background-color: #f4f4f2;
-    border-color: rgba(31, 27, 22, 0.12);
-    color: #7b7266;
+    background-color: #f4f4f5;
+    border-color: rgba(9, 9, 11, 0.12);
+    color: #71717a;
     cursor: not-allowed;
 }
 
@@ -904,8 +904,8 @@ body:has(.show-page) {
    ========================================================================== */
 
 .location-card {
-    background-color: #fafaf9;
-    border: 1px solid rgba(31, 27, 22, 0.09);
+    background-color: #ffffff;
+    border: 1px solid rgba(9, 9, 11, 0.09);
     border-radius: 12px;
     padding: 18px 20px;
 }
@@ -914,13 +914,13 @@ body:has(.show-page) {
     margin: 0 0 4px;
     font-size: 16px;
     font-weight: 600;
-    color: #1f1b16;
+    color: #09090b;
 }
 
 .location-sub {
     margin: 0;
     font-size: 14px;
-    color: #5e554a;
+    color: #52525b;
 }
 
 .reviews-big-score {
@@ -940,8 +940,8 @@ body:has(.show-page) {
 }
 
 .review-card {
-    background-color: #fafaf9;
-    border: 1px solid rgba(31, 27, 22, 0.09);
+    background-color: #ffffff;
+    border: 1px solid rgba(9, 9, 11, 0.09);
     border-radius: 12px;
     padding: 20px;
     contain: layout style paint;
@@ -974,12 +974,12 @@ body:has(.show-page) {
     display: block;
     object-fit: cover;
     object-position: center 20%;
-    background-color: #f4f4f2;
+    background-color: #f4f4f5;
 }
 
 .reviewer-avatar-fallback {
     background-color: #edf3f8;
-    color: #1b4d7e;
+    color: #09090b;
     font-family: "Instrument Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16px;
     font-weight: 600;
@@ -993,7 +993,7 @@ body:has(.show-page) {
     margin: 0 0 3px;
     font-size: 15px;
     font-weight: 600;
-    color: #1f1b16;
+    color: #09090b;
 }
 
 .review-stars {
@@ -1008,7 +1008,7 @@ body:has(.show-page) {
     font-size: 12px;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
-    color: #7b7266;
+    color: #71717a;
 }
 
 .review-comment {
@@ -1248,9 +1248,9 @@ body.lightbox-open {
 
 .stayora-lb-thumb.is-active {
     opacity: 1;
-    border-color: #d7bd8f;
+    border-color: #ffffff;
     transform: scale(1.05);
-    box-shadow: 0 4px 16px rgba(215, 189, 143, 0.32);
+    box-shadow: 0 4px 16px rgba(9, 9, 11, 0.32);
 }
 
 /* ==========================================================================
@@ -1270,8 +1270,8 @@ body.lightbox-open {
     padding: 12px 14px 12px 16px;
     border-radius: 14px;
     background: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.14);
-    box-shadow: 0 16px 38px -8px rgba(31, 27, 22, 0.22);
+    border: 1px solid rgba(9, 9, 11, 0.14);
+    box-shadow: 0 16px 38px -8px rgba(9, 9, 11, 0.22);
     opacity: 0;
     pointer-events: none;
     transform: translate3d(0, 120%, 0);
@@ -1296,7 +1296,7 @@ body.lightbox-open {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 10.5px;
     font-weight: 500;
-    color: #7b7266;
+    color: #71717a;
 }
 
 .mobile-sticky-price strong {
@@ -1304,14 +1304,14 @@ body.lightbox-open {
     font-size: 21px;
     font-weight: 400;
     font-variant-numeric: tabular-nums;
-    color: #1f1b16;
+    color: #09090b;
 }
 
 .mobile-sticky-price strong span {
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12.5px;
     font-weight: 400;
-    color: #5e554a;
+    color: #52525b;
 }
 
 .mobile-sticky-cta {
@@ -1320,7 +1320,7 @@ body.lightbox-open {
     justify-content: center;
     padding: 11px 18px;
     border-radius: 8px;
-    background-color: #1b4d7e;
+    background-color: #09090b;
     color: #ffffff;
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14px;
@@ -1362,7 +1362,7 @@ body.lightbox-open {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 500;
-    color: #1b4d7e;
+    color: #09090b;
     margin-bottom: 4px;
 }
 
@@ -1373,14 +1373,14 @@ body.lightbox-open {
     font-weight: 400;
     line-height: 1.14;
     letter-spacing: -0.018em;
-    color: #1f1b16;
+    color: #09090b;
 }
 
 .similar-stays-all-link {
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14.5px;
     font-weight: 500;
-    color: #1b4d7e;
+    color: #09090b;
     text-decoration: none;
     white-space: nowrap;
 }
@@ -1402,12 +1402,12 @@ body.lightbox-open {
     flex: 0 0 80%;
     scroll-snap-align: start;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 16px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
     contain: layout style paint;
     transition:
         transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1424,7 +1424,7 @@ body.lightbox-open {
     width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background-color: #f4f4f2;
+    background-color: #f4f4f5;
 }
 
 .similar-stay-img {
@@ -1469,7 +1469,7 @@ body.lightbox-open {
 .similar-stay-loc {
     margin: 0;
     font-size: 13.5px;
-    color: #5e554a;
+    color: #52525b;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1482,7 +1482,7 @@ body.lightbox-open {
     font-size: 13.5px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: #1f1b16;
+    color: #09090b;
     white-space: nowrap;
 }
 
@@ -1492,7 +1492,7 @@ body.lightbox-open {
     font-size: 19px;
     font-weight: 400;
     line-height: 1.24;
-    color: #1f1b16;
+    color: #09090b;
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
@@ -1508,7 +1508,7 @@ body.lightbox-open {
 .similar-stay-footer {
     margin-top: auto;
     padding-top: 12px;
-    border-top: 1px solid rgba(31, 27, 22, 0.08);
+    border-top: 1px solid rgba(9, 9, 11, 0.08);
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -1520,19 +1520,19 @@ body.lightbox-open {
     font-size: 16.5px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: #1f1b16;
+    color: #09090b;
 }
 
 .similar-stay-price span {
     font-size: 12.5px;
     font-weight: 400;
-    color: #7b7266;
+    color: #71717a;
 }
 
 .similar-stay-link {
     font-size: 13.5px;
     font-weight: 500;
-    color: #1b4d7e;
+    color: #09090b;
     text-decoration: none;
     white-space: nowrap;
 }
@@ -1544,8 +1544,8 @@ body.lightbox-open {
 @media (hover: hover) and (pointer: fine) {
     .back-link:hover {
         background-color: #eaeae6;
-        border-color: rgba(31, 27, 22, 0.22);
-        color: #1f1b16;
+        border-color: rgba(9, 9, 11, 0.22);
+        color: #09090b;
         transform: translate3d(-2px, 0, 0);
     }
 
@@ -1566,27 +1566,27 @@ body.lightbox-open {
     }
 
     .amenity-item:hover {
-        background-color: #f4f4f2;
-        border-color: rgba(27, 77, 126, 0.2);
+        background-color: #f4f4f5;
+        border-color: rgba(9, 9, 11, 0.2);
         transform: translate3d(0, -1px, 0);
     }
 
     .amenity-item:hover .amenity-check {
-        background-color: #1b4d7e;
+        background-color: #09090b;
         color: #ffffff;
     }
 
     .summary-cta-btn:hover,
     .room-book-btn:not(.room-book-disabled):hover {
-        background-color: #153e66;
-        border-color: #153e66;
+        background-color: #27272a;
+        border-color: #27272a;
         transform: translate3d(0, -1px, 0);
     }
 
     .room-card:hover {
         background-color: #ffffff;
         transform: translate3d(0, -2px, 0);
-        border-color: rgba(27, 77, 126, 0.24);
+        border-color: rgba(9, 9, 11, 0.24);
     }
 
     .room-main-frame:hover .room-main-img {
@@ -1599,7 +1599,7 @@ body.lightbox-open {
 
     .review-card:hover {
         background-color: #ffffff;
-        border-color: rgba(31, 27, 22, 0.18);
+        border-color: rgba(9, 9, 11, 0.18);
         transform: translate3d(0, -2px, 0);
     }
 
@@ -1625,7 +1625,7 @@ body.lightbox-open {
 
     .similar-stay-card:hover {
         transform: translate3d(0, -3px, 0);
-        border-color: rgba(27, 77, 126, 0.26);
+        border-color: rgba(9, 9, 11, 0.26);
     }
 
     .similar-stay-card:hover .similar-stay-img {
@@ -1633,7 +1633,7 @@ body.lightbox-open {
     }
 
     .similar-stay-card:hover .similar-stay-title-link {
-        color: #1b4d7e;
+        color: #09090b;
     }
 }
 
@@ -1783,7 +1783,7 @@ body.lightbox-open {
    ========================================================================== */
 
 .planner-box {
-    border: 1px solid rgba(31, 27, 22, 0.22);
+    border: 1px solid rgba(9, 9, 11, 0.22);
     border-radius: 14px;
     background-color: #ffffff;
     margin-bottom: 14px;
@@ -1791,7 +1791,7 @@ body.lightbox-open {
 }
 
 .planner-box:hover {
-    border-color: rgba(31, 27, 22, 0.34);
+    border-color: rgba(9, 9, 11, 0.34);
 }
 
 .planner-row {
@@ -1808,18 +1808,18 @@ body.lightbox-open {
 }
 
 .planner-row-full {
-    border-bottom: 1px solid rgba(31, 27, 22, 0.14);
+    border-bottom: 1px solid rgba(9, 9, 11, 0.14);
     border-radius: 13px 13px 0 0;
 }
 
 .planner-row-split {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    border-top: 1px solid rgba(31, 27, 22, 0.14);
+    border-top: 1px solid rgba(9, 9, 11, 0.14);
 }
 
 .planner-row-split .planner-row:first-child {
-    border-right: 1px solid rgba(31, 27, 22, 0.14);
+    border-right: 1px solid rgba(9, 9, 11, 0.14);
     border-radius: 0 0 0 13px;
 }
 
@@ -1832,7 +1832,7 @@ body.lightbox-open {
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: #5e554a;
+    color: #52525b;
 }
 
 .planner-select-wrap {
@@ -1850,7 +1850,7 @@ body.lightbox-open {
     font-family: inherit;
     font-size: 13.5px;
     font-weight: 500;
-    color: #1f1b16;
+    color: #09090b;
     outline: none;
     cursor: pointer;
     padding: 2px 22px 0 0;
@@ -1867,7 +1867,7 @@ body.lightbox-open {
     right: 0;
     width: 15px;
     height: 15px;
-    color: #5e554a;
+    color: #52525b;
     pointer-events: none;
 }
 
@@ -1901,18 +1901,18 @@ body.lightbox-open {
 
 .planner-date-cell.is-active {
     background-color: #faf9f6;
-    box-shadow: inset 0 0 0 1.5px #1f1b16;
+    box-shadow: inset 0 0 0 1.5px #09090b;
     border-radius: 8px;
 }
 
 .planner-date-divider {
-    background-color: rgba(31, 27, 22, 0.14);
+    background-color: rgba(9, 9, 11, 0.14);
 }
 
 .planner-date-val {
     font-size: 13.5px;
     font-weight: 500;
-    color: #1f1b16;
+    color: #09090b;
     font-variant-numeric: tabular-nums;
 }
 
@@ -1930,7 +1930,7 @@ body.lightbox-open {
     min-width: 296px;
     z-index: 60;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.12);
+    border: 1px solid rgba(9, 9, 11, 0.12);
     border-radius: 18px;
     padding: 16px;
     box-shadow:
@@ -1968,7 +1968,7 @@ body.lightbox-open {
     gap: 2px;
     padding-bottom: 12px;
     margin-bottom: 12px;
-    border-bottom: 1px solid rgba(31, 27, 22, 0.08);
+    border-bottom: 1px solid rgba(9, 9, 11, 0.08);
 }
 
 .planner-cal-kicker {
@@ -1976,7 +1976,7 @@ body.lightbox-open {
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #7b7266;
+    color: #71717a;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1985,7 +1985,7 @@ body.lightbox-open {
 .planner-cal-hint {
     font-size: 13.5px;
     font-weight: 600;
-    color: #1f1b16;
+    color: #09090b;
     font-variant-numeric: tabular-nums;
 }
 
@@ -2000,16 +2000,16 @@ body.lightbox-open {
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.01em;
-    color: #1f1b16;
+    color: #09090b;
 }
 
 .planner-cal-nav {
     width: 32px;
     height: 32px;
     border-radius: 999px;
-    border: 1px solid rgba(31, 27, 22, 0.12);
+    border: 1px solid rgba(9, 9, 11, 0.12);
     background-color: #ffffff;
-    color: #1f1b16;
+    color: #09090b;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -2023,7 +2023,7 @@ body.lightbox-open {
 }
 
 .planner-cal-nav:hover:not(:disabled) {
-    background-color: #f4f3ef;
+    background-color: #f4f4f5;
 }
 
 .planner-cal-nav:active:not(:disabled) {
@@ -2103,7 +2103,7 @@ body.lightbox-open {
     font-size: 13px;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
-    color: #1f1b16;
+    color: #09090b;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -2112,7 +2112,7 @@ body.lightbox-open {
 }
 
 .planner-cal-day.is-available:hover {
-    border-color: #1f1b16;
+    border-color: #09090b;
     background-color: #ffffff;
 }
 
@@ -2127,12 +2127,12 @@ body.lightbox-open {
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background-color: #1b4d7e;
+    background-color: #09090b;
 }
 
 .planner-cal-day.is-selected {
-    background-color: #1f1b16 !important;
-    border-color: #1f1b16 !important;
+    background-color: #09090b !important;
+    border-color: #09090b !important;
     color: #ffffff !important;
     font-weight: 600;
 }
@@ -2142,7 +2142,7 @@ body.lightbox-open {
 }
 
 .planner-cal-cell.is-hover-end .planner-cal-day {
-    border-color: #1f1b16;
+    border-color: #09090b;
     background-color: #ffffff;
 }
 
@@ -2163,9 +2163,9 @@ body.lightbox-open {
     justify-content: space-between;
     margin-top: 12px;
     padding-top: 12px;
-    border-top: 1px solid rgba(31, 27, 22, 0.09);
+    border-top: 1px solid rgba(9, 9, 11, 0.09);
     font-size: 11.5px;
-    color: #5e554a;
+    color: #52525b;
 }
 
 .planner-cal-legend {
@@ -2188,7 +2188,7 @@ body.lightbox-open {
 }
 
 .legend-available {
-    background-color: #1f1b16;
+    background-color: #09090b;
 }
 
 .legend-soldout {
@@ -2207,20 +2207,20 @@ body.lightbox-open {
     font-family: inherit;
     font-size: 12px;
     font-weight: 600;
-    color: #5e554a;
+    color: #52525b;
     text-decoration: underline;
     cursor: pointer;
     padding: 4px 2px;
 }
 
 .planner-cal-clear:hover {
-    color: #1f1b16;
+    color: #09090b;
 }
 
 .planner-cal-done {
     border: none;
     border-radius: 8px;
-    background-color: #1f1b16;
+    background-color: #09090b;
     color: #ffffff;
     font-family: inherit;
     font-size: 12px;
@@ -2251,7 +2251,7 @@ body.lightbox-open {
     margin-bottom: 14px;
     border-radius: 10px;
     background-color: #faf9f6;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
@@ -2285,7 +2285,7 @@ body.lightbox-open {
 }
 
 .planner-avail-dot.is-idle {
-    background-color: #1b4d7e;
+    background-color: #09090b;
 }
 
 .planner-avail-dot.is-available {
@@ -2303,7 +2303,7 @@ body.lightbox-open {
 .planner-avail-text {
     font-size: 12.5px;
     font-weight: 500;
-    color: #1f1b16;
+    color: #09090b;
 }
 
 .planner-avail-bar.is-state-available .planner-avail-text {
@@ -2317,7 +2317,7 @@ body.lightbox-open {
 .planner-avail-meta {
     font-size: 12px;
     font-weight: 500;
-    color: #5e554a;
+    color: #52525b;
     font-variant-numeric: tabular-nums;
     flex-shrink: 0;
 }
@@ -2329,7 +2329,7 @@ body.lightbox-open {
     font-family: inherit;
     font-size: 12px;
     font-weight: 600;
-    color: #1b4d7e;
+    color: #09090b;
     text-decoration: underline;
     text-underline-offset: 2px;
     cursor: pointer;
@@ -2337,11 +2337,11 @@ body.lightbox-open {
 }
 
 .planner-avail-action:hover {
-    color: #1f1b16;
+    color: #09090b;
 }
 
 .planner-breakdown {
-    border-top: 1px solid rgba(31, 27, 22, 0.09);
+    border-top: 1px solid rgba(9, 9, 11, 0.09);
     padding-top: 14px;
     margin-bottom: 16px;
     display: flex;
@@ -2364,9 +2364,9 @@ body.lightbox-open {
     align-items: center;
     justify-content: space-between;
     padding-top: 10px;
-    border-top: 1px solid rgba(31, 27, 22, 0.09);
+    border-top: 1px solid rgba(9, 9, 11, 0.09);
     font-size: 15.5px;
-    color: #1f1b16;
+    color: #09090b;
     font-variant-numeric: tabular-nums;
 }
 
@@ -2406,9 +2406,9 @@ body.lightbox-open {
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.02em;
-    color: #1b4d7e;
-    background-color: rgba(27, 77, 126, 0.09);
-    border: 1px solid rgba(27, 77, 126, 0.22);
+    color: #09090b;
+    background-color: rgba(9, 9, 11, 0.09);
+    border: 1px solid rgba(9, 9, 11, 0.22);
     padding: 2px 9px;
     border-radius: 999px;
     line-height: 1.5;
@@ -2420,9 +2420,9 @@ body.lightbox-open {
 }
 
 .room-card.is-selected-room {
-    border-color: rgba(27, 77, 126, 0.45);
+    border-color: rgba(9, 9, 11, 0.45);
     background-color: #ffffff;
-    box-shadow: 0 6px 20px -10px rgba(27, 77, 126, 0.18);
+    box-shadow: 0 6px 20px -10px rgba(9, 9, 11, 0.18);
 }
 
 .room-select-btn {
@@ -2432,9 +2432,9 @@ body.lightbox-open {
     min-height: 40px;
     padding: 8px 18px;
     border-radius: 8px;
-    border: 1px solid rgba(31, 27, 22, 0.22);
+    border: 1px solid rgba(9, 9, 11, 0.22);
     background-color: #ffffff;
-    color: #1f1b16;
+    color: #09090b;
     font-family: inherit;
     font-size: 13.5px;
     font-weight: 500;
@@ -2443,7 +2443,7 @@ body.lightbox-open {
 }
 
 .room-select-btn:hover {
-    border-color: #1f1b16;
+    border-color: #09090b;
     background-color: #faf9f6;
 }
 

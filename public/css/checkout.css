@@ -16,26 +16,26 @@
     --st-page-bg: #ffffff;
     --st-shell-bg: #ffffff;
     --st-topbar-bg: #ffffff;
-    --st-left-bg: #f7f6f4;
+    --st-left-bg: #fafafa;
     --st-right-bg: #ffffff;
     --st-card-bg: #ffffff;
-    --st-inset-bg: #f7f6f4;
-    --st-raised-bg: #f4f3ef;
-    --st-raised-hover: #ebe9e3;
+    --st-inset-bg: #fafafa;
+    --st-raised-bg: #f4f4f5;
+    --st-raised-hover: #e4e4e7;
 
-    --st-border: rgba(31, 27, 22, 0.1);
-    --st-border-strong: rgba(31, 27, 22, 0.18);
+    --st-border: rgba(9, 9, 11, 0.1);
+    --st-border-strong: rgba(9, 9, 11, 0.18);
 
-    --st-text: #1f1b16;
+    --st-text: #09090b;
     --st-text-body: #3e372f;
-    --st-text-muted: #5e554a;
-    --st-text-dim: #7b7266;
+    --st-text-muted: #52525b;
+    --st-text-dim: #71717a;
 
     /* Single Brand Accent: Deep Coastal Blue (8.5:1 with #ffffff) */
-    --st-accent: #1b4d7e;
-    --st-accent-hover: #153e66;
-    --st-accent-soft: rgba(27, 77, 126, 0.08);
-    --st-accent-border: rgba(27, 77, 126, 0.26);
+    --st-accent: #09090b;
+    --st-accent-hover: #27272a;
+    --st-accent-soft: rgba(9, 9, 11, 0.08);
+    --st-accent-border: rgba(9, 9, 11, 0.26);
 
     /* Toned Semantic Palette */
     --st-green: #15803d;
@@ -123,7 +123,7 @@ body {
     background: none;
     border: none;
     box-shadow: none;
-    color: #1b4d7e;
+    color: #09090b;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -133,7 +133,7 @@ body {
 .st-mark .brand-mark-svg {
     width: 28px;
     height: 25px;
-    color: #1b4d7e;
+    color: #09090b;
 }
 
 .st-mark .brand-mark-svg path,
@@ -147,7 +147,7 @@ body {
     font-size: 21px;
     font-weight: 700;
     line-height: 1;
-    color: #1b4d7e;
+    color: #09090b;
     letter-spacing: -0.035em;
 }
 
@@ -469,7 +469,7 @@ body {
 
 .st-method-card.is-selected {
     border-color: var(--st-accent-border);
-    box-shadow: 0 1px 3px rgba(27, 77, 126, 0.08);
+    box-shadow: 0 1px 3px rgba(9, 9, 11, 0.08);
 }
 
 .st-method-card.is-unavailable {
@@ -580,7 +580,7 @@ body {
     border-radius: 12px;
     border: 1px solid var(--st-accent-border);
     background-color: var(--st-card-bg);
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
 }
 
 .st-poa-top {
@@ -869,7 +869,7 @@ body.is-rzp-open .st-shell {
     position: fixed;
     inset: 0;
     z-index: 50;
-    background-color: rgba(31, 27, 22, 0.44);
+    background-color: rgba(9, 9, 11, 0.44);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1053,7 +1053,7 @@ body.is-rzp-open .st-shell {
         max-width: 1080px;
         border: 1px solid var(--st-border-strong);
         border-radius: 16px;
-        box-shadow: 0 16px 40px -16px rgba(31, 27, 22, 0.14);
+        box-shadow: 0 16px 40px -16px rgba(9, 9, 11, 0.14);
     }
 
     .st-topbar {

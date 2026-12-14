@@ -9,7 +9,7 @@ body:has(.categories-page) {
     margin: 0 auto;
     padding: 36px 16px 80px;
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: #1f1b16;
+    color: #09090b;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -27,9 +27,9 @@ body:has(.categories-page) {
     font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.01em;
-    color: #1b4d7e;
-    background-color: rgba(27, 77, 126, 0.08);
-    border: 1px solid rgba(27, 77, 126, 0.16);
+    color: #09090b;
+    background-color: rgba(9, 9, 11, 0.08);
+    border: 1px solid rgba(9, 9, 11, 0.16);
     padding: 6px 12px;
     border-radius: 8px;
     margin-bottom: 16px;
@@ -42,7 +42,7 @@ body:has(.categories-page) {
     border: none;
     border-radius: 0;
     background: none;
-    color: #1b4d7e;
+    color: #09090b;
 }
 
 .stayora-hero-icon:has(.brand-mark-svg) {
@@ -50,14 +50,14 @@ body:has(.categories-page) {
     height: 60px;
     border-radius: 14px;
     background: #ffffff;
-    border: 1px solid rgba(27, 77, 126, 0.16);
-    box-shadow: 0 6px 18px rgba(31, 27, 22, 0.06);
+    border: 1px solid rgba(9, 9, 11, 0.16);
+    box-shadow: 0 6px 18px rgba(9, 9, 11, 0.06);
 }
 
 .stayora-hero-icon .brand-mark-svg {
     width: 36px;
     height: 32px;
-    color: #1b4d7e;
+    color: #09090b;
 }
 
 .info-title {
@@ -66,7 +66,7 @@ body:has(.categories-page) {
     font-weight: 400;
     letter-spacing: -0.022em;
     line-height: 1.1;
-    color: #1f1b16;
+    color: #09090b;
     margin: 0 0 14px;
 }
 
@@ -75,18 +75,18 @@ body:has(.categories-page) {
     font-size: 16.5px;
     font-weight: 400;
     line-height: 1.62;
-    color: #5e554a;
+    color: #52525b;
     margin: 0;
 }
 
 .info-card,
 .info-card-white {
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 16px;
     padding: 24px 20px;
     margin-bottom: 20px;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
 }
 
 .info-section-title {
@@ -95,7 +95,7 @@ body:has(.categories-page) {
     font-weight: 400;
     letter-spacing: -0.016em;
     line-height: 1.22;
-    color: #1f1b16;
+    color: #09090b;
     margin: 0 0 12px;
 }
 
@@ -127,10 +127,10 @@ body:has(.categories-page) {
 
 .feature-tile {
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 16px;
     padding: 24px;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
     transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -138,7 +138,7 @@ body:has(.categories-page) {
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16.5px;
     font-weight: 600;
-    color: #1f1b16;
+    color: #09090b;
     margin: 0 0 8px;
     line-height: 1.3;
 }
@@ -146,7 +146,7 @@ body:has(.categories-page) {
 .feature-tile p {
     font-size: 14.5px;
     line-height: 1.62;
-    color: #5e554a;
+    color: #52525b;
     margin: 0;
 }
 
@@ -155,9 +155,9 @@ body:has(.categories-page) {
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
-    background-color: #f7f6f4;
-    color: #1f1b16;
-    border: 1px solid rgba(31, 27, 22, 0.09);
+    background-color: #fafafa;
+    color: #09090b;
+    border: 1px solid rgba(9, 9, 11, 0.09);
     border-radius: 18px;
     padding: 28px 24px;
     margin-top: 8px;
@@ -168,8 +168,8 @@ body:has(.categories-page) {
     height: 60px;
     border-radius: 14px;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.12);
-    color: #1b4d7e;
+    border: 1px solid rgba(9, 9, 11, 0.12);
+    color: #09090b;
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 24px;
     font-weight: 400;
@@ -184,7 +184,7 @@ body:has(.categories-page) {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 500;
-    color: #1b4d7e;
+    color: #09090b;
     margin-bottom: 6px;
 }
 
@@ -193,7 +193,7 @@ body:has(.categories-page) {
     font-size: 28px;
     font-weight: 400;
     letter-spacing: -0.015em;
-    color: #1f1b16;
+    color: #09090b;
     margin: 0 0 12px;
     line-height: 1.18;
 }
@@ -201,16 +201,16 @@ body:has(.categories-page) {
 .founder-quote {
     font-size: 15.5px;
     line-height: 1.72;
-    color: #5e554a;
+    color: #52525b;
     margin: 0;
 }
 
 .contact-tile {
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 16px;
     padding: 24px;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
     transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -219,7 +219,7 @@ body:has(.categories-page) {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 500;
-    color: #7b7266;
+    color: #71717a;
     margin-bottom: 6px;
 }
 
@@ -228,7 +228,7 @@ body:has(.categories-page) {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 22px;
     font-weight: 400;
-    color: #1f1b16;
+    color: #09090b;
     text-decoration: none;
     margin-bottom: 8px;
     word-break: break-word;
@@ -236,7 +236,7 @@ body:has(.categories-page) {
 
 .contact-note {
     font-size: 14.5px;
-    color: #5e554a;
+    color: #52525b;
     margin: 0;
     line-height: 1.58;
 }
@@ -248,8 +248,8 @@ body:has(.categories-page) {
 }
 
 .faq-item {
-    background-color: #fafaf9;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    background-color: #ffffff;
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 12px;
     padding: 16px 18px;
     scroll-margin-top: 96px;
@@ -258,19 +258,19 @@ body:has(.categories-page) {
 
 .faq-item[open] {
     background-color: #ffffff;
-    border-color: rgba(27, 77, 126, 0.28);
+    border-color: rgba(9, 9, 11, 0.28);
 }
 
 .faq-item:target {
-    border-color: #1b4d7e;
-    box-shadow: 0 0 0 3px rgba(27, 77, 126, 0.14);
+    border-color: #09090b;
+    box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.14);
 }
 
 .faq-item summary {
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 15.5px;
     font-weight: 600;
-    color: #1f1b16;
+    color: #09090b;
     cursor: pointer;
     list-style: none;
     display: flex;
@@ -288,19 +288,19 @@ body:has(.categories-page) {
     content: "+";
     font-size: 18px;
     font-weight: 400;
-    color: #5e554a;
+    color: #52525b;
     flex-shrink: 0;
 }
 
 .faq-item[open] summary::after {
     content: "\2212";
-    color: #1b4d7e;
+    color: #09090b;
 }
 
 .faq-answer {
     margin: 12px 0 0;
     padding-top: 12px;
-    border-top: 1px solid rgba(31, 27, 22, 0.08);
+    border-top: 1px solid rgba(9, 9, 11, 0.08);
     font-size: 14.5px;
     line-height: 1.68;
     color: #4a433a;
@@ -326,13 +326,13 @@ body:has(.categories-page) {
 .legal-meta {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12.5px;
-    color: #7b7266;
+    color: #71717a;
     margin-top: 10px;
 }
 
 .legal-section {
     padding: 26px 0;
-    border-bottom: 1px solid rgba(31, 27, 22, 0.09);
+    border-bottom: 1px solid rgba(9, 9, 11, 0.09);
     scroll-margin-top: 88px;
 }
 
@@ -346,7 +346,7 @@ body:has(.categories-page) {
     font-size: 22px;
     font-weight: 400;
     letter-spacing: -0.012em;
-    color: #1f1b16;
+    color: #09090b;
     margin: 0 0 12px;
     line-height: 1.25;
 }
@@ -355,7 +355,7 @@ body:has(.categories-page) {
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 15px;
     font-weight: 600;
-    color: #1f1b16;
+    color: #09090b;
     margin: 18px 0 8px;
     line-height: 1.4;
 }
@@ -391,14 +391,14 @@ body:has(.categories-page) {
 }
 
 .legal-section li strong {
-    color: #1f1b16;
+    color: #09090b;
     font-weight: 600;
 }
 
 .legal-callout {
-    background-color: #fafaf9;
-    border: 1px solid rgba(31, 27, 22, 0.09);
-    border-left: 3px solid #1b4d7e;
+    background-color: #ffffff;
+    border: 1px solid rgba(9, 9, 11, 0.09);
+    border-left: 3px solid #09090b;
     border-radius: 10px;
     padding: 14px 16px;
     margin: 14px 0;
@@ -408,7 +408,7 @@ body:has(.categories-page) {
 }
 
 .legal-callout strong {
-    color: #1f1b16;
+    color: #09090b;
     font-weight: 600;
 }
 
@@ -416,7 +416,7 @@ body:has(.categories-page) {
     width: 100%;
     overflow-x: auto;
     margin: 14px 0;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 10px;
     background-color: #ffffff;
     -webkit-overflow-scrolling: touch;
@@ -431,20 +431,20 @@ body:has(.categories-page) {
 }
 
 .legal-table th {
-    background-color: #f4f4f2;
-    color: #1f1b16;
+    background-color: #f4f4f5;
+    color: #09090b;
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 500;
     padding: 10px 14px;
-    border-bottom: 1px solid rgba(31, 27, 22, 0.1);
+    border-bottom: 1px solid rgba(9, 9, 11, 0.1);
 }
 
 .legal-table td {
     padding: 11px 14px;
     color: #4a433a;
     line-height: 1.55;
-    border-bottom: 1px solid rgba(31, 27, 22, 0.07);
+    border-bottom: 1px solid rgba(9, 9, 11, 0.07);
     vertical-align: top;
 }
 
@@ -453,7 +453,7 @@ body:has(.categories-page) {
 }
 
 .legal-table td strong {
-    color: #1f1b16;
+    color: #09090b;
     font-weight: 600;
 }
 
@@ -462,15 +462,15 @@ body:has(.categories-page) {
     align-items: center;
     justify-content: center;
     gap: 6px;
-    background-color: #1b4d7e;
+    background-color: #09090b;
     color: #ffffff;
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14px;
     font-weight: 500;
     padding: 11px 24px;
     border-radius: 9999px;
-    border: 1px solid #1b4d7e;
-    box-shadow: 0 2px 8px rgba(27, 77, 126, 0.2);
+    border: 1px solid #09090b;
+    box-shadow: 0 2px 8px rgba(9, 9, 11, 0.2);
     text-decoration: none;
     transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -482,11 +482,11 @@ body:has(.categories-page) {
 .info-cta-bar {
     text-align: center;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 16px;
     padding: 32px 20px;
     margin-top: 32px;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
 }
 
 .info-cta-bar h2 {
@@ -494,38 +494,38 @@ body:has(.categories-page) {
     font-size: clamp(22px, 2.8vw, 26px);
     font-weight: 400;
     letter-spacing: -0.015em;
-    color: #1f1b16;
+    color: #09090b;
     margin: 0 0 8px;
 }
 
 .info-cta-bar p {
     font-size: 15px;
-    color: #5e554a;
+    color: #52525b;
     margin: 0 0 20px;
     line-height: 1.6;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .feature-tile:hover {
-        border-color: rgba(31, 27, 22, 0.18);
+        border-color: rgba(9, 9, 11, 0.18);
         transform: translateY(-2px);
-        box-shadow: 0 10px 24px rgba(31, 27, 22, 0.06);
+        box-shadow: 0 10px 24px rgba(9, 9, 11, 0.06);
     }
 
     .contact-tile:hover {
-        border-color: rgba(31, 27, 22, 0.18);
+        border-color: rgba(9, 9, 11, 0.18);
         transform: translateY(-2px);
-        box-shadow: 0 10px 24px rgba(31, 27, 22, 0.06);
+        box-shadow: 0 10px 24px rgba(9, 9, 11, 0.06);
     }
 
     .contact-value:hover {
-        color: #1b4d7e;
+        color: #09090b;
         text-decoration: underline;
     }
 
     .info-btn:hover {
-        background-color: #153e66;
-        border-color: #153e66;
+        background-color: #27272a;
+        border-color: #27272a;
     }
 }
 
@@ -591,10 +591,10 @@ body:has(.categories-page) {
 }
 
 .category-pill:hover {
-    background-color: #1b4d7e;
-    border-color: #1b4d7e;
+    background-color: #09090b;
+    border-color: #09090b;
     color: #ffffff;
-    box-shadow: 0 6px 16px rgba(27, 77, 126, 0.22);
+    box-shadow: 0 6px 16px rgba(9, 9, 11, 0.22);
     transform: translateY(-1px);
 }
 
@@ -639,7 +639,7 @@ body:has(.categories-page) {
     color: var(--stayora-primary);
     text-decoration: none;
     padding: 8px 16px;
-    background-color: rgba(0, 113, 227, 0.08);
+    background-color: rgba(9, 9, 11, 0.08);
     border-radius: 999px;
     white-space: nowrap;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -682,7 +682,7 @@ body:has(.categories-page) {
 body:has(.categories-showcase) {
     background-color: #f5f5f7;
     background-image:
-        radial-gradient(ellipse 80% 420px at 50% -60px, rgba(0, 113, 227, 0.065), transparent 72%);
+        radial-gradient(ellipse 80% 420px at 50% -60px, rgba(9, 9, 11, 0.065), transparent 72%);
     background-repeat: no-repeat;
 }
 
@@ -718,7 +718,7 @@ body:has(.categories-showcase) {
     line-height: 16px;
     letter-spacing: 0.01em;
     text-transform: none;
-    color: var(--us-text-muted, #7b7266);
+    color: var(--us-text-muted, #71717a);
     background: transparent;
     border: none;
     padding: 0;
@@ -732,7 +732,7 @@ body:has(.categories-showcase) {
     border: none;
     border-radius: 0;
     background: none;
-    color: #1b4d7e;
+    color: #09090b;
 }
 
 .cat-title {
@@ -742,7 +742,7 @@ body:has(.categories-showcase) {
     letter-spacing: -0.02em;
     line-height: 1.08;
     text-wrap: balance;
-    color: var(--us-text-primary, #1f1b16);
+    color: var(--us-text-primary, #09090b);
     margin: 0 0 16px;
 }
 
@@ -753,7 +753,7 @@ body:has(.categories-showcase) {
     letter-spacing: 0;
     line-height: 1.55;
     text-wrap: pretty;
-    color: var(--us-text-secondary, #5e554a);
+    color: var(--us-text-secondary, #52525b);
     max-width: 580px;
     margin: 0 auto 20px;
 }
@@ -769,14 +769,14 @@ body:has(.categories-showcase) {
     font-weight: 400;
     line-height: 16px;
     letter-spacing: 0.01em;
-    color: var(--us-text-muted, #7b7266);
+    color: var(--us-text-muted, #71717a);
 }
 
 .cat-meta-dot {
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background-color: rgba(31, 27, 22, 0.24);
+    background-color: rgba(9, 9, 11, 0.24);
 }
 
 .cat-dock-wrap {
@@ -804,9 +804,9 @@ body:has(.categories-showcase) {
     scrollbar-width: none;
     -ms-overflow-style: none;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.14);
+    border: 1px solid rgba(9, 9, 11, 0.14);
     border-radius: 9999px;
-    box-shadow: 0 2px 10px rgba(31, 27, 22, 0.06);
+    box-shadow: 0 2px 10px rgba(9, 9, 11, 0.06);
     transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -816,7 +816,7 @@ body:has(.categories-showcase) {
 
 .cat-dock.is-stuck {
     background-color: #ffffff;
-    border-color: rgba(31, 27, 22, 0.2);
+    border-color: rgba(9, 9, 11, 0.2);
 }
 
 .cat-section:nth-child(n+2) {
@@ -836,7 +836,7 @@ body:has(.categories-showcase) {
     font-weight: 500;
     line-height: 20px;
     letter-spacing: 0;
-    color: #5e554a;
+    color: #52525b;
     background-color: transparent;
     padding: 8px 15px;
     border-radius: 9999px;
@@ -863,8 +863,8 @@ body:has(.categories-showcase) {
 }
 
 .cat-dock-pill:hover {
-    color: #1f1b16;
-    background-color: #f7f6f4;
+    color: #09090b;
+    background-color: #fafafa;
 }
 
 .cat-dock-pill:hover .cat-pill-icon {
@@ -873,7 +873,7 @@ body:has(.categories-showcase) {
 
 .cat-dock-pill.is-active {
     color: #ffffff;
-    background-color: #1b4d7e;
+    background-color: #09090b;
     box-shadow: none;
 }
 
@@ -894,7 +894,7 @@ body:has(.categories-showcase) {
 
 .cat-section {
     padding-top: 40px;
-    border-top: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
+    border-top: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1));
     scroll-margin-top: 136px;
 }
 
@@ -935,10 +935,10 @@ body:has(.categories-showcase) {
     height: 44px;
     flex-shrink: 0;
     border-radius: 10px;
-    background: var(--us-raised, #f4f4f2);
-    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
+    background: var(--us-raised, #f4f4f5);
+    border: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1));
     box-shadow: none;
-    color: var(--us-accent, #1b4d7e);
+    color: var(--us-accent, #09090b);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -969,7 +969,7 @@ body:has(.categories-showcase) {
     font-weight: 400;
     letter-spacing: -0.02em;
     line-height: 1.12;
-    color: var(--us-text-primary, #1f1b16);
+    color: var(--us-text-primary, #09090b);
     margin: 0;
 }
 
@@ -979,15 +979,15 @@ body:has(.categories-showcase) {
     gap: 6px;
     padding: 4px 10px;
     border-radius: 6px;
-    background-color: var(--us-raised, #f4f4f2);
-    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
+    background-color: var(--us-raised, #f4f4f5);
+    border: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1));
     font-family: var(--us-font-ui, "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.01em;
-    color: var(--us-text-secondary, #5e554a);
+    color: var(--us-text-secondary, #52525b);
 }
 
 .cat-index-tag::before {
@@ -995,7 +995,7 @@ body:has(.categories-showcase) {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background-color: var(--us-accent, #1b4d7e);
+    background-color: var(--us-accent, #09090b);
     flex-shrink: 0;
 }
 
@@ -1005,7 +1005,7 @@ body:has(.categories-showcase) {
     font-weight: 400;
     letter-spacing: 0;
     line-height: 22px;
-    color: var(--us-text-secondary, #5e554a);
+    color: var(--us-text-secondary, #52525b);
     margin: 0;
     max-width: 560px;
 }
@@ -1019,9 +1019,9 @@ body:has(.categories-showcase) {
     font-weight: 500;
     line-height: 20px;
     letter-spacing: 0;
-    color: var(--us-text-primary, #1f1b16);
-    background-color: var(--us-raised, #f4f4f2);
-    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
+    color: var(--us-text-primary, #09090b);
+    background-color: var(--us-raised, #f4f4f5);
+    border: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1));
     padding: 8px 16px;
     border-radius: 8px;
     text-decoration: none;
@@ -1040,8 +1040,8 @@ body:has(.categories-showcase) {
 }
 
 .cat-view-all:hover {
-    background-color: var(--us-accent, #1b4d7e);
-    border-color: var(--us-accent, #1b4d7e);
+    background-color: var(--us-accent, #09090b);
+    border-color: var(--us-accent, #09090b);
     color: #ffffff;
     box-shadow: none;
 }
@@ -1083,7 +1083,7 @@ body:has(.categories-showcase) {
     }
 
     .cat-cards-grid .cat-card:hover .listing-title-link {
-        color: var(--us-accent, #1b4d7e);
+        color: var(--us-accent, #09090b);
     }
 }
 
@@ -1110,7 +1110,7 @@ body:has(.categories-showcase) {
 
 .cat-empty-card {
     background-color: var(--us-card, #ffffff);
-    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
+    border: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1));
     border-radius: 16px;
     padding: 32px 24px;
     text-align: center;
@@ -1119,7 +1119,7 @@ body:has(.categories-showcase) {
 
 .cat-empty-text {
     font-size: 15px;
-    color: var(--us-text-secondary, #5e554a);
+    color: var(--us-text-secondary, #52525b);
     margin: 0;
 }
 
@@ -1127,8 +1127,8 @@ body:has(.categories-showcase) {
     margin-top: 64px;
     position: relative;
     overflow: hidden;
-    background: #f7f6f4;
-    border: 1px solid rgba(31, 27, 22, 0.09);
+    background: #fafafa;
+    border: 1px solid rgba(9, 9, 11, 0.09);
     border-radius: 20px;
     padding: 40px 24px;
     text-align: center;
@@ -1150,7 +1150,7 @@ body:has(.categories-showcase) {
     line-height: 16px;
     letter-spacing: 0.02em;
     text-transform: none;
-    color: #766d62;
+    color: #71717a;
     margin-bottom: 12px;
 }
 
@@ -1160,7 +1160,7 @@ body:has(.categories-showcase) {
     font-weight: 400;
     letter-spacing: -0.02em;
     line-height: 1.12;
-    color: #1f1b16;
+    color: #09090b;
     margin: 0 0 12px;
 }
 
@@ -1169,7 +1169,7 @@ body:has(.categories-showcase) {
     font-size: 15px;
     line-height: 24px;
     letter-spacing: 0;
-    color: #5e554a;
+    color: #52525b;
     margin: 0 0 24px;
 }
 
@@ -1191,7 +1191,7 @@ body:has(.categories-showcase) {
     font-weight: 500;
     letter-spacing: 0;
     color: #ffffff;
-    background-color: #1b4d7e;
+    background-color: #09090b;
     border: 1px solid transparent;
     padding: 10px 22px;
     border-radius: 10px;
@@ -1213,9 +1213,9 @@ body:has(.categories-showcase) {
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0;
-    color: #1f1b16;
+    color: #09090b;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.16);
+    border: 1px solid rgba(9, 9, 11, 0.16);
     padding: 10px 22px;
     border-radius: 10px;
     text-decoration: none;
@@ -1227,7 +1227,7 @@ body:has(.categories-showcase) {
 
 .cat-cta-secondary:hover {
     background-color: #f0efe9;
-    border-color: rgba(31, 27, 22, 0.28);
+    border-color: rgba(9, 9, 11, 0.28);
 }
 
 .cat-cta-primary:active,
@@ -1305,7 +1305,7 @@ body:has(.categories-showcase) {
     font-weight: 400;
     letter-spacing: 0.01em;
     text-transform: none;
-    color: var(--us-text-muted, #7b7266);
+    color: var(--us-text-muted, #71717a);
     background: transparent;
     border: none;
     padding: 0;
@@ -1319,7 +1319,7 @@ body:has(.categories-showcase) {
     border: none;
     border-radius: 0;
     background: none;
-    color: #1b4d7e;
+    color: #09090b;
 }
 
 .destinations-hero .info-title {
@@ -1328,7 +1328,7 @@ body:has(.categories-showcase) {
     font-weight: 400;
     letter-spacing: -0.02em;
     line-height: 1.08;
-    color: var(--us-text-primary, #1f1b16);
+    color: var(--us-text-primary, #09090b);
     margin: 0 0 16px;
 }
 
@@ -1338,7 +1338,7 @@ body:has(.categories-showcase) {
     font-weight: 400;
     letter-spacing: 0;
     line-height: 1.55;
-    color: var(--us-text-secondary, #5e554a);
+    color: var(--us-text-secondary, #52525b);
 }
 
 .destinations-grid {
@@ -1372,11 +1372,11 @@ body:has(.categories-showcase) {
     }
 
     .destination-card:hover .destination-city {
-        color: var(--us-accent, #1b4d7e);
+        color: var(--us-accent, #09090b);
     }
 
     .destination-card:hover .destination-cta {
-        color: var(--us-accent, #1b4d7e);
+        color: var(--us-accent, #09090b);
     }
 }
 
@@ -1420,7 +1420,7 @@ body:has(.categories-showcase) {
     font-weight: 500;
     line-height: 14px;
     font-variant-numeric: tabular-nums;
-    color: #1f1b16;
+    color: #09090b;
     background-color: rgba(255, 255, 255, 0.96);
     border: none;
     box-shadow: 0 2px 8px rgba(15, 14, 12, 0.12);
@@ -1447,7 +1447,7 @@ body:has(.categories-showcase) {
     letter-spacing: -0.015em;
     line-height: 21px;
     margin: 0;
-    color: #1f1b16;
+    color: #09090b;
     transition: color 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1456,7 +1456,7 @@ body:has(.categories-showcase) {
     font-size: 13.5px;
     font-weight: 400;
     line-height: 19px;
-    color: #5e554a;
+    color: #52525b;
     margin: 1px 0 0;
 }
 
@@ -1474,14 +1474,14 @@ body:has(.categories-showcase) {
     font-size: 14px;
     font-weight: 600;
     letter-spacing: -0.01em;
-    color: #1f1b16;
+    color: #09090b;
     font-variant-numeric: tabular-nums;
 }
 
 .destination-price span {
     font-size: 13.5px;
     font-weight: 400;
-    color: #5e554a;
+    color: #52525b;
 }
 
 .destination-cta {
@@ -1490,7 +1490,7 @@ body:has(.categories-showcase) {
     font-family: var(--us-font-ui, "Instrument Sans", -apple-system, sans-serif);
     font-size: 13px;
     font-weight: 500;
-    color: #5e554a;
+    color: #52525b;
     background-color: transparent;
     border: none;
     padding: 0;
@@ -1499,8 +1499,8 @@ body:has(.categories-showcase) {
 
 .destinations-bottom-cta {
     margin-top: 56px;
-    background-color: #f7f6f4;
-    border: 1px solid rgba(31, 27, 22, 0.09);
+    background-color: #fafafa;
+    border: 1px solid rgba(9, 9, 11, 0.09);
     border-radius: 20px;
     padding: 40px 24px;
     text-align: center;
@@ -1513,7 +1513,7 @@ body:has(.categories-showcase) {
     font-size: 12px;
     line-height: 16px;
     letter-spacing: 0.02em;
-    color: #766d62;
+    color: #71717a;
     margin-bottom: 10px;
 }
 
@@ -1523,7 +1523,7 @@ body:has(.categories-showcase) {
     font-weight: 400;
     letter-spacing: -0.02em;
     line-height: 1.12;
-    color: #1f1b16;
+    color: #09090b;
     margin: 0 0 12px;
 }
 
@@ -1531,7 +1531,7 @@ body:has(.categories-showcase) {
     font-family: var(--us-font-ui, "Instrument Sans", -apple-system, sans-serif);
     font-size: 15px;
     line-height: 24px;
-    color: #5e554a;
+    color: #52525b;
     max-width: 520px;
     margin: 0 auto 24px;
 }
@@ -1578,9 +1578,9 @@ body:has(.categories-showcase) {
     height: 52px;
     margin: 0 auto 16px;
     border-radius: 12px;
-    background-color: #f4f4f2;
-    border: 1px solid rgba(31, 27, 22, 0.1);
-    color: #1b4d7e;
+    background-color: #f4f4f5;
+    border: 1px solid rgba(9, 9, 11, 0.1);
+    color: #09090b;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1598,9 +1598,9 @@ body:has(.categories-showcase) {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 500;
-    color: #5e554a;
+    color: #52525b;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 8px;
 }
 
@@ -1613,17 +1613,17 @@ body:has(.categories-showcase) {
 
 .stayora-pillar-card {
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 16px;
     padding: 22px;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
 }
 
 .stayora-pillar-card h3 {
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16px;
     font-weight: 600;
-    color: #1f1b16;
+    color: #09090b;
     margin: 0 0 6px;
     line-height: 1.35;
 }
@@ -1631,7 +1631,7 @@ body:has(.categories-showcase) {
 .stayora-pillar-card p {
     font-size: 14px;
     line-height: 1.6;
-    color: #5e554a;
+    color: #52525b;
     margin: 0;
 }
 
@@ -1639,9 +1639,9 @@ body:has(.categories-showcase) {
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    background-color: #f4f4f2;
-    border: 1px solid rgba(31, 27, 22, 0.09);
-    color: #1b4d7e;
+    background-color: #f4f4f5;
+    border: 1px solid rgba(9, 9, 11, 0.09);
+    color: #09090b;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1663,10 +1663,10 @@ body:has(.categories-showcase) {
 
 .stayora-toc-card {
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 16px;
     padding: 18px;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
 }
 
 .stayora-toc-title {
@@ -1674,7 +1674,7 @@ body:has(.categories-showcase) {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 500;
-    color: #7b7266;
+    color: #71717a;
     margin-bottom: 10px;
     padding-left: 8px;
 }
@@ -1698,7 +1698,7 @@ body:has(.categories-showcase) {
 
 .stayora-toc-divider {
     height: 1px;
-    background-color: rgba(31, 27, 22, 0.09);
+    background-color: rgba(9, 9, 11, 0.09);
     margin: 12px 0 10px;
 }
 
@@ -1706,7 +1706,7 @@ body:has(.categories-showcase) {
     display: inline-block;
     font-size: 13.5px;
     font-weight: 600;
-    color: #1b4d7e;
+    color: #09090b;
     text-decoration: none;
     padding: 4px 9px;
 }
@@ -1727,18 +1727,18 @@ body:has(.categories-showcase) {
 .stayora-legal-doc code {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 13px;
-    background-color: #f4f4f2;
-    color: #1f1b16;
+    background-color: #f4f4f5;
+    color: #09090b;
     padding: 2px 6px;
     border-radius: 6px;
 }
 
 .stayora-inline-link {
-    color: #1b4d7e;
+    color: #09090b;
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 2px;
-    text-decoration-color: rgba(27, 77, 126, 0.35);
+    text-decoration-color: rgba(9, 9, 11, 0.35);
 }
 
 .stayora-support-pills {
@@ -1755,9 +1755,9 @@ body:has(.categories-showcase) {
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13.5px;
     font-weight: 500;
-    color: #1f1b16;
+    color: #09090b;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.12);
+    border: 1px solid rgba(9, 9, 11, 0.12);
     padding: 8px 14px;
     border-radius: 8px;
     text-decoration: none;
@@ -1776,7 +1776,7 @@ body:has(.categories-showcase) {
     padding-top: 14px;
     font-size: 13.5px;
     font-weight: 600;
-    color: #1b4d7e;
+    color: #09090b;
 }
 
 .stayora-section-kicker {
@@ -1784,7 +1784,7 @@ body:has(.categories-showcase) {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 500;
-    color: #1b4d7e;
+    color: #09090b;
     margin-bottom: 6px;
 }
 
@@ -1797,25 +1797,25 @@ body:has(.categories-showcase) {
 }
 
 .stayora-faq-card .faq-item {
-    background-color: #fafaf9;
-    border-color: rgba(31, 27, 22, 0.09);
+    background-color: #ffffff;
+    border-color: rgba(9, 9, 11, 0.09);
     border-radius: 12px;
     padding: 16px 18px;
 }
 
 .stayora-faq-card .faq-item[open] {
     background-color: #ffffff;
-    border-color: rgba(27, 77, 126, 0.28);
-    box-shadow: 0 4px 16px rgba(31, 27, 22, 0.04);
+    border-color: rgba(9, 9, 11, 0.28);
+    box-shadow: 0 4px 16px rgba(9, 9, 11, 0.04);
 }
 
 .stayora-faq-card .faq-item summary::after {
     width: 26px;
     height: 26px;
     border-radius: 8px;
-    background-color: #f4f4f2;
-    border: 1px solid rgba(31, 27, 22, 0.09);
-    color: #1f1b16;
+    background-color: #f4f4f5;
+    border: 1px solid rgba(9, 9, 11, 0.09);
+    color: #09090b;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1824,8 +1824,8 @@ body:has(.categories-showcase) {
 }
 
 .stayora-faq-card .faq-item[open] summary::after {
-    background-color: #1b4d7e;
-    border-color: #1b4d7e;
+    background-color: #09090b;
+    border-color: #09090b;
     color: #ffffff;
 }
 
@@ -1845,8 +1845,8 @@ body:has(.categories-showcase) {
     font-size: 14px;
     font-weight: 500;
     color: #171512;
-    background-color: #f4f4f2;
-    border: 1px solid rgba(31, 27, 22, 0.12);
+    background-color: #f4f4f5;
+    border: 1px solid rgba(9, 9, 11, 0.12);
     padding: 11px 22px;
     border-radius: 9999px;
     text-decoration: none;
@@ -1857,9 +1857,9 @@ body:has(.categories-showcase) {
     display: flex;
     flex-direction: column;
     border-radius: 16px;
-    border-color: rgba(31, 27, 22, 0.1);
+    border-color: rgba(9, 9, 11, 0.1);
     padding: 24px;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
 }
 
 .stayora-contact-top {
@@ -1889,7 +1889,7 @@ body:has(.categories-showcase) {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 22px;
     font-weight: 400;
-    color: #1f1b16;
+    color: #09090b;
 }
 
 .stayora-contact-cta {
@@ -1899,9 +1899,9 @@ body:has(.categories-showcase) {
     margin-top: 16px;
     font-size: 14px;
     font-weight: 500;
-    color: #1b4d7e;
-    background-color: rgba(27, 77, 126, 0.08);
-    border: 1px solid rgba(27, 77, 126, 0.16);
+    color: #09090b;
+    background-color: rgba(9, 9, 11, 0.08);
+    border: 1px solid rgba(9, 9, 11, 0.16);
     padding: 8px 14px;
     border-radius: 8px;
     text-decoration: none;
@@ -1914,10 +1914,10 @@ body:has(.categories-showcase) {
     align-items: flex-start;
     gap: 18px;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 16px;
     padding: 26px 22px;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
 }
 
 .stayora-leader-avatar {
@@ -1948,14 +1948,14 @@ body:has(.categories-showcase) {
 
 .stayora-stat-tile {
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    border: 1px solid rgba(9, 9, 11, 0.1);
     border-radius: 16px;
     padding: 22px 18px;
     text-align: center;
     display: flex;
     flex-direction: column;
     gap: 6px;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
 }
 
 .stayora-stat-num {
@@ -1964,7 +1964,7 @@ body:has(.categories-showcase) {
     font-weight: 400;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
-    color: #1b4d7e;
+    color: #09090b;
     line-height: 1.08;
 }
 
@@ -1972,7 +1972,7 @@ body:has(.categories-showcase) {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-size: 12px;
     font-weight: 500;
-    color: #5e554a;
+    color: #52525b;
 }
 
 .stayora-vision-card {
@@ -1986,8 +1986,8 @@ body:has(.categories-showcase) {
 }
 
 .stayora-founder-card {
-    background-color: #f7f6f4;
-    border: 1px solid rgba(31, 27, 22, 0.09);
+    background-color: #fafafa;
+    border: 1px solid rgba(9, 9, 11, 0.09);
     border-radius: 18px;
     box-shadow: none;
 }
@@ -1996,12 +1996,12 @@ body:has(.categories-showcase) {
     width: 64px;
     height: 64px;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.12);
-    color: #1b4d7e;
+    border: 1px solid rgba(9, 9, 11, 0.12);
+    color: #09090b;
 }
 
 .stayora-founder-card .founder-role {
-    color: #1b4d7e;
+    color: #09090b;
 }
 
 .founder-links {
@@ -2016,9 +2016,9 @@ body:has(.categories-showcase) {
     align-items: center;
     font-size: 13.5px;
     font-weight: 500;
-    color: #1f1b16;
+    color: #09090b;
     background-color: #ffffff;
-    border: 1px solid rgba(31, 27, 22, 0.14);
+    border: 1px solid rgba(9, 9, 11, 0.14);
     padding: 8px 14px;
     border-radius: 10px;
     text-decoration: none;
@@ -2027,8 +2027,8 @@ body:has(.categories-showcase) {
 
 @media (hover: hover) and (pointer: fine) {
     .stayora-toc-links a:hover {
-        background-color: #f4f4f2;
-        color: #1b4d7e;
+        background-color: #f4f4f5;
+        color: #09090b;
     }
 
     .stayora-toc-switch:hover {
@@ -2036,47 +2036,47 @@ body:has(.categories-showcase) {
     }
 
     .stayora-inline-link:hover {
-        color: #153e66;
-        text-decoration-color: #153e66;
+        color: #27272a;
+        text-decoration-color: #27272a;
     }
 
     .stayora-support-pills a:hover {
-        background-color: #f4f4f2;
-        border-color: rgba(27, 77, 126, 0.3);
-        color: #1b4d7e;
+        background-color: #f4f4f5;
+        border-color: rgba(9, 9, 11, 0.3);
+        color: #09090b;
     }
 
     .stayora-topic-card:hover .stayora-tile-icon,
     .stayora-contact-card:hover .stayora-tile-icon,
     .stayora-value-card:hover .stayora-tile-icon {
-        background-color: #1b4d7e;
-        border-color: #1b4d7e;
+        background-color: #09090b;
+        border-color: #09090b;
         color: #ffffff;
     }
 
     .stayora-btn-soft:hover {
         background-color: #eaeae6;
-        border-color: rgba(31, 27, 22, 0.18);
+        border-color: rgba(9, 9, 11, 0.18);
     }
 
     .stayora-contact-card:hover {
-        border-color: rgba(31, 27, 22, 0.22);
+        border-color: rgba(9, 9, 11, 0.22);
     }
 
     .stayora-contact-card .contact-value:hover {
-        color: #1b4d7e;
+        color: #09090b;
         text-decoration: none;
     }
 
     .stayora-contact-cta:hover {
-        background-color: #1b4d7e;
-        border-color: #1b4d7e;
+        background-color: #09090b;
+        border-color: #09090b;
         color: #ffffff;
     }
 
     .founder-social-pill:hover {
         background-color: #f0efe9;
-        border-color: rgba(31, 27, 22, 0.28);
+        border-color: rgba(9, 9, 11, 0.28);
     }
 }
 

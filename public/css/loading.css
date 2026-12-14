@@ -1,7 +1,7 @@
 /* ==========================================================================
    STAYORA LOADING, INTRO SPLASH & SKELETON SYSTEM â€” UNSLOPPED
-   Warm Stone Intro (#161513) Â· Warm Limestone Skeletons (#fafaf9 / #ffffff)
-   Deep Coastal Blue Accent (#1b4d7e / #8fc0ea on dark)
+   Warm Stone Intro (#161513) Â· Warm Limestone Skeletons (#ffffff / #ffffff)
+   Deep Coastal Blue Accent (#09090b / #8fc0ea on dark)
    Single Easing: cubic-bezier(0.22, 1, 0.36, 1)
    ========================================================================== */
 
@@ -97,7 +97,7 @@
     z-index: 9999;
     width: 100%;
     height: 2px;
-    background-color: var(--us-accent, #1b4d7e);
+    background-color: var(--us-accent, #09090b);
     transform-origin: left center;
     transform: scaleX(0);
     opacity: 0;
@@ -132,9 +132,9 @@
     padding: 10px 16px;
     border-radius: 10px;
     background-color: rgba(253, 251, 247, 0.96);
-    border: 1px solid rgba(31, 27, 22, 0.14);
-    box-shadow: 0 12px 32px -8px rgba(31, 27, 22, 0.16);
-    color: var(--us-text-primary, #1f1b16);
+    border: 1px solid rgba(9, 9, 11, 0.14);
+    box-shadow: 0 12px 32px -8px rgba(9, 9, 11, 0.16);
+    color: var(--us-text-primary, #09090b);
     font-family: var(--us-font-ui, "Instrument Sans", -apple-system, sans-serif);
     opacity: 0;
     pointer-events: none;
@@ -151,7 +151,7 @@
 }
 
 .stayora-status-pill .stayora-spinner {
-    color: var(--us-accent, #1b4d7e);
+    color: var(--us-accent, #09090b);
 }
 
 .stayora-status-pill-copy {
@@ -166,7 +166,7 @@
     font-weight: 500;
     line-height: 18px;
     letter-spacing: 0;
-    color: var(--us-text-primary, #1f1b16);
+    color: var(--us-text-primary, #09090b);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -183,7 +183,7 @@
     font-weight: 400;
     line-height: 14px;
     letter-spacing: 0.01em;
-    color: var(--us-text-muted, #7b7266);
+    color: var(--us-text-muted, #71717a);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -237,12 +237,12 @@
 
 .listing-skeleton-card {
     background-color: var(--us-card, #ffffff);
-    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
+    border: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1));
     border-radius: 16px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
     animation: stayoraSkeletonEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
@@ -291,7 +291,7 @@
 .skeleton-footer {
     margin-top: auto;
     padding-top: 16px;
-    border-top: 1px solid rgba(31, 27, 22, 0.08);
+    border-top: 1px solid rgba(9, 9, 11, 0.08);
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -389,7 +389,7 @@ html.stayora-intro-pending .stayora-intro.is-exiting {
     font-weight: 700;
     letter-spacing: -0.035em;
     line-height: 1;
-    color: #1b4d7e;
+    color: #09090b;
 }
 
 .stayora-intro-brand .brand-mark-svg {
@@ -397,7 +397,7 @@ html.stayora-intro-pending .stayora-intro.is-exiting {
     height: 48px;
     padding: 8px;
     border-radius: 13px;
-    background-color: #1b4d7e;
+    background-color: #09090b;
     color: #ffffff;
     flex-shrink: 0;
     box-sizing: border-box;
@@ -416,7 +416,7 @@ html.stayora-intro-pending .stayora-intro.is-exiting {
     width: 100%;
     height: 100%;
     border-radius: 9999px;
-    background-color: #1b4d7e;
+    background-color: #09090b;
     transform-origin: left center;
     transform: scaleX(0);
     animation: stayoraIntroFill 500ms cubic-bezier(0.22, 1, 0.36, 1) 50ms forwards;
@@ -465,7 +465,7 @@ html.stayora-intro-pending .stayora-intro.is-exiting {
 
     .stayora-skeleton-block {
         animation: none;
-        background: #f4f4f2;
+        background: #f4f4f5;
     }
 
     .stayora-status-pill,

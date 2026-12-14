@@ -26,7 +26,7 @@
     font-weight: 400;
     line-height: 22px;
     letter-spacing: 0;
-    color: var(--us-text-secondary, #5e554a);
+    color: var(--us-text-secondary, #52525b);
 }
 
 .show-location-chip {
@@ -35,14 +35,14 @@
     gap: 8px;
     padding: 6px 12px;
     border-radius: var(--us-radius-sm, 6px);
-    background-color: var(--us-raised, #f4f4f2);
-    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
+    background-color: var(--us-raised, #f4f4f5);
+    border: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1));
     font-family: var(--us-font-ui, "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
     letter-spacing: 0.01em;
-    color: var(--us-text-secondary, #5e554a);
+    color: var(--us-text-secondary, #52525b);
     white-space: nowrap;
 }
 
@@ -50,7 +50,7 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background-color: var(--us-accent, #1b4d7e);
+    background-color: var(--us-accent, #09090b);
     flex-shrink: 0;
 }
 
@@ -60,8 +60,8 @@
     width: 100%;
     height: 300px;
     border-radius: var(--us-radius-panel, 12px);
-    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
-    background-color: var(--us-raised, #f4f4f2);
+    border: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1));
+    background-color: var(--us-raised, #f4f4f5);
     overflow: hidden;
 }
 
@@ -75,9 +75,9 @@
 }
 
 .stayora-map-canvas .leaflet-control-zoom {
-    border: 1px solid var(--us-hairline-strong, rgba(31, 27, 22, 0.18)) !important;
+    border: 1px solid var(--us-hairline-strong, rgba(9, 9, 11, 0.18)) !important;
     border-radius: var(--us-radius-control, 8px) !important;
-    box-shadow: var(--us-shadow-sm, 0 1px 2px rgba(31, 27, 22, 0.04)) !important;
+    box-shadow: var(--us-shadow-sm, 0 1px 2px rgba(9, 9, 11, 0.04)) !important;
     overflow: hidden;
     margin: 12px !important;
 }
@@ -87,11 +87,11 @@
     height: 36px !important;
     line-height: 34px !important;
     background-color: rgba(253, 251, 247, 0.94) !important;
-    color: var(--us-text-primary, #1f1b16) !important;
+    color: var(--us-text-primary, #09090b) !important;
     font-family: var(--us-font-ui, "Instrument Sans", sans-serif);
     font-size: 18px !important;
     font-weight: 400 !important;
-    border-bottom: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1)) !important;
+    border-bottom: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1)) !important;
     transition: background-color 160ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1)), color 160ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
@@ -100,8 +100,8 @@
 }
 
 .stayora-map-canvas .leaflet-control-zoom a:hover {
-    background-color: var(--us-raised, #f4f4f2) !important;
-    color: var(--us-accent, #1b4d7e) !important;
+    background-color: var(--us-raised, #f4f4f5) !important;
+    color: var(--us-accent, #09090b) !important;
 }
 
 .stayora-map-canvas .leaflet-control-zoom a:active {
@@ -114,13 +114,13 @@
     font-size: 11px !important;
     line-height: 1.3 !important;
     letter-spacing: 0;
-    color: var(--us-text-muted, #7b7266) !important;
+    color: var(--us-text-muted, #71717a) !important;
     padding: 4px 8px !important;
     border-top-left-radius: 6px;
 }
 
 .stayora-map-canvas .leaflet-control-attribution a {
-    color: var(--us-text-muted, #7b7266) !important;
+    color: var(--us-text-muted, #71717a) !important;
     text-decoration: none;
 }
 
@@ -133,18 +133,18 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background-color: var(--us-accent, #1b4d7e);
+    background-color: var(--us-accent, #09090b);
     border: 3px solid #ffffff;
-    box-shadow: 0 0 0 1px rgba(27, 77, 126, 0.32);
+    box-shadow: 0 0 0 1px rgba(9, 9, 11, 0.32);
 }
 
 .stayora-map-pin-draggable {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background-color: var(--us-accent, #1b4d7e);
+    background-color: var(--us-accent, #09090b);
     border: 3px solid #ffffff;
-    box-shadow: 0 0 0 1px rgba(27, 77, 126, 0.36);
+    box-shadow: 0 0 0 1px rgba(9, 9, 11, 0.36);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -173,20 +173,20 @@
     font-weight: 400;
     line-height: 20px;
     letter-spacing: 0;
-    color: var(--us-text-muted, #7b7266);
+    color: var(--us-text-muted, #71717a);
 }
 
 .show-location-note svg {
     width: 16px;
     height: 16px;
-    color: var(--us-accent, #1b4d7e);
+    color: var(--us-accent, #09090b);
     flex-shrink: 0;
 }
 
 .host-map-picker-wrap {
     margin-top: 24px;
     padding-top: 20px;
-    border-top: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
+    border-top: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1));
 }
 
 .host-map-picker-bar {
@@ -210,7 +210,7 @@
     font-weight: 500;
     line-height: 20px;
     letter-spacing: 0;
-    color: var(--us-text-primary, #1f1b16);
+    color: var(--us-text-primary, #09090b);
 }
 
 .host-map-status {
@@ -219,20 +219,20 @@
     font-weight: 400;
     line-height: 18px;
     letter-spacing: 0;
-    color: var(--us-text-muted, #7b7266);
+    color: var(--us-text-muted, #71717a);
 }
 
 .host-map-status.has-pin {
-    color: var(--us-accent, #1b4d7e);
+    color: var(--us-accent, #09090b);
     font-weight: 500;
 }
 
 .host-map-clear-btn {
     padding: 8px 14px;
     border-radius: var(--us-radius-control, 8px);
-    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
-    background-color: var(--us-raised, #f4f4f2);
-    color: var(--us-text-primary, #1f1b16);
+    border: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1));
+    background-color: var(--us-raised, #f4f4f5);
+    color: var(--us-text-primary, #09090b);
     font-family: var(--us-font-ui, "Instrument Sans", sans-serif);
     font-size: 13px;
     font-weight: 500;
@@ -264,9 +264,9 @@
     font-weight: 500;
     line-height: 20px;
     letter-spacing: 0;
-    color: var(--us-text-primary, #1f1b16);
-    background-color: var(--us-raised, #f4f4f2);
-    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
+    color: var(--us-text-primary, #09090b);
+    background-color: var(--us-raised, #f4f4f5);
+    border: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1));
     text-decoration: none;
     padding: 8px 16px;
     border-radius: var(--us-radius-control, 8px);
@@ -275,8 +275,8 @@
 
 .guest-btn-directions:hover {
     background-color: var(--us-raised-hover, #eaeae6);
-    border-color: var(--us-hairline-strong, rgba(31, 27, 22, 0.18));
-    color: var(--us-text-primary, #1f1b16);
+    border-color: var(--us-hairline-strong, rgba(9, 9, 11, 0.18));
+    color: var(--us-text-primary, #09090b);
 }
 
 .guest-btn-directions:active {
@@ -312,8 +312,8 @@
     grid-template-columns: repeat(2, 1fr);
     padding: 4px;
     border-radius: 10px;
-    background-color: var(--us-raised, #f4f4f2);
-    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
+    background-color: var(--us-raised, #f4f4f5);
+    border: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1));
 }
 
 .listings-view-thumb {
@@ -324,8 +324,8 @@
     height: calc(100% - 8px);
     border-radius: var(--us-radius-sm, 6px);
     background-color: var(--us-card, #ffffff);
-    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
-    box-shadow: var(--us-shadow-sm, 0 1px 2px rgba(31, 27, 22, 0.04));
+    border: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1));
+    box-shadow: var(--us-shadow-sm, 0 1px 2px rgba(9, 9, 11, 0.04));
     transition: transform 220ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1));
     pointer-events: none;
     z-index: 0;
@@ -348,7 +348,7 @@
     border: none;
     border-radius: var(--us-radius-sm, 6px);
     background: transparent;
-    color: var(--us-text-secondary, #5e554a);
+    color: var(--us-text-secondary, #52525b);
     font-family: var(--us-font-ui, "Instrument Sans", sans-serif);
     font-size: 14px;
     font-weight: 500;
@@ -365,7 +365,7 @@
 }
 
 .listings-view-btn.is-active {
-    color: var(--us-text-primary, #1f1b16);
+    color: var(--us-text-primary, #09090b);
 }
 
 .listings-view-btn:active {
@@ -385,8 +385,8 @@
     width: 100%;
     border-radius: var(--us-radius-card, 16px);
     overflow: hidden;
-    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
-    background-color: var(--us-raised, #f4f4f2);
+    border: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.1));
+    background-color: var(--us-raised, #f4f4f5);
 }
 
 .listings-map-shell[hidden] {
@@ -431,8 +431,8 @@
 
 .listings-map-count-pill {
     background-color: rgba(253, 251, 247, 0.95);
-    border: 1px solid var(--us-hairline-strong, rgba(31, 27, 22, 0.18));
-    color: var(--us-text-primary, #1f1b16);
+    border: 1px solid var(--us-hairline-strong, rgba(9, 9, 11, 0.18));
+    color: var(--us-text-primary, #09090b);
     font-family: var(--us-font-ui, "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
     font-size: 12px;
     font-variant-numeric: tabular-nums;
@@ -446,8 +446,8 @@
 .listings-map-back-btn {
     pointer-events: auto;
     cursor: pointer;
-    border: 1px solid var(--us-hairline-strong, rgba(31, 27, 22, 0.18));
-    background-color: var(--us-text-primary, #1f1b16);
+    border: 1px solid var(--us-hairline-strong, rgba(9, 9, 11, 0.18));
+    background-color: var(--us-text-primary, #09090b);
     color: #ffffff;
     transition: background-color 160ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1)), transform 140ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
@@ -467,13 +467,13 @@
 .listings-map-browse-link {
     pointer-events: auto;
     text-decoration: none;
-    background-color: var(--us-accent, #1b4d7e);
+    background-color: var(--us-accent, #09090b);
     color: #ffffff;
     transition: background-color 160ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1)), transform 140ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .listings-map-browse-link:hover {
-    background-color: var(--us-accent-hover, #153e66);
+    background-color: var(--us-accent-hover, #27272a);
 }
 
 .listings-map-browse-link:active {
@@ -497,8 +497,8 @@
     padding: 6px 12px;
     border-radius: var(--us-radius-control, 8px);
     background-color: var(--us-card, #ffffff);
-    border: 1px solid var(--us-hairline-strong, rgba(31, 27, 22, 0.18));
-    color: var(--us-text-primary, #1f1b16);
+    border: 1px solid var(--us-hairline-strong, rgba(9, 9, 11, 0.18));
+    color: var(--us-text-primary, #09090b);
     font-family: var(--us-font-ui, "Instrument Sans", sans-serif);
     font-size: 12px;
     font-weight: 500;
@@ -507,7 +507,7 @@
     white-space: nowrap;
     cursor: pointer;
     transform: translate(-50%, -50%);
-    box-shadow: var(--us-shadow-float, 0 8px 24px rgba(31, 27, 22, 0.08));
+    box-shadow: var(--us-shadow-float, 0 8px 24px rgba(9, 9, 11, 0.08));
     transition:
         background-color 160ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1)),
         color 160ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1)),
@@ -516,12 +516,12 @@
 }
 
 .stayora-state-pin-dot {
-    color: var(--us-text-muted, #7b7266);
+    color: var(--us-text-muted, #71717a);
     font-weight: 400;
 }
 
 .stayora-state-pin-price {
-    color: var(--us-accent, #1b4d7e);
+    color: var(--us-accent, #09090b);
     font-variant-numeric: tabular-nums;
 }
 
@@ -529,13 +529,13 @@
     font-family: var(--us-font-ui, "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
     font-size: 11px;
     font-weight: 400;
-    color: var(--us-text-muted, #7b7266);
+    color: var(--us-text-muted, #71717a);
     font-variant-numeric: tabular-nums;
 }
 
 .stayora-state-pin:hover {
-    background-color: var(--us-text-primary, #1f1b16);
-    border-color: var(--us-text-primary, #1f1b16);
+    background-color: var(--us-text-primary, #09090b);
+    border-color: var(--us-text-primary, #09090b);
     color: #ffffff;
     transform: translate(-50%, -50%) scale(1.03);
 }
@@ -560,8 +560,8 @@
     padding: 6px 12px;
     border-radius: var(--us-radius-control, 8px);
     background-color: var(--us-card, #ffffff);
-    border: 1px solid var(--us-hairline-strong, rgba(31, 27, 22, 0.18));
-    color: var(--us-text-primary, #1f1b16);
+    border: 1px solid var(--us-hairline-strong, rgba(9, 9, 11, 0.18));
+    color: var(--us-text-primary, #09090b);
     font-family: var(--us-font-ui, "Instrument Sans", sans-serif);
     font-size: 13px;
     font-weight: 500;
@@ -570,7 +570,7 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     cursor: pointer;
-    box-shadow: var(--us-shadow-float, 0 8px 24px rgba(31, 27, 22, 0.08));
+    box-shadow: var(--us-shadow-float, 0 8px 24px rgba(9, 9, 11, 0.08));
     transition:
         background-color 160ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1)),
         color 160ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1)),
@@ -579,15 +579,15 @@
 }
 
 .stayora-price-pin:hover {
-    background-color: var(--us-text-primary, #1f1b16);
-    border-color: var(--us-text-primary, #1f1b16);
+    background-color: var(--us-text-primary, #09090b);
+    border-color: var(--us-text-primary, #09090b);
     color: #ffffff;
     transform: scale(1.04);
 }
 
 .stayora-price-pin.is-active {
-    background-color: var(--us-accent, #1b4d7e);
-    border-color: var(--us-accent, #1b4d7e);
+    background-color: var(--us-accent, #09090b);
+    border-color: var(--us-accent, #09090b);
     color: #ffffff;
     transform: scale(1.06);
 }
@@ -603,10 +603,10 @@
     display: flex;
     align-items: stretch;
     background-color: rgba(253, 251, 247, 0.97);
-    border: 1px solid var(--us-hairline-strong, rgba(31, 27, 22, 0.18));
+    border: 1px solid var(--us-hairline-strong, rgba(9, 9, 11, 0.18));
     border-radius: var(--us-radius-card, 16px);
     overflow: hidden;
-    box-shadow: var(--us-shadow-float, 0 8px 24px rgba(31, 27, 22, 0.08));
+    box-shadow: var(--us-shadow-float, 0 8px 24px rgba(9, 9, 11, 0.08));
     animation: stayoraMapPreviewIn 220ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 
@@ -634,7 +634,7 @@
     height: 28px;
     border-radius: var(--us-radius-sm, 6px);
     border: none;
-    background-color: rgba(31, 27, 22, 0.72);
+    background-color: rgba(9, 9, 11, 0.72);
     color: #ffffff;
     font-size: 18px;
     line-height: 1;
@@ -646,7 +646,7 @@
 }
 
 .listings-map-preview-close:hover {
-    background-color: var(--us-text-primary, #1f1b16);
+    background-color: var(--us-text-primary, #09090b);
 }
 
 .listings-map-preview-media {
@@ -654,7 +654,7 @@
     flex: 0 0 132px;
     min-height: 124px;
     display: block;
-    background-color: var(--us-raised, #f4f4f2);
+    background-color: var(--us-raised, #f4f4f5);
     overflow: hidden;
 }
 
@@ -719,7 +719,7 @@
     font-family: var(--us-font-ui, "Instrument Sans", sans-serif);
     font-size: 13px;
     font-weight: 400;
-    color: var(--us-text-muted, #7b7266);
+    color: var(--us-text-muted, #71717a);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -732,7 +732,7 @@
     font-weight: 500;
     line-height: 20px;
     letter-spacing: 0;
-    color: var(--us-text-primary, #1f1b16);
+    color: var(--us-text-primary, #09090b);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -745,16 +745,16 @@
 }
 
 .listings-map-preview-title a:hover {
-    color: var(--us-accent, #1b4d7e);
+    color: var(--us-accent, #09090b);
 }
 
 .listings-map-preview-heart {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.12));
-    background-color: var(--us-raised, #f4f4f2);
-    color: var(--us-text-secondary, #5e554a);
+    border: 1px solid var(--us-hairline, rgba(9, 9, 11, 0.12));
+    background-color: var(--us-raised, #f4f4f5);
+    color: var(--us-text-secondary, #52525b);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -797,13 +797,13 @@
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
-    color: var(--us-text-primary, #1f1b16);
+    color: var(--us-text-primary, #09090b);
 }
 
 .listings-map-preview-price span {
     font-size: 13px;
     font-weight: 400;
-    color: var(--us-text-muted, #7b7266);
+    color: var(--us-text-muted, #71717a);
 }
 
 .listings-map-preview-cta {
@@ -812,7 +812,7 @@
     justify-content: center;
     padding: 8px 14px;
     border-radius: var(--us-radius-control, 8px);
-    background-color: var(--us-accent, #1b4d7e);
+    background-color: var(--us-accent, #09090b);
     color: #ffffff;
     font-family: var(--us-font-ui, "Instrument Sans", sans-serif);
     font-size: 13px;
@@ -824,7 +824,7 @@
 }
 
 .listings-map-preview-cta:hover {
-    background-color: var(--us-accent-hover, #153e66);
+    background-color: var(--us-accent-hover, #27272a);
 }
 
 .listings-map-preview-cta:active {

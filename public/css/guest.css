@@ -41,9 +41,9 @@ body:has(.guest-page) {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.085em;
-    color: #0071e3;
-    background-color: rgba(0, 113, 227, 0.095);
-    border: 1px solid rgba(0, 113, 227, 0.14);
+    color: #09090b;
+    background-color: rgba(9, 9, 11, 0.095);
+    border: 1px solid rgba(9, 9, 11, 0.14);
     padding: 5px 13px;
     border-radius: 9999px;
     margin-bottom: 10px;
@@ -78,14 +78,14 @@ body:has(.guest-page) {
     font-weight: 500;
     letter-spacing: -0.012em;
     color: #ffffff;
-    background-color: #0071e3;
+    background-color: #09090b;
     background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 58%);
     text-decoration: none;
     white-space: nowrap;
     padding: 11px 24px;
     border-radius: 9999px;
     box-shadow:
-        0 8px 20px -4px rgba(0, 113, 227, 0.34),
+        0 8px 20px -4px rgba(9, 9, 11, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.32);
     transition:
         background-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
@@ -100,7 +100,7 @@ body:has(.guest-page) {
 
 .guest-explore-btn:active,
 .guest-primary-btn:active {
-    background-color: #0066cc;
+    background-color: #09090b;
     transform: scale(0.968);
     transition-duration: 0.12s;
 }
@@ -134,7 +134,7 @@ body:has(.guest-page) {
 
 .guest-kpi-card:hover {
     transform: translate3d(0, -2px, 0);
-    border-color: rgba(0, 113, 227, 0.22);
+    border-color: rgba(9, 9, 11, 0.22);
 }
 
 .guest-kpi-card:active {
@@ -240,13 +240,13 @@ body:has(.guest-page) {
 }
 
 .guest-tab.is-active span {
-    color: #0071e3;
-    background-color: rgba(0, 113, 227, 0.11);
+    color: #09090b;
+    background-color: rgba(9, 9, 11, 0.11);
 }
 
 .guest-empty {
     background:
-        radial-gradient(ellipse 65% 50% at 50% 0%, rgba(0, 113, 227, 0.05) 0%, transparent 70%),
+        radial-gradient(ellipse 65% 50% at 50% 0%, rgba(9, 9, 11, 0.05) 0%, transparent 70%),
         #ffffff;
     border: 1px solid rgba(0, 0, 0, 0.048);
     border-radius: 30px;
@@ -323,7 +323,7 @@ body:has(.guest-page) {
 .guest-hold-meta {
     margin: 0;
     font-size: 13.5px;
-    color: #5e554a;
+    color: #52525b;
 }
 
 .guest-hold-actions {
@@ -339,7 +339,7 @@ body:has(.guest-page) {
     justify-content: center;
     padding: 10px 18px;
     border-radius: 9999px;
-    background-color: #1b4d7e;
+    background-color: #09090b;
     color: #ffffff;
     font-size: 13.5px;
     font-weight: 500;
@@ -347,13 +347,13 @@ body:has(.guest-page) {
 }
 
 .guest-hold-resume-btn:hover {
-    background-color: #153e66;
+    background-color: #27272a;
 }
 
 .guest-hold-release-btn {
     padding: 10px 16px;
     border-radius: 9999px;
-    border: 1px solid rgba(31, 27, 22, 0.16);
+    border: 1px solid rgba(9, 9, 11, 0.16);
     background-color: #ffffff;
     color: #3e372f;
     font-size: 13.5px;
@@ -362,7 +362,7 @@ body:has(.guest-page) {
 }
 
 .guest-hold-release-btn:hover {
-    background-color: #f4f3ef;
+    background-color: #f4f4f5;
 }
 
 .guest-booking-card {
@@ -383,7 +383,7 @@ body:has(.guest-page) {
 
 .guest-booking-card:hover {
     transform: translate3d(0, -3px, 0);
-    border-color: rgba(0, 113, 227, 0.2);
+    border-color: rgba(9, 9, 11, 0.2);
 }
 
 .guest-booking-card:nth-child(n+5) {
@@ -394,7 +394,7 @@ body:has(.guest-page) {
 .guest-booking-media {
     position: relative;
     min-height: 215px;
-    background-color: #f4f4f2;
+    background-color: #f4f4f5;
     overflow: hidden;
 }
 
@@ -450,7 +450,7 @@ body:has(.guest-page) {
 }
 
 .guest-status-ongoing {
-    background-color: rgba(0, 113, 227, 0.96);
+    background-color: rgba(9, 9, 11, 0.96);
     color: #ffffff;
 }
 
@@ -485,7 +485,7 @@ body:has(.guest-page) {
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.01em;
-    color: #0071e3;
+    color: #09090b;
 }
 
 .guest-booking-title {
@@ -795,7 +795,7 @@ body.stayora-modal-open {
 
 .guest-modal-close-btn:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3.5px rgba(0, 113, 227, 0.25);
+    box-shadow: 0 0 0 3.5px rgba(9, 9, 11, 0.25);
 }
 
 .guest-cancel-icon {
@@ -1020,7 +1020,7 @@ body.stayora-modal-open {
 
 .guest-cancel-btn-keep:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.22);
+    box-shadow: 0 0 0 4px rgba(9, 9, 11, 0.22);
 }
 
 .guest-cancel-btn-confirm {
@@ -1152,7 +1152,7 @@ body.stayora-modal-open {
     --gc-ink: #0f172a;
     --gc-ink-secondary: #334155;
     --gc-ink-muted: #64748b;
-    --gc-accent: #1b4d7e;
+    --gc-accent: #09090b;
     --gc-accent-hover: #143b61;
     --gc-emerald: #10b981;
     --gc-emerald-dark: #059669;
@@ -1466,7 +1466,7 @@ body.stayora-modal-open {
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 6px 16px -6px rgba(27, 77, 126, 0.36);
+    box-shadow: 0 6px 16px -6px rgba(9, 9, 11, 0.36);
     transition:
         background-color 0.14s ease,
         transform 0.12s ease;
@@ -1505,13 +1505,13 @@ body.stayora-modal-open {
     font-weight: 500;
     letter-spacing: -0.01em;
     color: #ffffff;
-    background-color: #0071e3;
+    background-color: #09090b;
     border: none;
     padding: 9px 18px;
     border-radius: 9999px;
     cursor: pointer;
     box-shadow:
-        0 6px 16px -3px rgba(0, 113, 227, 0.34),
+        0 6px 16px -3px rgba(9, 9, 11, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     transition:
         background-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
@@ -1637,7 +1637,7 @@ body.stayora-modal-open {
     outline: none;
     background-color: #ffffff;
     border-color: var(--stayora-primary);
-    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.13);
+    box-shadow: 0 0 0 4px rgba(9, 9, 11, 0.13);
 }
 
 .review-char-count {
@@ -1659,9 +1659,9 @@ body.stayora-modal-open {
     border: none;
     cursor: pointer;
     color: #ffffff;
-    background-color: #0071e3;
+    background-color: #09090b;
     box-shadow:
-        0 6px 18px -3px rgba(0, 113, 227, 0.34),
+        0 6px 18px -3px rgba(9, 9, 11, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     transition:
         background-color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),

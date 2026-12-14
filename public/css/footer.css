@@ -5,7 +5,7 @@
 
 .footer {
     background-color: #ffffff;
-    color: #5e554a;
+    color: #52525b;
     font-family: var(--us-font-ui, "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
     font-size: 14px;
     font-weight: 400;
@@ -13,7 +13,7 @@
     letter-spacing: 0;
     -webkit-font-smoothing: antialiased;
     padding: 48px 20px 32px;
-    border-top: 1px solid rgba(31, 27, 22, 0.09);
+    border-top: 1px solid rgba(9, 9, 11, 0.09);
 }
 
 .footer-shell {
@@ -48,7 +48,7 @@
     font-weight: 600;
     line-height: 18px;
     letter-spacing: 0;
-    color: #1f1b16;
+    color: #09090b;
 }
 
 .footer-list {
@@ -68,7 +68,7 @@
 .footer-link-btn {
     display: inline-block;
     padding: 4px 0;
-    color: #5e554a;
+    color: #52525b;
     text-decoration: none;
     font-family: var(--us-font-ui, "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
     font-size: 14px;
@@ -80,7 +80,7 @@
 
 .footer-list a:hover,
 .footer-link-btn:hover {
-    color: #1f1b16;
+    color: #09090b;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -95,7 +95,7 @@
     width: 15px;
     height: 15px;
     flex-shrink: 0;
-    color: #766d62;
+    color: #71717a;
     transition: color 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -109,7 +109,7 @@
 }
 
 .footer-list a.footer-social-link:hover .footer-social-icon {
-    color: #1b4d7e;
+    color: #09090b;
 }
 
 .footer-inline-form {
@@ -126,17 +126,17 @@
 
 .footer-more-ways {
     padding: 18px 0;
-    border-top: 1px solid rgba(31, 27, 22, 0.08);
-    border-bottom: 1px solid rgba(31, 27, 22, 0.08);
+    border-top: 1px solid rgba(9, 9, 11, 0.08);
+    border-bottom: 1px solid rgba(9, 9, 11, 0.08);
     margin-bottom: 20px;
     font-family: var(--us-font-ui, "Instrument Sans", -apple-system, sans-serif);
     font-size: 13.5px;
     line-height: 22px;
-    color: #5e554a;
+    color: #52525b;
 }
 
 .footer-more-ways a {
-    color: #1b4d7e;
+    color: #09090b;
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -155,7 +155,7 @@
     font-family: var(--us-font-ui, "Instrument Sans", -apple-system, sans-serif);
     font-size: 13px;
     line-height: 20px;
-    color: #766d62;
+    color: #71717a;
 }
 
 .footer-legal-left {
@@ -171,7 +171,7 @@
     align-items: center;
     gap: 10px;
     margin: 0;
-    color: #5e554a;
+    color: #52525b;
 }
 
 .footer-brand {
@@ -183,7 +183,7 @@
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.035em;
-    color: #1b4d7e;
+    color: #09090b;
     text-decoration: none;
     transition: color 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -224,24 +224,24 @@
     display: inline-block;
     width: 1px;
     height: 12px;
-    background-color: rgba(31, 27, 22, 0.14);
+    background-color: rgba(9, 9, 11, 0.14);
     margin: 0 12px;
 }
 
 .footer-legal-links a {
-    color: #5e554a;
+    color: #52525b;
     text-decoration: none;
     transition: color 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .footer-legal-links a:hover {
-    color: #1f1b16;
+    color: #09090b;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
 .footer-locale {
-    color: #1f1b16;
+    color: #09090b;
     font-weight: 500;
     white-space: nowrap;
 }

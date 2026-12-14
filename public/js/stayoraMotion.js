@@ -510,10 +510,293 @@
         observeImages,
     };
 
+    /* ======================================================================
+       COHESIVE INNER-PAGE MOTION (Discovery, Listings, Show, Editorial, Auth, Dashboards)
+       Skipped on Saltline homepage (.sl-home) and when prefers-reduced-motion is set.
+       ====================================================================== */
+    function initInnerPageMotion() {
+        if (prefersReducedMotion) return;
+        if (document.querySelector(".sl-home")) return;
+
+        initInnerHeadingBlur();
+        initInnerScrollReveals();
+        initSpotlightCards();
+        initKpiCountUp();
+        initFaqAccordions();
+        initAuthFeedbackMotion();
+        initCategoryDockSlider();
+    }
+
+    function initInnerHeadingBlur() {
+        const headings = document.querySelectorAll(
+            ".destinations-page .info-title, .categories-showcase .cat-title, .stayora-doc-page .info-title, .listings-section .listings-heading, .show-page .show-title, .host-page .host-title, .admin-page .admin-title"
+        );
+        headings.forEach((heading) => {
+            if (heading.children.length > 0) return;
+            const text = (heading.textContent || "").trim();
+            if (!text) return;
+            const words = text.split(/\s+/);
+            heading.textContent = "";
+            const spans = [];
+            words.forEach((word, idx) => {
+                const sp = document.createElement("span");
+                sp.className = "sm-word";
+                sp.textContent = word;
+                sp.style.transitionDelay = `${Math.min(idx, 10) * 38}ms`;
+                heading.appendChild(sp);
+                spans.push(sp);
+                if (idx < words.length - 1) {
+                    heading.appendChild(document.createTextNode(" "));
+                }
+            });
+            window.requestAnimationFrame(() => {
+                window.requestAnimationFrame(() => {
+                    spans.forEach((sp) => sp.classList.add("is-in"));
+                });
+            });
+        });
+    }
+
+    function initInnerScrollReveals() {
+        if (typeof IntersectionObserver === "undefined") return;
+
+        const selector = [
+            ".destination-card",
+            ".cat-card",
+            ".listings-section .listing-card",
+            ".room-card",
+            ".review-card",
+            ".similar-stay-card",
+            ".feature-tile",
+            ".stayora-vision-card",
+            ".founder-card",
+            ".info-cta-bar",
+            ".host-listing-card",
+            ".admin-listing-card",
+        ].join(", ");
+
+        const nodes = Array.from(document.querySelectorAll(selector));
+        if (nodes.length === 0) return;
+
+        const cutoffY = window.innerHeight * 0.94;
+        const belowFold = [];
+
+        nodes.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top > cutoffY) {
+                belowFold.push(el);
+            }
+        });
+
+        if (belowFold.length === 0) return;
+
+        const io = new IntersectionObserver(
+            (entries) => {
+                let batch = 0;
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    const target = entry.target;
+                    target.style.transitionDelay = `${Math.min(batch, 6) * 45}ms`;
+                    batch += 1;
+                    target.classList.add("is-in");
+                    io.unobserve(target);
+                }
+            },
+            { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+        );
+
+        belowFold.forEach((el) => {
+            el.classList.add("sm-reveal");
+            io.observe(el);
+        });
+    }
+
+    function initSpotlightCards() {
+        const canHover =
+            window.matchMedia &&
+            window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        if (!canHover) return;
+
+        const cards = document.querySelectorAll(
+            ".destination-card, .stayora-stat-tile, .stayora-value-card, .stayora-topic-card, .admin-kpi-card, .founder-card"
+        );
+        cards.forEach((card) => {
+            let cachedRect = null;
+            card.classList.add("sm-spotlight");
+            card.addEventListener(
+                "pointerenter",
+                () => {
+                    cachedRect = card.getBoundingClientRect();
+                },
+                { passive: true }
+            );
+            card.addEventListener(
+                "pointerleave",
+                () => {
+                    cachedRect = null;
+                },
+                { passive: true }
+            );
+            card.addEventListener(
+                "pointermove",
+                (event) => {
+                    const rect = cachedRect || card.getBoundingClientRect();
+                    card.style.setProperty("--sm-mx", `${(event.clientX - rect.left).toFixed(1)}px`);
+                    card.style.setProperty("--sm-my", `${(event.clientY - rect.top).toFixed(1)}px`);
+                },
+                { passive: true }
+            );
+        });
+    }
+
+    function initKpiCountUp() {
+        if (typeof IntersectionObserver === "undefined") return;
+
+        const targets = document.querySelectorAll(
+            ".admin-kpi-value, .stayora-stat-num, .host-bookings-badge, .guest-stat-val"
+        );
+        if (targets.length === 0) return;
+
+        const io = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    const el = entry.target;
+                    const raw = (el.textContent || "").trim();
+                    const match = raw.match(/^([₹]?)([\d,]+)(\+|%)?$/);
+                    if (match) {
+                        const prefix = match[1] || "";
+                        const numeric = Number(match[2].replace(/,/g, ""));
+                        const suffix = match[3] || "";
+                        if (Number.isFinite(numeric) && numeric > 0) {
+                            const duration = 760;
+                            const t0 = performance.now();
+                            const step = (now) => {
+                                const p = Math.min(1, (now - t0) / duration);
+                                const eased = 1 - Math.pow(1 - p, 3);
+                                const val = Math.round(numeric * eased);
+                                el.textContent = `${prefix}${val.toLocaleString("en-IN")}${suffix}`;
+                                if (p < 1) window.requestAnimationFrame(step);
+                                else el.textContent = raw;
+                            };
+                            window.requestAnimationFrame(step);
+                        }
+                    }
+                    io.unobserve(el);
+                }
+            },
+            { threshold: 0.25 }
+        );
+
+        targets.forEach((el) => io.observe(el));
+    }
+
+    function initFaqAccordions() {
+        const items = document.querySelectorAll("details.faq-item");
+        if (items.length === 0) return;
+
+        items.forEach((details) => {
+            const summary = details.querySelector("summary");
+            const answer = details.querySelector(".faq-answer");
+            if (!summary || !answer || typeof answer.animate !== "function") return;
+
+            let anim = null;
+            summary.addEventListener("click", (event) => {
+                event.preventDefault();
+                if (anim) anim.cancel();
+
+                if (details.open) {
+                    const startH = answer.offsetHeight;
+                    anim = answer.animate(
+                        [
+                            { height: `${startH}px`, opacity: 1 },
+                            { height: "0px", opacity: 0 },
+                        ],
+                        { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+                    );
+                    anim.onfinish = () => {
+                        details.open = false;
+                        answer.style.height = "";
+                        anim = null;
+                    };
+                } else {
+                    details.open = true;
+                    const endH = answer.scrollHeight;
+                    anim = answer.animate(
+                        [
+                            { height: "0px", opacity: 0 },
+                            { height: `${endH}px`, opacity: 1 },
+                        ],
+                        { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+                    );
+                    anim.onfinish = () => {
+                        answer.style.height = "";
+                        anim = null;
+                    };
+                }
+            });
+        });
+    }
+
+    function initAuthFeedbackMotion() {
+        const card = document.querySelector(".auth-editorial-card, .otp-card");
+        if (!card) return;
+
+        const hasError = Boolean(document.querySelector(".flash-error"));
+        if (hasError) {
+            card.classList.add("is-auth-shake");
+        } else {
+            card.classList.add("is-auth-enter");
+        }
+    }
+
+    function initCategoryDockSlider() {
+        const dock = document.querySelector(".cat-dock[data-cat-dock]");
+        if (!dock) return;
+        const pills = Array.from(dock.querySelectorAll(".cat-dock-pill"));
+        if (pills.length < 2) return;
+
+        dock.classList.add("has-sm-slider");
+        const slider = document.createElement("span");
+        slider.className = "cat-dock-slider";
+        slider.setAttribute("aria-hidden", "true");
+        dock.prepend(slider);
+
+        const moveTo = (el) => {
+            if (!el) return;
+            slider.style.width = `${el.offsetWidth}px`;
+            slider.style.transform = `translate3d(${el.offsetLeft}px, 0, 0)`;
+            slider.classList.add("is-visible");
+        };
+
+        const syncActive = () => {
+            const active = dock.querySelector(".cat-dock-pill.is-active") || pills[0];
+            moveTo(active);
+        };
+
+        pills.forEach((pill) => {
+            pill.addEventListener("mouseenter", () => moveTo(pill));
+            pill.addEventListener("click", () => {
+                window.setTimeout(syncActive, 40);
+            });
+        });
+
+        dock.addEventListener("mouseleave", syncActive);
+        window.addEventListener("resize", syncActive, { passive: true });
+
+        if (typeof MutationObserver !== "undefined") {
+            const mo = new MutationObserver(syncActive);
+            pills.forEach((pill) => mo.observe(pill, { attributes: true, attributeFilter: ["class"] }));
+        }
+
+        window.requestAnimationFrame(syncActive);
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
         initBrandIntro();
         initNavigationAndForms();
         observeImages(document);
         initSegmentedTabs();
+        initInnerPageMotion();
     });
 })();

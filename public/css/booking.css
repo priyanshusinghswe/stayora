@@ -37,8 +37,8 @@ body:has(.booking-page) {
     font-weight: 500;
     letter-spacing: -0.012em;
     color: var(--stayora-primary);
-    background-color: rgba(0, 113, 227, 0.085);
-    border: 1px solid rgba(0, 113, 227, 0.12);
+    background-color: rgba(9, 9, 11, 0.085);
+    border: 1px solid rgba(9, 9, 11, 0.12);
     padding: 7px 16px;
     border-radius: 9999px;
     text-decoration: none;
@@ -72,9 +72,9 @@ body:has(.booking-page) {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.085em;
-    color: #0071e3;
-    background-color: rgba(0, 113, 227, 0.095);
-    border: 1px solid rgba(0, 113, 227, 0.14);
+    color: #09090b;
+    background-color: rgba(9, 9, 11, 0.095);
+    border: 1px solid rgba(9, 9, 11, 0.14);
     padding: 5px 13px;
     border-radius: 9999px;
     margin-bottom: 10px;
@@ -195,16 +195,16 @@ body:has(.booking-page) {
 
 .booking-field input[type="date"]:hover,
 .booking-field select:hover {
-    background-color: rgba(0, 113, 227, 0.055);
-    border-color: rgba(0, 113, 227, 0.16);
+    background-color: rgba(9, 9, 11, 0.055);
+    border-color: rgba(9, 9, 11, 0.16);
 }
 
 .booking-field input[type="date"]:focus,
 .booking-field select:focus {
     outline: none;
     background-color: #ffffff;
-    border-color: #0071e3;
-    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.13);
+    border-color: #09090b;
+    box-shadow: 0 0 0 4px rgba(9, 9, 11, 0.13);
 }
 
 .booking-field-hint {
@@ -265,18 +265,18 @@ body:has(.booking-page) {
 
 .booking-page .booking-summary-card {
     background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%);
-    border: 1px solid rgba(0, 113, 227, 0.14);
+    border: 1px solid rgba(9, 9, 11, 0.14);
     border-radius: 28px;
     padding: 26px 24px;
     box-shadow:
         0 4px 14px rgba(15, 23, 42, 0.035),
-        0 22px 52px -14px rgba(0, 113, 227, 0.1),
+        0 22px 52px -14px rgba(9, 9, 11, 0.1),
         inset 0 1px 0 rgba(255, 255, 255, 0.96);
     transition: border-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .booking-grid:focus-within .booking-summary-card {
-    border-color: rgba(0, 113, 227, 0.28);
+    border-color: rgba(9, 9, 11, 0.28);
 }
 
 .summary-room-header {
@@ -291,7 +291,7 @@ body:has(.booking-page) {
     border-radius: 18px;
     object-fit: cover;
     flex-shrink: 0;
-    background-color: #f4f4f2;
+    background-color: #f4f4f5;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
 }
 
@@ -303,7 +303,7 @@ body:has(.booking-page) {
     display: block;
     font-size: 12px;
     font-weight: 600;
-    color: #0071e3;
+    color: #09090b;
     margin-bottom: 3px;
 }
 
@@ -371,7 +371,7 @@ body:has(.booking-page) {
 }
 
 #totalPriceText {
-    color: #0071e3;
+    color: #09090b;
     display: inline-block;
     transform-origin: right center;
 }
@@ -397,9 +397,9 @@ body:has(.booking-page) {
     font-size: 12.5px;
     font-weight: 500;
     line-height: 1.5;
-    color: #0066cc;
-    background-color: rgba(0, 113, 227, 0.075);
-    border: 1px solid rgba(0, 113, 227, 0.12);
+    color: #09090b;
+    background-color: rgba(9, 9, 11, 0.075);
+    border: 1px solid rgba(9, 9, 11, 0.12);
     padding: 12px 14px;
     border-radius: 15px;
 }
@@ -410,7 +410,7 @@ body:has(.booking-page) {
     width: 100%;
     min-height: 52px;
     border: none;
-    background-color: #0071e3;
+    background-color: #09090b;
     background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 58%);
     color: #ffffff;
     font-family: var(--stayora-font-text);
@@ -424,7 +424,7 @@ body:has(.booking-page) {
     justify-content: center;
     gap: 10px;
     box-shadow:
-        0 8px 24px -3px rgba(0, 113, 227, 0.34),
+        0 8px 24px -3px rgba(9, 9, 11, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.34);
     cursor: pointer;
     transition:
@@ -439,7 +439,7 @@ body:has(.booking-page) {
 }
 
 .booking-submit-btn:active {
-    background-color: #0066cc;
+    background-color: #09090b;
     transform: scale(0.97);
     transition-duration: 0.12s;
 }
@@ -481,7 +481,7 @@ body:has(.booking-page) {
 }
 
 .booking-terms-note a {
-    color: #0071e3;
+    color: #09090b;
     text-decoration: none;
     font-weight: 500;
 }

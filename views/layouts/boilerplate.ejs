@@ -71,10 +71,12 @@
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter+Tight:wght@100..900&display=swap" rel="stylesheet">
     <%
         const _isErrorPage = typeof statusCode !== "undefined";
         const _p = (typeof canonicalPath !== "undefined" && canonicalPath) ? String(canonicalPath) : "/";
+    %>
+    <%
         const _pageStyles = [];
         if (_isErrorPage) {
             _pageStyles.push("pages.css");
@@ -111,6 +113,8 @@
     <link rel="stylesheet" href="/css/stayora-system.css<%= _v %>">
     <link rel="stylesheet" href="/css/loading.css<%= _v %>">
     <script src="/js/stayoraIntro.js<%= _v %>"></script>
+    <% } else { %>
+    <link rel="stylesheet" href="/css/stayora-system.css<%= _v %>">
     <% } %>
 </head>
 <body>

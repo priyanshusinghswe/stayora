@@ -80,7 +80,7 @@ body:has(.auth-page) {
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.03em;
-    color: #1b4d7e;
+    color: #09090b;
     text-decoration: none;
     transition: opacity 140ms ease;
 }
@@ -141,7 +141,7 @@ body:has(.auth-page) {
     border-radius: 12px;
     background-color: #f7f7f7;
     border: 1px solid #ebebeb;
-    color: #1b4d7e;
+    color: #09090b;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -315,8 +315,8 @@ body:has(.auth-page) {
     font-weight: 600;
     letter-spacing: -0.01em;
     color: #ffffff;
-    background-color: #1b4d7e;
-    border: 1px solid #1b4d7e;
+    background-color: #09090b;
+    border: 1px solid #09090b;
     border-radius: 10px;
     box-shadow: none;
     cursor: pointer;
@@ -400,7 +400,7 @@ body:has(.auth-page) {
     border: 1px solid #b0b0b0;
     border-radius: 10px;
     outline: none;
-    caret-color: #1b4d7e;
+    caret-color: #09090b;
     transition: border-color 140ms ease;
 }
 
@@ -533,7 +533,7 @@ body:has(.auth-page) {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12.5px;
     font-weight: 600;
-    color: #1b4d7e;
+    color: #09090b;
     margin-bottom: 6px;
 }
 
@@ -568,17 +568,17 @@ body:has(.auth-page) {
     }
 
     .otp-forgot-link:hover {
-        color: #1b4d7e;
-        text-decoration-color: #1b4d7e;
+        color: #09090b;
+        text-decoration-color: #09090b;
     }
 
     .otp-card-footer a:hover {
-        color: #1b4d7e;
+        color: #09090b;
     }
 
     .otp-submit-btn:hover {
-        background-color: #153e66;
-        border-color: #153e66;
+        background-color: #27272a;
+        border-color: #27272a;
     }
 
     .otp-google-btn:hover {
@@ -591,11 +591,11 @@ body:has(.auth-page) {
 
     .otp-resend-btn:hover {
         background-color: #f7f7f7;
-        color: #1b4d7e;
+        color: #09090b;
     }
 
     .otp-footnote a:hover {
-        color: #1b4d7e;
+        color: #09090b;
     }
 }
 
@@ -686,7 +686,7 @@ body:has(.auth-page) {
         font-weight: 700;
         line-height: 1;
         letter-spacing: -0.03em;
-        color: #1b4d7e;
+        color: #09090b;
         text-decoration: none;
     }
 

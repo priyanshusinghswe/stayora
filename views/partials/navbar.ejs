@@ -1,145 +1,91 @@
-<header class="site-header">
-    <nav class="navbar" aria-label="Main navigation">
-        <a href="/" class="nav-logo"><%- include('./brand-mark.ejs') %>Stayora</a>
+<%
+    const _navPath = (typeof canonicalPath !== "undefined" && canonicalPath) ? String(canonicalPath) : "";
+    const _hideNavSearch = _navPath === "/listings" || _navPath === "/listings/";
+    const navDestinations = [
+        { city: "Goa", region: "Beaches & Villas" },
+        { city: "Jaipur", region: "Royal Heritage" },
+        { city: "Manali", region: "Himalayan Escape" },
+        { city: "Udaipur", region: "City of Lakes" },
+        { city: "Mumbai", region: "City Luxury" },
+        { city: "New Delhi", region: "Capital Stays" },
+        { city: "Bengaluru", region: "Garden City" },
+        { city: "Coorg", region: "Coffee Estates" },
+        { city: "Munnar", region: "Tea Hills" },
+        { city: "Rishikesh", region: "River Retreat" },
+        { city: "Shimla", region: "Hill Station" },
+        { city: "Mussoorie", region: "Queen of Hills" },
+        { city: "Alibaug", region: "Coastal Villas" },
+        { city: "Lonavala", region: "Weekend Getaway" },
+        { city: "Leh", region: "Ladakh Mountains" },
+        { city: "Srinagar", region: "Kashmir Valley" },
+        { city: "Ooty", region: "Nilgiri Hills" },
+        { city: "Pondicherry", region: "French Quarter" },
+        { city: "Kochi", region: "Backwaters & Coast" },
+        { city: "Darjeeling", region: "Eastern Himalayas" },
+        { city: "Gangtok", region: "Sikkim Retreats" },
+        { city: "Agra", region: "Heritage Stays" },
+        { city: "Hyderabad", region: "Deccan Luxury" },
+        { city: "Varanasi", region: "Ghat Heritage" }
+    ];
+    const toTitleCase = (str) =>
+        String(str || "")
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+            .join(" ");
+    const navFullName = currentUser && currentUser.NAME
+        ? toTitleCase(currentUser.NAME)
+        : "Profile";
+    const navFirstName = navFullName.split(" ")[0] || "Profile";
+    const navInitial = navFirstName.charAt(0).toUpperCase() || "S";
+    const navRoleLabel = currentUser
+        ? (currentUser.ROLE === "admin" ? "Admin" : currentUser.ROLE === "host" ? "Host" : "Member")
+        : "";
+%>
+<header class="site-header site-header-pill">
+    <nav class="navbar nav-float-pill" aria-label="Main navigation">
+        <a href="/" class="nav-logo" aria-label="Stayora home">
+            <%- include('./brand-mark.ejs') %>
+            <span class="nav-logo-text">Stayora</span>
+        </a>
 
-        <%
-            const navDestinations = [
-                { city: "Goa", region: "Beaches & Villas" },
-                { city: "Jaipur", region: "Royal Heritage" },
-                { city: "Manali", region: "Himalayan Escape" },
-                { city: "Udaipur", region: "City of Lakes" },
-                { city: "Mumbai", region: "City Luxury" },
-                { city: "New Delhi", region: "Capital Stays" },
-                { city: "Bengaluru", region: "Garden City" },
-                { city: "Coorg", region: "Coffee Estates" },
-                { city: "Munnar", region: "Tea Hills" },
-                { city: "Rishikesh", region: "River Retreat" },
-                { city: "Shimla", region: "Hill Station" },
-                { city: "Mussoorie", region: "Queen of Hills" },
-                { city: "Alibaug", region: "Coastal Villas" },
-                { city: "Lonavala", region: "Weekend Getaway" },
-                { city: "Leh", region: "Ladakh Mountains" },
-                { city: "Srinagar", region: "Kashmir Valley" },
-                { city: "Ooty", region: "Nilgiri Hills" },
-                { city: "Pondicherry", region: "French Quarter" },
-                { city: "Kochi", region: "Backwaters & Coast" },
-                { city: "Darjeeling", region: "Eastern Himalayas" },
-                { city: "Gangtok", region: "Sikkim Retreats" },
-                { city: "Agra", region: "Heritage Stays" },
-                { city: "Hyderabad", region: "Deccan Luxury" },
-                { city: "Varanasi", region: "Ghat Heritage" }
-            ];
-            const toTitleCase = (str) =>
-                String(str || "")
-                    .trim()
-                    .split(/\s+/)
-                    .filter(Boolean)
-                    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-                    .join(" ");
-            const navFullName = currentUser && currentUser.NAME
-                ? toTitleCase(currentUser.NAME)
-                : "Profile";
-            const navFirstName = navFullName.split(" ")[0] || "Profile";
-            const navInitial = navFirstName.charAt(0).toUpperCase() || "S";
-            const navRoleLabel = currentUser
-                ? (currentUser.ROLE === "admin" ? "Admin" : currentUser.ROLE === "host" ? "Host" : "Member")
-                : "";
-        %>
-        <form class="nav-search" id="navSearchForm" action="/listings" method="GET" role="search">
-            <svg class="nav-search-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            <input
-                type="search"
-                name="city"
-                id="navSearchInput"
-                autocomplete="off"
-                class="nav-search-input"
-                placeholder="Where to? Goa, Udaipur, Manali..."
-                aria-label="Search destinations or cities"
-                aria-autocomplete="list"
-                aria-expanded="false"
-                aria-controls="navSearchPopover"
-                <% if (typeof searchQuery !== 'undefined') { %>
-                value="<%= searchQuery %>"
-                <% } %>
-            >
-            <span class="nav-search-badge" aria-hidden="true">Pan India</span>
-            <button type="submit" class="nav-search-btn" aria-label="Search">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-            </button>
+        <div class="nav-pill-links" id="navPillLinks">
+            <span class="nav-pill-slider" id="navPillSlider" aria-hidden="true"></span>
+            <a href="/listings" class="nav-link<%= _navPath.startsWith('/listings') ? ' is-active' : '' %>">Stays</a>
+            <a href="/destinations" class="nav-link<%= _navPath.startsWith('/destinations') ? ' is-active' : '' %>">Destinations</a>
+            <a href="/categories" class="nav-link<%= _navPath.startsWith('/categories') ? ' is-active' : '' %>">Categories</a>
+            <% if (currentUser && currentUser.ROLE === 'host') { %>
+                <a href="/host/dashboard" class="nav-link<%= _navPath.startsWith('/host') ? ' is-active' : '' %>">Hosting</a>
+            <% } else if (currentUser && currentUser.ROLE === 'admin') { %>
+                <a href="/admin/dashboard" class="nav-link<%= _navPath.startsWith('/admin') ? ' is-active' : '' %>">Admin</a>
+            <% } else if (currentUser && currentUser.ROLE === 'guest') { %>
+                <form action="/listings/update/host" method="POST" class="nav-inline-form">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button type="submit" class="nav-link nav-link-btn">Host a stay</button>
+                </form>
+            <% } else { %>
+                <a href="/listings/update/host" class="nav-link">Host a stay</a>
+            <% } %>
+        </div>
 
-            <div class="nav-search-popover" id="navSearchPopover" role="listbox" aria-label="Destination suggestions">
-                <div class="nav-popover-header">
-                    <span class="nav-popover-kicker" id="navPopoverKicker">Popular destinations</span>
-                    <span class="nav-popover-count" id="navPopoverCount">Pan India</span>
-                </div>
-
-                <div class="nav-popover-list" id="navPopoverList">
-                    <% for (const dest of navDestinations) { %>
-                        <button
-                            type="button"
-                            class="nav-popover-item"
-                            role="option"
-                            aria-selected="false"
-                            data-city="<%= dest.city %>"
-                            data-search="<%= (dest.city + ' ' + dest.region).toLowerCase() %>"
-                        >
-                            <span class="nav-popover-pin" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                    <circle cx="12" cy="10" r="3"></circle>
-                                </svg>
-                            </span>
-                            <span class="nav-popover-text">
-                                <span class="nav-popover-city"><%= dest.city %></span>
-                                <span class="nav-popover-region"><%= dest.region %></span>
-                            </span>
-                            <span class="nav-popover-arrow" aria-hidden="true">&rarr;</span>
-                        </button>
-                    <% } %>
-                </div>
-
-                <div class="nav-popover-empty" id="navPopoverEmpty" hidden>
-                    Press Enter to search stays in &ldquo;<span id="navPopoverQuery"></span>&rdquo;
-                </div>
-
-                <div class="nav-popover-footer">
-                    <a href="/listings" class="nav-popover-foot-link">All stays</a>
-                    <a href="/destinations" class="nav-popover-foot-link nav-popover-foot-primary">Explore Pan India &rarr;</a>
-                </div>
-            </div>
-        </form>
-
+        <% if (!_hideNavSearch) { %>
         <button
             type="button"
-            class="nav-toggle"
-            id="navToggle"
-            aria-label="Toggle navigation menu"
+            class="nav-search-toggle"
+            id="navSearchToggle"
+            aria-label="Search destinations"
             aria-expanded="false"
-            aria-controls="navMenu"
+            aria-controls="navSearchDrawer"
         >
-            <span></span>
-            <span></span>
-            <span></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
         </button>
+        <% } %>
 
-        <div class="nav-menu" id="navMenu">
-            <a href="/listings" class="nav-link">Stays</a>
-
-            <% if (currentUser && currentUser.ROLE === 'guest') { %>
-                <form action="/listings/update/host" method="POST" style="display:inline;margin:0;">
-                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                    <button type="submit" class="nav-host-btn" style="cursor:pointer;">Host a stay</button>
-                </form>
-            <% } else if (!currentUser) { %>
-                <a href="/listings/update/host" class="nav-host-btn">Host a stay</a>
-            <% } %>
-
+        <div class="nav-actions">
             <% if (currentUser) { %>
                 <div class="nav-profile" id="navProfile">
                     <button
@@ -252,9 +198,121 @@
                     </div>
                 </div>
             <% } else { %>
-                <a href="/authenticate/login" class="nav-btn nav-btn-login">Log in</a>
-                <a href="/authenticate/signup" class="nav-btn nav-btn-primary">Sign up</a>
+                <a href="/authenticate/signup" class="nav-pill-cta">Sign up</a>
+                <a href="/authenticate/login" class="nav-pill-login">Log in</a>
+            <% } %>
+        </div>
+
+        <button
+            type="button"
+            class="nav-toggle"
+            id="navToggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="navMenu"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Mobile dropdown card -->
+        <div class="nav-menu nav-mobile-drawer" id="navMenu">
+            <a href="/listings" class="nav-mobile-link<%= _navPath.startsWith('/listings') ? ' is-active' : '' %>">Stays</a>
+            <a href="/destinations" class="nav-mobile-link<%= _navPath.startsWith('/destinations') ? ' is-active' : '' %>">Destinations</a>
+            <a href="/categories" class="nav-mobile-link<%= _navPath.startsWith('/categories') ? ' is-active' : '' %>">Categories</a>
+            <% if (currentUser && currentUser.ROLE === 'host') { %>
+                <a href="/host/dashboard" class="nav-mobile-link">Host dashboard</a>
+            <% } else if (currentUser && currentUser.ROLE === 'guest') { %>
+                <form action="/listings/update/host" method="POST" class="nav-mobile-form">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button type="submit" class="nav-mobile-link nav-mobile-btn">Host a stay</button>
+                </form>
+            <% } else if (!currentUser) { %>
+                <a href="/listings/update/host" class="nav-mobile-link">Host a stay</a>
+            <% } %>
+            <% if (!currentUser) { %>
+                <div class="nav-mobile-sep"></div>
+                <div class="nav-mobile-auth">
+                    <a href="/authenticate/login" class="nav-mobile-outline">Log in</a>
+                    <a href="/authenticate/signup" class="nav-mobile-primary">Sign up</a>
+                </div>
             <% } %>
         </div>
     </nav>
+
+    <% if (!_hideNavSearch) { %>
+    <!-- Expandable Search Floating Bar (opens cleanly below the pill on click) -->
+    <div class="nav-search-drawer" id="navSearchDrawer" hidden>
+        <form class="nav-search" id="navSearchForm" action="/listings" method="GET" role="search">
+            <svg class="nav-search-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <input
+                type="search"
+                name="city"
+                id="navSearchInput"
+                autocomplete="off"
+                class="nav-search-input"
+                placeholder="Where to? Goa, Udaipur, Manali..."
+                aria-label="Search destinations or cities"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="navSearchPopover"
+                <% if (typeof searchQuery !== 'undefined') { %>
+                value="<%= searchQuery %>"
+                <% } %>
+            >
+            <span class="nav-search-badge" aria-hidden="true">Pan India</span>
+            <button type="submit" class="nav-search-btn" aria-label="Search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+
+            <div class="nav-search-popover" id="navSearchPopover" role="listbox" aria-label="Destination suggestions">
+                <div class="nav-popover-header">
+                    <span class="nav-popover-kicker" id="navPopoverKicker">Popular destinations</span>
+                    <span class="nav-popover-count" id="navPopoverCount">Pan India</span>
+                </div>
+
+                <div class="nav-popover-list" id="navPopoverList">
+                    <% for (const dest of navDestinations) { %>
+                        <button
+                            type="button"
+                            class="nav-popover-item"
+                            role="option"
+                            aria-selected="false"
+                            data-city="<%= dest.city %>"
+                            data-search="<%= (dest.city + ' ' + dest.region).toLowerCase() %>"
+                        >
+                            <span class="nav-popover-pin" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </span>
+                            <span class="nav-popover-text">
+                                <span class="nav-popover-city"><%= dest.city %></span>
+                                <span class="nav-popover-region"><%= dest.region %></span>
+                            </span>
+                            <span class="nav-popover-arrow" aria-hidden="true">&rarr;</span>
+                        </button>
+                    <% } %>
+                </div>
+
+                <div class="nav-popover-empty" id="navPopoverEmpty" hidden>
+                    Press Enter to search stays in &ldquo;<span id="navPopoverQuery"></span>&rdquo;
+                </div>
+
+                <div class="nav-popover-footer">
+                    <a href="/listings" class="nav-popover-foot-link">All stays</a>
+                    <a href="/destinations" class="nav-popover-foot-link nav-popover-foot-primary">Explore Pan India &rarr;</a>
+                </div>
+            </div>
+        </form>
+    </div>
+    <% } %>
 </header>
