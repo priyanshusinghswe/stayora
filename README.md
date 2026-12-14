@@ -1,17 +1,17 @@
 <div align="center">
 
-  <img width="100%" src="./public/images/readme-hero.svg" alt="Stayora: Curated Stays. Zero Guesswork." />
+  <img width="100%" src="./public/images/readme-hero.svg" alt="Stayora: Stay like you belong. Curated stays across India." />
 
   <br/><br/>
 
   <p>
-    <a href="https://bookstayora.in" target="_blank"><img src="https://img.shields.io/badge/Live-bookstayora.in-1B4D7E?style=for-the-badge&logo=cloudflare&logoColor=FFFFFF" alt="Live at bookstayora.in"></a>
-    <img src="https://img.shields.io/badge/Node.js-24%20LTS-1F1B16?style=for-the-badge&logo=nodedotjs&logoColor=339933" alt="Node.js 24 LTS">
-    <img src="https://img.shields.io/badge/Express-5-1F1B16?style=for-the-badge&logo=express&logoColor=F7F4EE" alt="Express 5">
-    <img src="https://img.shields.io/badge/MySQL-8.0-1F1B16?style=for-the-badge&logo=mysql&logoColor=4479A1" alt="MySQL 8.0">
-    <img src="https://img.shields.io/badge/Redis-TLS-1F1B16?style=for-the-badge&logo=redis&logoColor=FF4438" alt="Redis">
-    <img src="https://img.shields.io/badge/Docker-Azure-1F1B16?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker and Azure">
-    <img src="https://img.shields.io/badge/Payments-Razorpay-1F1B16?style=for-the-badge&logo=razorpay&logoColor=3395FF" alt="Razorpay Payments">
+    <a href="https://bookstayora.in" target="_blank"><img src="https://img.shields.io/badge/Live-bookstayora.in-09090B?style=for-the-badge&logo=cloudflare&logoColor=FFFFFF" alt="Live at bookstayora.in"></a>
+    <img src="https://img.shields.io/badge/Node.js-24%20LTS-09090B?style=for-the-badge&logo=nodedotjs&logoColor=339933" alt="Node.js 24 LTS">
+    <img src="https://img.shields.io/badge/Express-5-09090B?style=for-the-badge&logo=express&logoColor=FFFFFF" alt="Express 5">
+    <img src="https://img.shields.io/badge/MySQL-8.0-09090B?style=for-the-badge&logo=mysql&logoColor=FFFFFF" alt="MySQL 8.0">
+    <img src="https://img.shields.io/badge/Redis-TLS-09090B?style=for-the-badge&logo=redis&logoColor=FF4438" alt="Redis">
+    <img src="https://img.shields.io/badge/Docker-Azure-09090B?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker and Azure">
+    <img src="https://img.shields.io/badge/Payments-Razorpay-09090B?style=for-the-badge&logo=razorpay&logoColor=3395FF" alt="Razorpay Payments">
   </p>
 
   <p>
@@ -84,7 +84,7 @@ sequenceDiagram
 ### 1. Concurrency Safe Booking & Razorpay Payment Engine
 * **Row Level Locking & 10 Minute Holds:** Wraps multi room reservation writes in MySQL ACID transactions using `SELECT ... FOR UPDATE` and sets `hold_expires_at` (10 minute hold) when initiating Razorpay orders (`utils/razorpayService.js`) so concurrent guests cannot oversell the last room.
 * **Dual Path Verification:** Confirms payments idempotently via both the browser callback (`POST /booking/checkout/:token/confirm`) and Razorpay server webhooks (`POST /webhooks/razorpay` for `payment.captured`, `order.paid`, `payment.failed`, `refund.processed`), plus supports **Pay on Arrival** (`cash`) on the same inventory engine.
-* **Recovery & Automated Refunds:** Background scheduler (`startReconciliationScheduler` — runs 8s after server boot and every 2 minutes) polls `razorpay.orders.fetchPayments()` to recover missed confirmations or expire unpaid holds, and automatically issues `razorpay.payments.refund()` on policy eligible cancellations or late capture inventory/soft delete conflicts.
+* **Recovery & Automated Refunds:** Background scheduler (`startReconciliationScheduler`, running 8s after server boot and every 2 minutes) polls `razorpay.orders.fetchPayments()` to recover missed confirmations or expire unpaid holds, and automatically issues `razorpay.payments.refund()` on policy eligible cancellations or late capture inventory/soft delete conflicts.
 * **Modern Receipts & PDFs:** Generates single page A4 booking confirmation PDFs (`utils/bookingPdf.js` via `pdfkit`) attached to rich HTML confirmation emails (`utils/mailer.js`).
 
 ### 2. Layered Security Controls
@@ -99,13 +99,14 @@ sequenceDiagram
 * **Engagement:** `review`, `wishlists`
 * **Referential Integrity on Delete:** Host property and room deletions block whenever upcoming confirmed bookings or active payment holds exist, and otherwise soft delete (`deleted_at = NOW()`) so historical guest trips, Razorpay receipts/refunds, host revenue logs, and reviews stay intact without foreign key violations.
 
-### 4. Caching & Performance
+### 4. Caching, UI Architecture & 60fps Motion Performance
 * **Versioned Cache Invalidation:** Stores listing query results in Redis keyed by a monotonic cache version so property edits or moderation updates invalidate stale reads in O(1) time without scanning keys.
 * **Graceful Degradation:** Automatically falls back to MySQL if Redis is unreachable so core browsing remains online.
+* **Premium Monochrome UI & Zero-Reflow Animations:** Pure white (`#FFFFFF`) and jet-black (`#09090B`) design system with a unified floating frosted-glass pill navbar, smart auto-hide scroll header on `/listings`, interactive homepage card choreography and doorway portal zoom, cached layout geometry, and a sleepable `requestAnimationFrame` loop (`0%` idle CPU burn, verified at `60 FPS` under 4x CPU throttling).
 
 ## Role Portals & Product Features
 
-* **Discovery & Search (`/listings`):** Paginated stays directory, interactive map view, destination quick search, frosted glass filters, wishlists, recently viewed history, and adaptive photo galleries.
+* **Discovery & Search (`/listings`):** Paginated stays directory, interactive map view, Google-style floating filter pill, smart auto-hide sticky navbar, wishlists, recently viewed history, and adaptive photo galleries.
 * **Guest Portal (`/guest/dashboard`):** Live trip lifecycle tracking (`Upcoming`, `Ongoing`, `Completed`, `Cancelled`), automated checkout sync, pending payment resume flow, policy aware self cancellations with automated Razorpay refund processing, and verified guest reviews.
 * **Host Portal (`/host`):** Full property and room management with Cloudinary galleries, active booking protection guards, post edit moderation sync, and a guest bookings console with earned revenue metrics.
 * **Admin Moderation (`/admin`):** Role isolated approval queue (`Pending`, `Approved`, `Rejected`), zero room approval guard, structured rejection feedback with host email alerts, and Verified Host badge controls.
@@ -175,7 +176,7 @@ npx nodemon server.js
 <div align="center">
 
   <br/>
-  <img width="100%" src="./public/images/readme-footer.svg" alt="Stayora: Your Stay, Simplified." />
+  <img width="100%" src="./public/images/readme-footer.svg" alt="Stayora: Stay like you belong." />
 
   <br/><br/>
 

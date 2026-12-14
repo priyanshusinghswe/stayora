@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 136" width="100%" role="img" aria-label="Stayora - Your Stay, Simplified.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 136" width="100%" role="img" aria-label="Stayora: Stay like you belong.">
   <defs>
     <linearGradient id="stWave1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0071e3" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#2997ff" stop-opacity="0.42"/>
-      <stop offset="100%" stop-color="#0071e3" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="stWave2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#64d2ff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#64d2ff" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#64d2ff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#e4e4e7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e4e4e7" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#e4e4e7" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="stFootClip">
       <rect x="0" y="0" width="1200" height="136" rx="24"/>
     </clipPath>
     <style>
       .font-stayora {
-        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+        font-family: "Inter Tight", "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       }
       .fw-a { animation: fwSlideA 9s ease-in-out infinite; }
       .fw-b { animation: fwSlideB 12s ease-in-out infinite; }
@@ -31,28 +31,19 @@
   </defs>
 
   <g clip-path="url(#stFootClip)">
-    <rect width="1200" height="136" fill="#000000"/>
+    <rect width="1200" height="136" fill="#09090b"/>
     <path class="fw-a" d="M-120,102 C180,58 420,130 720,86 C960,52 1140,112 1360,80 L1360,146 L-120,146 Z" fill="url(#stWave1)"/>
     <path class="fw-b" d="M-120,114 C220,80 500,136 820,96 C1040,70 1180,118 1360,94 L1360,146 L-120,146 Z" fill="url(#stWave2)"/>
 
-    <!-- Stayora Brand Mark + Wordmark Lockup -->
-    <g transform="translate(514, 34) scale(0.72)">
-      <path d="M9.6 30.8C9.9 21.4 13.1 14.4 18.8 11.1C15.2 15.2 13.4 21.7 13.2 30.8H9.6Z" fill="#f5f5f7"/>
-      <path d="M18.6 11.1C13.5 8.6 8.2 9.7 5 13.7C9.2 11.9 13.8 11.8 18 13Z" fill="#f5f5f7"/>
-      <path d="M18.3 11.1C20.2 7.4 23 6.9 25.5 8.3C22.8 8.7 20.5 10.1 18.8 12.6Z" fill="#f5f5f7"/>
-      <path d="M34.4 30.8C34.1 21.4 30.9 14.4 25.2 11.1C28.8 15.2 30.6 21.7 30.8 30.8H34.4Z" fill="#f5f5f7"/>
-      <path d="M25.4 11.1C30.5 8.6 35.8 9.7 39 13.7C34.8 11.9 30.2 11.8 26 13Z" fill="#f5f5f7"/>
-      <path d="M25.7 11.1C23.8 7.4 21 6.9 18.5 8.3C21.2 8.7 23.5 10.1 25.2 12.6Z" fill="#f5f5f7"/>
-      <circle cx="22" cy="21.8" r="3.6" fill="#64d2ff"/>
-      <rect x="7.5" y="31.5" width="29" height="2.6" rx="1.3" fill="#f5f5f7"/>
-    </g>
+    <!-- Stayora Minimal Wave Brand Mark + Wordmark Lockup -->
+    <path d="M518 53c3.5-6.1 6-6.1 9.3 0s5.8 6.1 9.3 0 5.8-6.1 9.3 0" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <text x="556" y="57" fill="#f5f5f7" font-size="22" font-weight="600" letter-spacing="-0.02em" class="font-stayora">
+    <text x="558" y="57" fill="#ffffff" font-size="22" font-weight="600" letter-spacing="-0.025em" class="font-stayora">
       Stayora
     </text>
 
-    <text x="600" y="92" text-anchor="middle" fill="#a1a1a6" font-size="13.5" font-weight="400" class="font-stayora">
-      Your Stay, Simplified. · Engineered by Priyanshu Singh
+    <text x="600" y="92" text-anchor="middle" fill="#a1a1aa" font-size="13.5" font-weight="400" class="font-stayora">
+      Stay like you belong. · Engineered by Priyanshu Singh
     </text>
   </g>
 
