@@ -2522,9 +2522,10 @@ body {
 }
 
 .site-header-pill .nav-logo .brand-mark-svg {
-    width: 21px;
-    height: 19px;
+    width: 22px;
+    height: 13px;
     color: #09090b;
+    flex-shrink: 0;
 }
 
 .site-header-pill .nav-pill-links {

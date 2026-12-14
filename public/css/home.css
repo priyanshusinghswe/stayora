@@ -172,6 +172,12 @@ body:has(.tw-home) #stayoraIntro {
     opacity: 0.96;
 }
 
+.sl-pill-brand .brand-mark-svg {
+    width: 22px;
+    height: 13px;
+    flex-shrink: 0;
+}
+
 .sl-pill-wordmark {
     font-weight: 500;
     font-size: 13px;
