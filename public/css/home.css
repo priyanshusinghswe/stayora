@@ -135,7 +135,7 @@ body:has(.tw-home) #stayoraIntro {
     top: 18px;
     left: 50%;
     transform: translate3d(-50%, 0, 0);
-    z-index: 120;
+    z-index: 1000;
     display: flex;
     align-items: center;
     gap: 4px;

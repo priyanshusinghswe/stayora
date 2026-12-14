@@ -2455,7 +2455,7 @@ body {
 .site-header.site-header-pill {
     position: sticky;
     top: 0;
-    z-index: 120;
+    z-index: 1200 !important;
     width: 100%;
     padding: 14px 16px 10px;
     display: flex;
@@ -2679,8 +2679,14 @@ body {
     font-size: 11px !important;
 }
 
+.site-header-pill .nav-profile-menu {
+    z-index: 1500 !important;
+}
+
 /* Expandable Search Floating Bar below the pill */
 .site-header-pill .nav-search-drawer {
+    position: relative;
+    z-index: 1400;
     pointer-events: auto;
     width: min(560px, calc(100vw - 24px));
     margin-top: 10px;
@@ -2782,7 +2788,7 @@ body {
         border: 1px solid #e4e4e7 !important;
         border-radius: 18px !important;
         box-shadow: 0 22px 54px rgba(9, 9, 11, 0.14) !important;
-        z-index: 150;
+        z-index: 1500 !important;
     }
 
     .site-header-pill .nav-mobile-link {
