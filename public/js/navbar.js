@@ -506,16 +506,23 @@ document.addEventListener("DOMContentLoaded", () => {
         const linkItems = Array.from(pillLinksWrap.querySelectorAll(".nav-link"));
         const activeItem = linkItems.find((el) => el.classList.contains("is-active")) || null;
 
-        const moveSlider = (target) => {
+        const moveSlider = (target, instant = false) => {
             if (!target) {
                 pillSlider.classList.remove("is-visible");
                 return;
             }
             const wrapRect = pillLinksWrap.getBoundingClientRect();
             const itemRect = target.getBoundingClientRect();
+            if (instant) {
+                pillSlider.style.transition = "none";
+            }
             pillSlider.style.width = `${itemRect.width}px`;
             pillSlider.style.transform = `translate3d(${itemRect.left - wrapRect.left}px, 0, 0)`;
             pillSlider.classList.add("is-visible");
+            if (instant) {
+                void pillSlider.offsetWidth;
+                pillSlider.style.transition = "";
+            }
         };
 
         linkItems.forEach((el) => {
@@ -524,8 +531,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         pillLinksWrap.addEventListener("mouseleave", () => moveSlider(activeItem));
-        window.addEventListener("resize", () => moveSlider(activeItem), { passive: true });
-        window.requestAnimationFrame(() => moveSlider(activeItem));
+        window.addEventListener("resize", () => moveSlider(activeItem, true), { passive: true });
+        moveSlider(activeItem, true);
     }
 
     const searchToggle = document.getElementById("navSearchToggle");

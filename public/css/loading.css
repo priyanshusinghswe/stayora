@@ -89,7 +89,7 @@
     line-height: 1.2;
 }
 
-/* 2. Top Page Navigation Progress Hairline */
+/* 2. Top Page Navigation Progress Hairline (Pure Compositor Glide, Zero Stutter) */
 .stayora-progress-bar {
     position: fixed;
     top: 0;
@@ -99,24 +99,27 @@
     height: 2px;
     background-color: var(--us-accent, #09090b);
     transform-origin: left center;
-    transform: scaleX(0);
+    transform: translate3d(0, 0, 0) scaleX(0);
     opacity: 0;
     pointer-events: none;
-    transition:
-        transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 160ms ease;
     will-change: transform, opacity;
 }
 
 .stayora-progress-bar.is-active {
     opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(0.86);
+    transition:
+        transform 1600ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 120ms ease;
 }
 
 .stayora-progress-bar.is-completing {
     opacity: 0;
+    transform: translate3d(0, 0, 0) scaleX(1);
     transition:
         transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 240ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+        opacity 220ms cubic-bezier(0.22, 1, 0.36, 1) 100ms;
 }
 
 /* 3. Floating Action Status Toast (Warm Linen Surface) */
@@ -131,7 +134,7 @@
     max-width: calc(100vw - 32px);
     padding: 10px 16px;
     border-radius: 10px;
-    background-color: rgba(253, 251, 247, 0.96);
+    background-color: rgba(255, 255, 255, 0.96);
     border: 1px solid rgba(9, 9, 11, 0.14);
     box-shadow: 0 12px 32px -8px rgba(9, 9, 11, 0.16);
     color: var(--us-text-primary, #09090b);
@@ -264,7 +267,7 @@
     width: 64px;
     height: 22px;
     border-radius: 6px;
-    background-color: rgba(253, 251, 247, 0.78);
+    background-color: rgba(255, 255, 255, 0.86);
 }
 
 .skeleton-body {
@@ -395,7 +398,7 @@ html.stayora-intro-pending .stayora-intro.is-exiting {
 .stayora-intro-brand .brand-mark-svg {
     width: 48px;
     height: 48px;
-    padding: 8px;
+    padding: 10px;
     border-radius: 13px;
     background-color: #09090b;
     color: #ffffff;

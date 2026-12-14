@@ -85,30 +85,25 @@
         progressValue = 0;
         if (!progressBar) return;
         progressBar.classList.remove("is-active", "is-completing");
-        progressBar.style.transform = "scaleX(0)";
+        progressBar.style.transform = "";
     }
 
     function startProgress() {
         if (prefersReducedMotion) return;
         const bar = ensureProgressBar();
-        if (progressTimer) window.clearInterval(progressTimer);
-        if (progressCompleteTimer) window.clearTimeout(progressCompleteTimer);
+        if (progressTimer) {
+            window.clearInterval(progressTimer);
+            progressTimer = null;
+        }
+        if (progressCompleteTimer) {
+            window.clearTimeout(progressCompleteTimer);
+            progressCompleteTimer = null;
+        }
 
-        progressValue = 0.2;
-        bar.classList.remove("is-completing");
+        bar.classList.remove("is-active", "is-completing");
+        bar.style.transform = "";
+        void bar.offsetWidth;
         bar.classList.add("is-active");
-        bar.style.transform = `scaleX(${progressValue})`;
-
-        progressTimer = window.setInterval(() => {
-            const remaining = 0.88 - progressValue;
-            if (remaining <= 0.01) {
-                window.clearInterval(progressTimer);
-                progressTimer = null;
-                return;
-            }
-            progressValue += remaining * 0.18;
-            bar.style.transform = `scaleX(${progressValue.toFixed(3)})`;
-        }, 140);
     }
 
     function doneProgress() {
@@ -117,13 +112,12 @@
             window.clearInterval(progressTimer);
             progressTimer = null;
         }
-        progressValue = 1;
-        progressBar.style.transform = "scaleX(1)";
+        progressBar.classList.remove("is-active");
         progressBar.classList.add("is-completing");
 
         progressCompleteTimer = window.setTimeout(() => {
             resetProgress();
-        }, 380);
+        }, 340);
     }
 
     function ensureStatusPill() {
@@ -528,33 +522,7 @@
     }
 
     function initInnerHeadingBlur() {
-        const headings = document.querySelectorAll(
-            ".destinations-page .info-title, .categories-showcase .cat-title, .stayora-doc-page .info-title, .listings-section .listings-heading, .show-page .show-title, .host-page .host-title, .admin-page .admin-title"
-        );
-        headings.forEach((heading) => {
-            if (heading.children.length > 0) return;
-            const text = (heading.textContent || "").trim();
-            if (!text) return;
-            const words = text.split(/\s+/);
-            heading.textContent = "";
-            const spans = [];
-            words.forEach((word, idx) => {
-                const sp = document.createElement("span");
-                sp.className = "sm-word";
-                sp.textContent = word;
-                sp.style.transitionDelay = `${Math.min(idx, 10) * 38}ms`;
-                heading.appendChild(sp);
-                spans.push(sp);
-                if (idx < words.length - 1) {
-                    heading.appendChild(document.createTextNode(" "));
-                }
-            });
-            window.requestAnimationFrame(() => {
-                window.requestAnimationFrame(() => {
-                    spans.forEach((sp) => sp.classList.add("is-in"));
-                });
-            });
-        });
+        // Above-the-fold page headings stay immediately visible on first paint (zero post-DOMContentLoaded flash/stutter)
     }
 
     function initInnerScrollReveals() {

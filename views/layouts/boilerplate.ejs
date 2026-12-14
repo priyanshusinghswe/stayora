@@ -84,7 +84,9 @@
             _pageStyles.push("home.css");
         } else if (_p.startsWith("/listings")) {
             _pageStyles.push("listings.css");
-            if (_p !== "/listings" && _p !== "/listings/") {
+            if (_p === "/listings" || _p === "/listings/") {
+                _pageStyles.push("stayora-map.css");
+            } else {
                 _pageStyles.push("show.css");
             }
         } else if (_p.startsWith("/bookings")) {
@@ -105,6 +107,9 @@
         }
     %>
     <% if (!_isErrorPage) { %><link rel="stylesheet" href="/css/navbar.css<%= _v %>"><% } %>
+    <% if (!_isErrorPage && (_p === "/listings" || _p === "/listings/")) { %>
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+    <% } %>
     <% for (const _css of _pageStyles) { %>
     <link rel="stylesheet" href="/css/<%= _css %><%= _v %>">
     <% } %>
