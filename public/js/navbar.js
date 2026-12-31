@@ -13,6 +13,71 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    const demoModal = document.getElementById("demoModal");
+    const demoModalAck = document.getElementById("demoModalAck");
+    if (demoModal && demoModalAck) {
+        const isAcked = () => {
+            try {
+                return window.sessionStorage.getItem("stayora_demo_ack") === "1";
+            } catch (_err) {
+                return false;
+            }
+        };
+
+        if (!isAcked()) {
+            const prevOverflow = document.body.style.overflow;
+            const prevFocused = document.activeElement;
+            demoModal.hidden = false;
+            document.body.style.overflow = "hidden";
+            if (typeof demoModalAck.focus === "function") demoModalAck.focus();
+
+            const onModalKeydown = (event) => {
+                if (demoModal.hidden) return;
+                if (event.key === "Tab") {
+                    event.preventDefault();
+                    if (typeof demoModalAck.focus === "function") demoModalAck.focus();
+                    return;
+                }
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
+                    if (typeof event.stopPropagation === "function") event.stopPropagation();
+                    dismissModal(true);
+                }
+            };
+
+            const dismissModal = (persist = true) => {
+                if (demoModal.hidden) return;
+                demoModal.hidden = true;
+                document.body.style.overflow = prevOverflow;
+                document.removeEventListener("keydown", onModalKeydown, true);
+                if (persist) {
+                    try {
+                        window.sessionStorage.setItem("stayora_demo_ack", "1");
+                    } catch (_err) {
+                    }
+                }
+                if (
+                    prevFocused &&
+                    prevFocused !== document.body &&
+                    prevFocused.isConnected !== false &&
+                    typeof prevFocused.focus === "function"
+                ) {
+                    prevFocused.focus();
+                }
+            };
+
+            demoModalAck.addEventListener("click", () => dismissModal(true));
+            // Capture phase ensures Escape dismisses only #demoModal, not background modals
+            document.addEventListener("keydown", onModalKeydown, true);
+            window.addEventListener("pageshow", () => {
+                if (!demoModal.hidden && isAcked()) {
+                    dismissModal(false);
+                }
+            });
+        }
+    }
+
     const navToggle = document.getElementById("navToggle");
     const navMenu = document.getElementById("navMenu");
 

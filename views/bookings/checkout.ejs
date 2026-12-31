@@ -76,6 +76,10 @@
                 </div>
             </header>
 
+            <p class="st-demo-banner" role="note">
+                <strong>Demo showcase only:</strong> Stayora is not accepting real bookings. Listed stays are sample properties.
+            </p>
+
             <% if (error && error.length > 0) { %>
                 <div class="st-alert" role="alert"><%= error %></div>
             <% } %>
@@ -181,7 +185,7 @@
                                         <span class="st-poa-sub">UPI (GPay, PhonePe, Paytm), Cards, Net Banking &amp; Wallets</span>
                                     </span>
                                     <% if (razorpayEnabled) { %>
-                                        <span class="st-badge-active mono">Instant</span>
+                                        <span class="st-badge-active mono">Demo</span>
                                     <% } else { %>
                                         <span class="st-soon mono">Unavailable</span>
                                     <% } %>
@@ -217,7 +221,7 @@
                                         </button>
 
                                         <div class="st-voucher-note">
-                                            Opens secure Razorpay checkout overlay &middot; Instant PDF voucher &amp; QR on completion
+                                            Demo Razorpay checkout flow &middot; Sample PDF summary on completion (not a real booking)
                                         </div>
                                     </div>
                                 <% } %>
@@ -281,7 +285,7 @@
                                     </button>
 
                                     <div class="st-voucher-note">
-                                        Instant confirmation voucher will be emailed to <span class="mono"><%= currentUser.EMAIL %></span>
+                                        Demo booking summary will be emailed to <span class="mono"><%= currentUser.EMAIL %></span> (showcase only, not a real reservation)
                                     </div>
                                 </div>
                             </form>

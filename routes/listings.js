@@ -499,10 +499,10 @@ async function getSavedPropertyIds(user) {
 
 function buildPropertyMeta(property) {
     const price = Number(property.price_per_night || 0).toLocaleString("en-IN");
-    const shortDesc = String(property.description || "").trim().slice(0, 140);
+    const shortDesc = String(property.description || "").trim().slice(0, 120);
     return {
-        ogTitle: `${property.title}, ${property.city} - Stayora`,
-        ogDescription: `Stay at ${property.title} in ${property.city}, ${property.state} from ₹${price}/night. ${shortDesc}`.trim(),
+        ogTitle: `Demo: ${property.title}, ${property.city} | Stayora`,
+        ogDescription: `Demo showcase only (not accepting real bookings). ${property.title} in ${property.city}, ${property.state} from ₹${price}/night. ${shortDesc}`.trim(),
         ogImage: property.image || undefined,
     };
 }

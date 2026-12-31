@@ -1115,3 +1115,19 @@ body.is-rzp-open .st-shell {
         transition: none !important;
     }
 }
+
+.st-demo-banner {
+    margin: 0 0 18px;
+    padding: 11px 16px;
+    border-radius: 12px;
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    font-size: 13.5px;
+    line-height: 1.45;
+}
+
+.st-demo-banner strong {
+    color: #1d4ed8;
+    font-weight: 600;
+}
