@@ -229,23 +229,29 @@
 
                         <!-- 2. Check-in / Check-out Trigger + Smooth Calendar Popover -->
                         <div class="planner-dates-wrap">
-                            <button
-                                type="button"
-                                class="planner-dates-trigger"
-                                id="plannerDatesTrigger"
-                                aria-expanded="false"
-                                aria-controls="plannerCalendarPopover"
-                            >
-                                <span class="planner-date-cell" id="plannerCheckInCell">
+                            <div class="planner-dates-trigger">
+                                <button
+                                    type="button"
+                                    class="planner-date-cell"
+                                    id="plannerCheckInCell"
+                                    aria-expanded="false"
+                                    aria-controls="plannerCalendarPopover"
+                                >
                                     <span class="planner-label">Check-in</span>
                                     <span class="planner-date-val is-placeholder" id="plannerCheckInText">Add date</span>
-                                </span>
+                                </button>
                                 <span class="planner-date-divider" aria-hidden="true"></span>
-                                <span class="planner-date-cell" id="plannerCheckOutCell">
+                                <button
+                                    type="button"
+                                    class="planner-date-cell"
+                                    id="plannerCheckOutCell"
+                                    aria-expanded="false"
+                                    aria-controls="plannerCalendarPopover"
+                                >
                                     <span class="planner-label">Check-out</span>
                                     <span class="planner-date-val is-placeholder" id="plannerCheckOutText">Add date</span>
-                                </span>
-                            </button>
+                                </button>
+                            </div>
 
                             <div class="planner-cal-popover" id="plannerCalendarPopover" aria-hidden="true">
                                 <div class="planner-cal-top">
@@ -360,6 +366,9 @@
                         <% } else { %>
                             Select dates to preview total price before booking.
                         <% } %>
+                    </p>
+                    <p class="demo-inline-notice" role="note">
+                        <strong>Showcase only:</strong> Real bookings are not open right now. Listed stays are demo examples.
                     </p>
                 <% } else { %>
                     <div class="summary-status-row">

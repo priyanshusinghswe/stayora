@@ -226,12 +226,6 @@ body:has(.hero) .site-header {
     color: #09090b;
 }
 
-.brand-mark-svg path,
-.brand-mark-svg circle,
-.brand-mark-svg rect {
-    fill: currentColor;
-}
-
 .nav-logo .brand-mark-svg {
     width: 32px;
     height: 29px;
@@ -241,12 +235,6 @@ body:has(.hero) .site-header {
     background: none;
     box-shadow: none;
     color: currentColor;
-}
-
-.nav-logo .brand-mark-svg path,
-.nav-logo .brand-mark-svg circle,
-.nav-logo .brand-mark-svg rect {
-    fill: currentColor;
 }
 
 .nav-logo span {

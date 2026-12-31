@@ -506,23 +506,17 @@
 
     /* ======================================================================
        COHESIVE INNER-PAGE MOTION (Discovery, Listings, Show, Editorial, Auth, Dashboards)
-       Skipped on Saltline homepage (.sl-home) and when prefers-reduced-motion is set.
+       Skipped on homepage (.tw-home / .sl-home) and when prefers-reduced-motion is set.
        ====================================================================== */
     function initInnerPageMotion() {
         if (prefersReducedMotion) return;
-        if (document.querySelector(".sl-home")) return;
+        if (document.querySelector(".tw-home, .sl-home")) return;
 
-        initInnerHeadingBlur();
         initInnerScrollReveals();
-        initSpotlightCards();
         initKpiCountUp();
         initFaqAccordions();
         initAuthFeedbackMotion();
         initCategoryDockSlider();
-    }
-
-    function initInnerHeadingBlur() {
-        // Above-the-fold page headings stay immediately visible on first paint (zero post-DOMContentLoaded flash/stutter)
     }
 
     function initInnerScrollReveals() {
@@ -531,7 +525,6 @@
         const selector = [
             ".destination-card",
             ".cat-card",
-            ".listings-section .listing-card",
             ".room-card",
             ".review-card",
             ".similar-stay-card",
@@ -576,44 +569,6 @@
         belowFold.forEach((el) => {
             el.classList.add("sm-reveal");
             io.observe(el);
-        });
-    }
-
-    function initSpotlightCards() {
-        const canHover =
-            window.matchMedia &&
-            window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-        if (!canHover) return;
-
-        const cards = document.querySelectorAll(
-            ".destination-card, .stayora-stat-tile, .stayora-value-card, .stayora-topic-card, .admin-kpi-card, .founder-card"
-        );
-        cards.forEach((card) => {
-            let cachedRect = null;
-            card.classList.add("sm-spotlight");
-            card.addEventListener(
-                "pointerenter",
-                () => {
-                    cachedRect = card.getBoundingClientRect();
-                },
-                { passive: true }
-            );
-            card.addEventListener(
-                "pointerleave",
-                () => {
-                    cachedRect = null;
-                },
-                { passive: true }
-            );
-            card.addEventListener(
-                "pointermove",
-                (event) => {
-                    const rect = cachedRect || card.getBoundingClientRect();
-                    card.style.setProperty("--sm-mx", `${(event.clientX - rect.left).toFixed(1)}px`);
-                    card.style.setProperty("--sm-my", `${(event.clientY - rect.top).toFixed(1)}px`);
-                },
-                { passive: true }
-            );
         });
     }
 

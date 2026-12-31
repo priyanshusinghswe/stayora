@@ -1,4 +1,18 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const demoBanner = document.getElementById("demoBanner");
+    if (demoBanner) {
+        // Keep fixed/sticky nav offsets synced when the banner wraps on narrow viewports
+        const syncBannerHeight = () => {
+            document.documentElement.style.setProperty("--demo-banner-h", `${demoBanner.offsetHeight}px`);
+        };
+        syncBannerHeight();
+        if (typeof ResizeObserver === "function") {
+            new ResizeObserver(syncBannerHeight).observe(demoBanner);
+        } else {
+            window.addEventListener("resize", syncBannerHeight, { passive: true });
+        }
+    }
+
     const navToggle = document.getElementById("navToggle");
     const navMenu = document.getElementById("navMenu");
 

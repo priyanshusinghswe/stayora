@@ -139,9 +139,7 @@ body:has(.tw-home) #stayoraIntro {
     display: flex;
     align-items: center;
     gap: 4px;
-    background: rgba(9, 10, 13, 0.86);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: rgba(9, 10, 13, 0.94);
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 999px;
     padding: 5px 5px 5px 15px;
@@ -157,7 +155,7 @@ body:has(.tw-home) #stayoraIntro {
 }
 
 .sl-float-pill.is-light-stage {
-    background: rgba(255, 255, 255, 0.84);
+    background: rgba(255, 255, 255, 0.96);
     border-color: rgba(9, 9, 11, 0.09);
     color: var(--tw-ink);
     box-shadow: 0 12px 32px rgba(9, 9, 11, 0.08);
@@ -175,6 +173,7 @@ body:has(.tw-home) #stayoraIntro {
 .sl-pill-brand .brand-mark-svg {
     width: 22px;
     height: 13px;
+    color: currentColor;
     flex-shrink: 0;
 }
 
@@ -324,8 +323,7 @@ body:has(.tw-home) #stayoraIntro {
     top: calc(100% + 10px);
     right: 0;
     min-width: 190px;
-    background: rgba(11, 12, 15, 0.96);
-    backdrop-filter: blur(18px);
+    background: #0b0c0f;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 14px;
     padding: 6px;
@@ -602,17 +600,14 @@ body:has(.tw-home) #stayoraIntro {
     margin: 0 0.1em;
     opacity: 0;
     transform: translateY(0.35em);
-    filter: blur(6px);
     transition:
         opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tw-pw.in {
     opacity: 1;
     transform: none;
-    filter: blur(0);
 }
 
 .tw-pw-muted {
@@ -721,8 +716,7 @@ body:has(.tw-home) #stayoraIntro {
     position: absolute;
     left: 10px;
     bottom: 10px;
-    background: rgba(9, 9, 11, 0.74);
-    backdrop-filter: blur(8px);
+    background: rgba(9, 9, 11, 0.84);
     color: #ffffff;
     font-size: 10px;
     font-weight: 500;
@@ -756,15 +750,17 @@ body:has(.tw-home) #stayoraIntro {
     will-change: transform, opacity;
 }
 
-.tw-portal-arch {
-    width: clamp(90px, 11vw, 150px);
-    height: clamp(140px, 18vw, 230px);
-    border-radius: 999px 999px 10px 10px;
-    border: 1.5px solid rgba(255, 255, 255, 0.34);
-    background: radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.02) 72%);
-    box-shadow:
-        0 0 60px rgba(255, 255, 255, 0.14),
-        inset 0 0 32px rgba(255, 255, 255, 0.08);
+.tw-portal-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}
+
+.tw-portal-logo .brand-mark-svg {
+    width: clamp(92px, 12vw, 152px);
+    height: auto;
+    color: #ffffff;
 }
 
 .tw-portal-kicker {
@@ -1378,8 +1374,7 @@ body:has(.tw-home) #stayoraIntro {
     position: absolute;
     top: 12px;
     left: 12px;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.96);
     border: 1px solid rgba(9, 9, 11, 0.08);
     color: #09090b;
     font-size: 10.5px;
@@ -1398,8 +1393,7 @@ body:has(.tw-home) #stayoraIntro {
     height: 34px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(9, 9, 11, 0.42);
-    backdrop-filter: blur(6px);
+    background: rgba(9, 9, 11, 0.62);
     color: #ffffff;
     display: inline-flex;
     align-items: center;
@@ -1687,12 +1681,6 @@ body:has(.tw-home) #stayoraIntro {
         padding: 4px 4px 4px 10px;
         gap: 2px;
         max-width: calc(100vw - 16px);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-    }
-
-    .tw-pw {
-        filter: none;
     }
 
     .sl-pill-wordmark,

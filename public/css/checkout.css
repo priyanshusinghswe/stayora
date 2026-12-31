@@ -136,12 +136,6 @@ body {
     color: #09090b;
 }
 
-.st-mark .brand-mark-svg path,
-.st-mark .brand-mark-svg circle,
-.st-mark .brand-mark-svg rect {
-    fill: currentColor;
-}
-
 .st-brand-name {
     font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 21px;

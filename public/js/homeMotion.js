@@ -14,15 +14,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const eOutCubic = (t) => 1 - Math.pow(1 - t, 3);
     const eBackOut = (t, s = 1.15) => 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
 
-    // 1. Live Stayora booking interactions first (never blocked)
+    // 1. Scaling metrics + live Stayora booking interactions first (never blocked)
+    const cardsContainer = document.getElementById("twCards");
+    const metrics = { W: window.innerWidth, H: window.innerHeight, mobile: false, cw: 218 };
+
     initHeroSearch();
     initCategoryRail();
     initSectionReveals(prefersReduced);
-    const pillApi = initFloatingPill();
+    const pillApi = initFloatingPill(metrics);
 
     // 2. Scaling tokens on :root + card size (--cw)
-    const cardsContainer = document.getElementById("twCards");
-    const metrics = { W: window.innerWidth, H: window.innerHeight, mobile: false, cw: 218 };
 
     const updateScale = () => {
         const W = window.innerWidth;
@@ -395,8 +396,9 @@ function initStoryStage({
     const cards = Array.from(cardsContainer.querySelectorAll(".tw-card"));
     const procWords = processEl ? Array.from(processEl.querySelectorAll(".tw-pw")) : [];
 
-    // Initial displayed poses for per-card inertia
+    // Initial displayed poses for per-card inertia + last written style cache
     const disp = cards.map(() => ({ x: metrics.W * 0.5, y: metrics.H * 1.4, rot: 0, sc: 1, op: 0 }));
+    const lastCardStyle = cards.map(() => ({ op: "", pe: "", tf: "" }));
     const heroRiseOrder = [5, 2, 0, 1, 3, 4];
     const heroRiseStarts = [0.14, 0.21, 0.27, 0.34, 0.41, 0.48];
 
@@ -599,9 +601,24 @@ function initStoryStage({
             }
 
             const d = disp[i];
-            card.style.opacity = d.op.toFixed(3);
-            card.style.pointerEvents = d.op > 0.5 && p < 0.78 ? "auto" : "none";
-            card.style.transform = `translate3d(${d.x.toFixed(1)}px, ${d.y.toFixed(1)}px, 0) rotate(${d.rot.toFixed(2)}deg) scale(${d.sc.toFixed(3)})`;
+            const prev = lastCardStyle[i];
+            const nextOp = d.op.toFixed(3);
+            const nextPe = d.op > 0.5 && p < 0.78 ? "auto" : "none";
+            if (nextOp !== prev.op) {
+                prev.op = nextOp;
+                card.style.opacity = nextOp;
+            }
+            if (nextPe !== prev.pe) {
+                prev.pe = nextPe;
+                card.style.pointerEvents = nextPe;
+            }
+            if (d.op > 0.001 || prev.tf === "") {
+                const nextTf = `translate3d(${d.x.toFixed(1)}px, ${d.y.toFixed(1)}px, 0) rotate(${d.rot.toFixed(2)}deg) scale(${d.sc.toFixed(3)})`;
+                if (nextTf !== prev.tf) {
+                    prev.tf = nextTf;
+                    card.style.transform = nextTf;
+                }
+            }
         });
 
         // Direct Architectural Portal Zoom (0.76 -> 0.98) straight into the rest of the page
@@ -735,7 +752,7 @@ function initManifesto({ sectionEl, trackEl, metrics, prefersReduced, clamp }) {
 /* ==========================================================================
    FLOATING PILL NAVBAR, ANCHORS, SECTION REVEALS, SEARCH & CATEGORY RAIL
    ========================================================================== */
-function initFloatingPill() {
+function initFloatingPill(metrics) {
     const pill = document.getElementById("slFloatPill");
     if (!pill) return { update: () => {}, measure: () => {} };
     const linksWrap = document.getElementById("slPillLinks");
@@ -744,6 +761,8 @@ function initFloatingPill() {
 
     let hoveredLink = null;
     let activeLink = null;
+    // Cached link geometry avoids forced reflow when moveSlider runs inside rAF
+    const linkRects = new Map();
 
     const moveSlider = (el) => {
         if (!slider || !linksWrap) return;
@@ -751,8 +770,11 @@ function initFloatingPill() {
             slider.classList.remove("is-visible");
             return;
         }
-        slider.style.width = `${el.offsetWidth}px`;
-        slider.style.transform = `translate3d(${el.offsetLeft}px, 0, 0)`;
+        const rect = linkRects.get(el);
+        const w = rect ? rect.width : el.offsetWidth;
+        const l = rect ? rect.left : el.offsetLeft;
+        slider.style.width = `${w}px`;
+        slider.style.transform = `translate3d(${l}px, 0, 0)`;
         slider.classList.add("is-visible");
     };
 
@@ -800,12 +822,16 @@ function initFloatingPill() {
 
     const measure = () => {
         const syNow = window.scrollY;
+        for (const a of links) {
+            linkRects.set(a, { width: a.offsetWidth, left: a.offsetLeft });
+        }
         for (const item of targets) {
             if (!item.el) continue;
             const r = item.el.getBoundingClientRect();
             item.top = r.top + syNow;
             item.bottom = r.bottom + syNow;
         }
+        if (hoveredLink || activeLink) moveSlider(hoveredLink || activeLink);
     };
     measure();
 
@@ -818,7 +844,7 @@ function initFloatingPill() {
                 lastIsDark = isDark;
                 pill.classList.toggle("is-light-stage", !isDark);
             }
-            const mid = sy + window.innerHeight * 0.45;
+            const mid = sy + (metrics ? metrics.H : window.innerHeight) * 0.45;
             let nextActive = null;
             for (const item of targets) {
                 if (!item.el) continue;

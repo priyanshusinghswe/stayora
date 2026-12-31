@@ -22,7 +22,6 @@ if (planner) {
     const totalAmountEl = document.getElementById("plannerTotalAmount");
     const bookBtn = document.getElementById("plannerBookBtn");
 
-    const datesTrigger = document.getElementById("plannerDatesTrigger");
     const checkInCellEl = document.getElementById("plannerCheckInCell");
     const checkOutCellEl = document.getElementById("plannerCheckOutCell");
     const checkInTextEl = document.getElementById("plannerCheckInText");
@@ -52,6 +51,7 @@ if (planner) {
         maxAdvanceDays: 365,
         checkIn: "",
         checkOut: "",
+        activeField: "checkIn",
         viewYear: new Date().getFullYear(),
         viewMonth: new Date().getMonth(),
         isOpen: false,
@@ -59,6 +59,16 @@ if (planner) {
 
     // Cached references to current month's day cells for lag-free hover range preview
     let renderedDayCells = [];
+    let closeTimer = null;
+    let openRafId = 0;
+    let hasUserNavigated = false;
+
+    function cancelCloseTimer() {
+        if (closeTimer) {
+            clearTimeout(closeTimer);
+            closeTimer = null;
+        }
+    }
 
     // --- 1. Simple Date Helpers ---
 
@@ -136,12 +146,24 @@ if (planner) {
 
     // --- 3. Smooth GPU Popover & Calendar Rendering ---
 
+    function resolveActiveField(preferredField) {
+        if (preferredField === "checkOut") {
+            return state.checkIn ? "checkOut" : "checkIn";
+        }
+        if (preferredField === "checkIn") {
+            return "checkIn";
+        }
+        return state.checkIn && !state.checkOut ? "checkOut" : "checkIn";
+    }
+
     function updateActiveFieldHighlight() {
         if (!checkInCellEl || !checkOutCellEl) return;
-        const selectingCheckIn = state.isOpen && (!state.checkIn || Boolean(state.checkOut));
-        const selectingCheckOut = state.isOpen && Boolean(state.checkIn && !state.checkOut);
+        const selectingCheckOut = state.isOpen && state.activeField === "checkOut" && Boolean(state.checkIn);
+        const selectingCheckIn = state.isOpen && !selectingCheckOut;
         checkInCellEl.classList.toggle("is-active", selectingCheckIn);
         checkOutCellEl.classList.toggle("is-active", selectingCheckOut);
+        checkInCellEl.setAttribute("aria-expanded", String(selectingCheckIn));
+        checkOutCellEl.setAttribute("aria-expanded", String(selectingCheckOut));
     }
 
     function updateCalendarHint() {
@@ -152,7 +174,7 @@ if (planner) {
         if (!calHintEl) return;
         if (!state.checkIn) {
             calHintEl.textContent = "Select check-in date";
-        } else if (!state.checkOut) {
+        } else if ((state.isOpen && state.activeField === "checkOut") || !state.checkOut) {
             calHintEl.textContent = `Check-in ${formatShortDate(state.checkIn)} · Select check-out`;
         } else {
             const nights = countNights(state.checkIn, state.checkOut);
@@ -160,30 +182,53 @@ if (planner) {
         }
     }
 
-    function openCalendar() {
-        if (!calPopover || !datesTrigger || state.isOpen) return;
+    function openCalendar(preferredField) {
+        if (!calPopover) return;
+        cancelCloseTimer();
+
+        const nextField = resolveActiveField(preferredField);
+        state.activeField = nextField;
+
+        const focusDate = nextField === "checkOut" ? (state.checkOut || state.checkIn) : state.checkIn;
+        if (focusDate) {
+            const [y, m] = focusDate.split("-").map(Number);
+            state.viewYear = y;
+            state.viewMonth = m - 1;
+        }
+
+        const wasOpen = state.isOpen;
         state.isOpen = true;
         renderCalendar();
         updateActiveFieldHighlight();
-        calPopover.setAttribute("aria-hidden", "false");
-        datesTrigger.setAttribute("aria-expanded", "true");
-        requestAnimationFrame(() => {
-            calPopover.classList.add("is-open");
-        });
+        if (!wasOpen) {
+            calPopover.setAttribute("aria-hidden", "false");
+            if (openRafId && typeof cancelAnimationFrame === "function") {
+                cancelAnimationFrame(openRafId);
+            }
+            openRafId = requestAnimationFrame(() => {
+                openRafId = 0;
+                if (state.isOpen) calPopover.classList.add("is-open");
+            });
+        }
     }
 
     function closeCalendar() {
-        if (!calPopover || !datesTrigger || !state.isOpen) return;
+        cancelCloseTimer();
+        if (openRafId && typeof cancelAnimationFrame === "function") {
+            cancelAnimationFrame(openRafId);
+            openRafId = 0;
+        }
+        if (!calPopover || !state.isOpen) return;
         state.isOpen = false;
         calPopover.classList.remove("is-open");
         calPopover.setAttribute("aria-hidden", "true");
-        datesTrigger.setAttribute("aria-expanded", "false");
         updateActiveFieldHighlight();
+        refreshUI();
     }
 
     // Lag-free hover preview: only toggles classes on existing DOM nodes (zero DOM rebuild)
     function applyHoverPreview(hoverDateStr) {
-        if (!state.checkIn || state.checkOut) return;
+        if (!state.checkIn || state.activeField !== "checkOut") return;
         const room = getSelectedRoom();
         if (!room) return;
 
@@ -257,7 +302,7 @@ if (planner) {
 
             // Allow selecting a sold-out date as CHECK-OUT if every night before it is free
             let canSelectAsCheckout = false;
-            if (state.checkIn && !state.checkOut && dateStr > state.checkIn) {
+            if (state.checkIn && state.activeField === "checkOut" && dateStr > state.checkIn) {
                 const nights = countNights(state.checkIn, dateStr);
                 if (nights >= 1 && nights <= state.maxStayNights) {
                     canSelectAsCheckout = getAvailableRoomsForRange(room, state.checkIn, dateStr) > 0;
@@ -310,11 +355,14 @@ if (planner) {
     function handleDateClick(dateStr) {
         const room = getSelectedRoom();
         if (!room) return;
+        cancelCloseTimer();
+        hasUserNavigated = true;
 
-        // First click or starting a fresh range
-        if (!state.checkIn || state.checkOut || dateStr <= state.checkIn) {
+        // First click, editing check-in, or picking a date on/before current check-in starts a fresh range
+        if (!state.checkIn || state.activeField === "checkIn" || dateStr <= state.checkIn) {
             state.checkIn = dateStr;
             state.checkOut = "";
+            state.activeField = "checkOut";
             renderCalendar();
             updateActiveFieldHighlight();
             refreshUI();
@@ -323,17 +371,17 @@ if (planner) {
 
         const nights = countNights(state.checkIn, dateStr);
         if (nights > state.maxStayNights) {
-            setStatus("unavailable", `Maximum ${state.maxStayNights} nights per booking`);
+            const msg = `Maximum ${state.maxStayNights} nights per booking`;
+            if (calHintEl) calHintEl.textContent = msg;
+            setStatus("unavailable", msg);
             return;
         }
 
         const freeRooms = getAvailableRoomsForRange(room, state.checkIn, dateStr);
         if (freeRooms <= 0) {
-            state.checkIn = dateStr;
-            state.checkOut = "";
-            renderCalendar();
-            updateActiveFieldHighlight();
-            refreshUI();
+            const msg = "Some nights in that range are sold out";
+            if (calHintEl) calHintEl.textContent = msg;
+            setStatus("unavailable", msg);
             return;
         }
 
@@ -341,7 +389,7 @@ if (planner) {
         renderCalendar();
         refreshUI();
         // Brief pause so user sees the crisp completed pill range before popover glides shut
-        setTimeout(closeCalendar, 140);
+        closeTimer = setTimeout(closeCalendar, 140);
     }
 
     // --- 4. Dropdowns, Price Breakdown & Room Cards Sync ---
@@ -575,15 +623,26 @@ if (planner) {
         calGridEl.addEventListener("pointerleave", clearHoverPreview);
     }
 
-    if (datesTrigger) {
-        datesTrigger.addEventListener("click", () => {
-            if (state.isOpen) closeCalendar();
-            else openCalendar();
-        });
+    function handleTriggerClick(field) {
+        if (!closeTimer && state.isOpen && state.activeField === field) {
+            closeCalendar();
+            return;
+        }
+        openCalendar(field);
+    }
+
+    if (checkInCellEl) {
+        checkInCellEl.addEventListener("click", () => handleTriggerClick("checkIn"));
+    }
+
+    if (checkOutCellEl) {
+        checkOutCellEl.addEventListener("click", () => handleTriggerClick("checkOut"));
     }
 
     if (prevMonthBtn) {
         prevMonthBtn.addEventListener("click", () => {
+            cancelCloseTimer();
+            hasUserNavigated = true;
             state.viewMonth -= 1;
             if (state.viewMonth < 0) {
                 state.viewMonth = 11;
@@ -595,6 +654,8 @@ if (planner) {
 
     if (nextMonthBtn) {
         nextMonthBtn.addEventListener("click", () => {
+            cancelCloseTimer();
+            hasUserNavigated = true;
             state.viewMonth += 1;
             if (state.viewMonth > 11) {
                 state.viewMonth = 0;
@@ -606,8 +667,10 @@ if (planner) {
 
     if (clearDatesBtn) {
         clearDatesBtn.addEventListener("click", () => {
+            cancelCloseTimer();
             state.checkIn = "";
             state.checkOut = "";
+            state.activeField = "checkIn";
             renderCalendar();
             updateActiveFieldHighlight();
             refreshUI();
@@ -620,6 +683,7 @@ if (planner) {
 
     if (roomSelect) {
         roomSelect.addEventListener("change", () => {
+            cancelCloseTimer();
             if (state.isOpen) renderCalendar();
             refreshUI();
         });
@@ -630,6 +694,7 @@ if (planner) {
         btn.addEventListener("click", () => {
             const targetRoomId = btn.getAttribute("data-select-room");
             if (!roomSelect || !targetRoomId) return;
+            cancelCloseTimer();
             roomSelect.value = targetRoomId;
             if (state.isOpen) renderCalendar();
             refreshUI();
@@ -683,9 +748,11 @@ if (planner) {
                 state.roomsById.set(room.id, room);
             }
 
-            const [y, m] = state.earliestCheckIn.split("-").map(Number);
-            state.viewYear = y;
-            state.viewMonth = m - 1;
+            if (!state.isOpen && !state.checkIn && !hasUserNavigated) {
+                const [y, m] = state.earliestCheckIn.split("-").map(Number);
+                state.viewYear = y;
+                state.viewMonth = m - 1;
+            }
 
             refreshUI();
             if (state.isOpen) renderCalendar();
